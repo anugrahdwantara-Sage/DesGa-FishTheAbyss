@@ -16,6 +16,10 @@
 .vscode/
 .idea/
 
+# Local AI editor configuration
+.claude/
+.cursor/
+
 # OS files
 .DS_Store
 Thumbs.db

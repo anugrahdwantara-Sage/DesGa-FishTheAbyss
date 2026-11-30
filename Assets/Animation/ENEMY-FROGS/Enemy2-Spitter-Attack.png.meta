@@ -1,0 +1,314 @@
+fileFormatVersion: 2
+guid: 45ec956e83ae6194682145ae7f154b90
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 1873366425605367222
+    second: Enemy2-Spitter-Attack_0
+  - first:
+      213: -8849198814249319355
+    second: Enemy2-Spitter-Attack_1
+  - first:
+      213: 8644686668909286957
+    second: Enemy2-Spitter-Attack_2
+  - first:
+      213: -7818843493791618384
+    second: Enemy2-Spitter-Attack_3
+  - first:
+      213: -434155743976256269
+    second: Enemy2-Spitter-Attack_4
+  - first:
+      213: -2425129935384147129
+    second: Enemy2-Spitter-Attack_5
+  - first:
+      213: 2424825635918742414
+    second: Enemy2-Spitter-Attack_6
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 64
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Enemy2-Spitter-Attack_0
+      rect:
+        serializedVersion: 2
+        x: 51
+        y: 322
+        width: 103
+        height: 95
+      alignment: 9
+      pivot: {x: 0.4368932, y: 0.08421053}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6b5e95ca6d88ff910800000000000000
+      internalID: 1873366425605367222
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Enemy2-Spitter-Attack_1
+      rect:
+        serializedVersion: 2
+        x: 240
+        y: 322
+        width: 102
+        height: 90
+      alignment: 9
+      pivot: {x: 0.47058824, y: 0.08888889}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5448cd14094513580800000000000000
+      internalID: -8849198814249319355
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Enemy2-Spitter-Attack_2
+      rect:
+        serializedVersion: 2
+        x: 429
+        y: 322
+        width: 100
+        height: 86
+      alignment: 9
+      pivot: {x: 0.51, y: 0.093023255}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d2694ee49b818f770800000000000000
+      internalID: 8644686668909286957
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Enemy2-Spitter-Attack_3
+      rect:
+        serializedVersion: 2
+        x: 45
+        y: 162
+        width: 99
+        height: 86
+      alignment: 9
+      pivot: {x: 0.5151515, y: 0.093023255}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0ba2d26b443ed7390800000000000000
+      internalID: -7818843493791618384
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Enemy2-Spitter-Attack_4
+      rect:
+        serializedVersion: 2
+        x: 246
+        y: 162
+        width: 113
+        height: 95
+      alignment: 9
+      pivot: {x: 0.37168142, y: 0.08421053}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3fc891fa6a199f9f0800000000000000
+      internalID: -434155743976256269
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Enemy2-Spitter-Attack_5
+      rect:
+        serializedVersion: 2
+        x: 439
+        y: 162
+        width: 114
+        height: 96
+      alignment: 9
+      pivot: {x: 0.35964912, y: 0.083333336}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 74b03433c25385ed0800000000000000
+      internalID: -2425129935384147129
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Enemy2-Spitter-Attack_6
+      rect:
+        serializedVersion: 2
+        x: 53
+        y: 2
+        width: 109
+        height: 94
+      alignment: 9
+      pivot: {x: 0.39449543, y: 0.08510638}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e83823f8116b6a120800000000000000
+      internalID: 2424825635918742414
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Enemy2-Spitter-Attack_0: 1873366425605367222
+      Enemy2-Spitter-Attack_1: -8849198814249319355
+      Enemy2-Spitter-Attack_2: 8644686668909286957
+      Enemy2-Spitter-Attack_3: -7818843493791618384
+      Enemy2-Spitter-Attack_4: -434155743976256269
+      Enemy2-Spitter-Attack_5: -2425129935384147129
+      Enemy2-Spitter-Attack_6: 2424825635918742414
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

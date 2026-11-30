@@ -1,0 +1,340 @@
+fileFormatVersion: 2
+guid: 60cb60463b20b1d408fcce47a9399096
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -221816067765971758
+    second: Enemy2-Spitter-Idle_0
+  - first:
+      213: 4139830480488521785
+    second: Enemy2-Spitter-Idle_1
+  - first:
+      213: 600555591908726313
+    second: Enemy2-Spitter-Idle_2
+  - first:
+      213: -4368174392055235972
+    second: Enemy2-Spitter-Idle_3
+  - first:
+      213: -5241676023149514687
+    second: Enemy2-Spitter-Idle_4
+  - first:
+      213: 2226087046828231650
+    second: Enemy2-Spitter-Idle_5
+  - first:
+      213: -6008673270983893339
+    second: Enemy2-Spitter-Idle_6
+  - first:
+      213: -5848818819895173130
+    second: Enemy2-Spitter-Idle_7
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 64
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Enemy2-Spitter-Idle_0
+      rect:
+        serializedVersion: 2
+        x: 51
+        y: 322
+        width: 103
+        height: 95
+      alignment: 9
+      pivot: {x: 0.4368932, y: 0.08421053}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2d4d55b2673fbecf0800000000000000
+      internalID: -221816067765971758
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Enemy2-Spitter-Idle_1
+      rect:
+        serializedVersion: 2
+        x: 243
+        y: 322
+        width: 103
+        height: 94
+      alignment: 9
+      pivot: {x: 0.4368932, y: 0.08510638}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9306ad363e1a37930800000000000000
+      internalID: 4139830480488521785
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Enemy2-Spitter-Idle_2
+      rect:
+        serializedVersion: 2
+        x: 435
+        y: 322
+        width: 103
+        height: 94
+      alignment: 9
+      pivot: {x: 0.4368932, y: 0.08510638}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9261893012a955800800000000000000
+      internalID: 600555591908726313
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Enemy2-Spitter-Idle_3
+      rect:
+        serializedVersion: 2
+        x: 51
+        y: 162
+        width: 103
+        height: 94
+      alignment: 9
+      pivot: {x: 0.4368932, y: 0.08510638}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c7af694b8802163c0800000000000000
+      internalID: -4368174392055235972
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Enemy2-Spitter-Idle_4
+      rect:
+        serializedVersion: 2
+        x: 243
+        y: 162
+        width: 103
+        height: 94
+      alignment: 9
+      pivot: {x: 0.4368932, y: 0.08510638}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 140bd74bd63d147b0800000000000000
+      internalID: -5241676023149514687
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Enemy2-Spitter-Idle_5
+      rect:
+        serializedVersion: 2
+        x: 435
+        y: 162
+        width: 103
+        height: 96
+      alignment: 9
+      pivot: {x: 0.4368932, y: 0.083333336}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2eb8b41ff56a4ee10800000000000000
+      internalID: 2226087046828231650
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Enemy2-Spitter-Idle_6
+      rect:
+        serializedVersion: 2
+        x: 51
+        y: 2
+        width: 103
+        height: 95
+      alignment: 9
+      pivot: {x: 0.4368932, y: 0.08421053}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5aede9fce77ec9ca0800000000000000
+      internalID: -6008673270983893339
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Enemy2-Spitter-Idle_7
+      rect:
+        serializedVersion: 2
+        x: 243
+        y: 2
+        width: 103
+        height: 95
+      alignment: 9
+      pivot: {x: 0.4368932, y: 0.08421053}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6ff578c8542d4dea0800000000000000
+      internalID: -5848818819895173130
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Enemy2-Spitter-Idle_0: -221816067765971758
+      Enemy2-Spitter-Idle_1: 4139830480488521785
+      Enemy2-Spitter-Idle_2: 600555591908726313
+      Enemy2-Spitter-Idle_3: -4368174392055235972
+      Enemy2-Spitter-Idle_4: -5241676023149514687
+      Enemy2-Spitter-Idle_5: 2226087046828231650
+      Enemy2-Spitter-Idle_6: -6008673270983893339
+      Enemy2-Spitter-Idle_7: -5848818819895173130
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

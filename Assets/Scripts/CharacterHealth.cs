@@ -1,7 +1,7 @@
 using System.Collections;
 using UnityEngine;
 
-public class CharacterHealth : MonoBehaviour
+public class CharacterHealth : MonoBehaviour, IDamageable
 {
     [SerializeField] int maxHealth = 5;
     [SerializeField] float hurtDuration = 0.583f;

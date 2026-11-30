@@ -81,15 +81,18 @@ public class PlayerAttack : MonoBehaviour
             if (!attackableTargets.Contains(target) || !damagedTargets.Add(target))
                 continue;
 
-            CharacterHealth health = target.GetComponent<CharacterHealth>();
-            if (health == null)
+            IDamageable damageable = target.GetComponentInParent<IDamageable>();
+            if (damageable == null)
             {
-                Debug.LogError("Attack target needs a CharacterHealth component.", target);
+                Debug.LogError("Attack target needs an IDamageable component.", target);
                 continue;
             }
 
-            health.TakeDamage(damage, transform);
-            if (health.CurrentHealth <= 0)
+            damageable.TakeDamage(damage, transform);
+            CharacterHealth health = target.GetComponent<CharacterHealth>();
+            Enemy2Spitter spitter = target.GetComponent<Enemy2Spitter>();
+            if ((health != null && health.CurrentHealth <= 0) ||
+                (spitter != null && spitter.IsDead))
                 attackableTargets.Remove(target);
         }
     }

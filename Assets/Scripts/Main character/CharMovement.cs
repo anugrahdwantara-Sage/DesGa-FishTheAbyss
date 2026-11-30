@@ -29,8 +29,12 @@ public class CharMovement : MonoBehaviour
     [SerializeField] float swimGravityScale = 0f;
     [SerializeField] Camera followCamera;
     [SerializeField] GameObject enemyTemplate;
+    [SerializeField] GameObject enemy2Template;
+    [SerializeField] Transform enemySpawnPointLeft;
+    [SerializeField] Transform enemySpawnPointLeftSecond;
+    [SerializeField] Transform enemySpawnPointRight;
+    [SerializeField] Transform enemySpawnPointRightSecond;
     [SerializeField] float fishingDuration = 3f;
-    [SerializeField] float enemyLandingOffset = 0.6f;
     [SerializeField] float enemySpawnDepth = 2f;
     [SerializeField] float enemyJumpDuration = 0.8f;
     [SerializeField] float attackDuration = 0.4f;
@@ -68,6 +72,8 @@ public class CharMovement : MonoBehaviour
     string currentAnimation;
     float fishingTimer;
     float attackTimer;
+    Transform activeEnemySpawnPoint;
+    Transform activeEnemySpawnPointSecond;
     LineRenderer fishingLine;
     LineRenderer fishingBobber;
     Material fishingLineMaterial;
@@ -154,10 +160,19 @@ public class CharMovement : MonoBehaviour
             }
             else
             {
-                isFishing = true;
-                fishingTimer = fishingDuration;
-                CreateFishingVisuals();
-                PlayAnimation("fishing");
+                if (!TryGetCurrentEnemySpawnPoints(
+                    out activeEnemySpawnPoint,
+                    out activeEnemySpawnPointSecond))
+                {
+                    Debug.LogError("Assign the matching left or right enemy spawn point before fishing.", this);
+                }
+                else
+                {
+                    isFishing = true;
+                    fishingTimer = fishingDuration;
+                    CreateFishingVisuals();
+                    PlayAnimation("fishing");
+                }
             }
         }
 
@@ -173,6 +188,8 @@ public class CharMovement : MonoBehaviour
                 SetFishingVisualsVisible(false);
                 PlayAnimation("idle");
                 SpawnEnemy();
+                activeEnemySpawnPoint = null;
+                activeEnemySpawnPointSecond = null;
             }
 
             return;
@@ -370,6 +387,25 @@ public class CharMovement : MonoBehaviour
             (HasActiveFishingArea(rightFishingAreas) && facingLeft);
     }
 
+    bool TryGetCurrentEnemySpawnPoints(out Transform first, out Transform second)
+    {
+        first = null;
+        second = null;
+        bool facingLeft = spriteRenderer != null && spriteRenderer.flipX;
+        if (HasActiveFishingArea(leftFishingAreas) && !facingLeft)
+        {
+            first = enemySpawnPointLeft;
+            second = enemySpawnPointLeftSecond;
+        }
+        else if (HasActiveFishingArea(rightFishingAreas) && facingLeft)
+        {
+            first = enemySpawnPointRight;
+            second = enemySpawnPointRightSecond;
+        }
+
+        return first != null || second != null;
+    }
+
     bool IsInsideFishingArea()
     {
         return HasActiveFishingArea(leftFishingAreas) || HasActiveFishingArea(rightFishingAreas);
@@ -409,6 +445,8 @@ public class CharMovement : MonoBehaviour
         airJumpsRemaining = 0;
         fishingTimer = 0f;
         attackTimer = 0f;
+        activeEnemySpawnPoint = null;
+        activeEnemySpawnPointSecond = null;
     }
 
     public void SetFollowCamera(Camera camera)
@@ -533,32 +571,50 @@ public class CharMovement : MonoBehaviour
 
     void SpawnEnemy()
     {
-        if (enemyTemplate == null)
+        if (activeEnemySpawnPoint == null && activeEnemySpawnPointSecond == null)
         {
-            Debug.LogError("Assign an enemy template before fishing.", this);
+            Debug.LogError("The selected enemy spawn points are no longer available.", this);
             return;
         }
 
-        Enemy1AI enemyTemplateAI = enemyTemplate.GetComponent<Enemy1AI>();
-        float launchHorizontalOffset = enemyTemplateAI != null
-            ? enemyTemplateAI.LaunchHorizontalOffset
-            : 0f;
+        if (activeEnemySpawnPoint != null)
+        {
+            if (enemyTemplate == null)
+                Debug.LogError("Assign the primary enemy template before fishing.", this);
+            else
+                SpawnEnemyAt(enemyTemplate, activeEnemySpawnPoint, true);
+        }
+
+        if (activeEnemySpawnPointSecond != null &&
+            activeEnemySpawnPointSecond != activeEnemySpawnPoint)
+        {
+            if (enemy2Template == null)
+                Debug.LogError("Assign the Enemy2 Spitter template before fishing.", this);
+            else
+                SpawnEnemyAt(enemy2Template, activeEnemySpawnPointSecond, false);
+        }
+    }
+
+    void SpawnEnemyAt(GameObject template, Transform spawnPoint, bool animateBreach)
+    {
+        if (!animateBreach && template.GetComponent<Enemy2Spitter>() == null)
+        {
+            Debug.LogError("The second enemy template needs an Enemy2Spitter component.", template);
+            return;
+        }
+
+        Enemy1AI enemyTemplateAI = template.GetComponent<Enemy1AI>();
+        bool spawnWithBreach = animateBreach && enemyTemplateAI != null;
         float launchJumpHeight = enemyTemplateAI != null
             ? enemyTemplateAI.LaunchJumpHeight
             : 1.5f;
-        float facingDirection = spriteRenderer != null && spriteRenderer.flipX ? -1f : 1f;
-        float landingOffsetTowardPlayer = enemyTemplateAI != null
-            ? enemyTemplateAI.LandingOffsetTowardPlayer
-            : 0f;
-        Vector3 landingPosition = transform.position + new Vector3(
-            -facingDirection * landingOffsetTowardPlayer,
-            -enemyLandingOffset,
-            0f);
-        Vector3 spawnPosition = landingPosition +
-            new Vector3(facingDirection * launchHorizontalOffset, -enemySpawnDepth, 0f);
+        Vector3 landingPosition = spawnPoint.position;
+        Vector3 spawnPosition = spawnWithBreach
+            ? landingPosition + Vector3.down * enemySpawnDepth
+            : landingPosition;
 
-        GameObject enemy = Instantiate(enemyTemplate, spawnPosition, enemyTemplate.transform.rotation);
-        enemy.name = enemyTemplate.name + " (Spawned)";
+        GameObject enemy = Instantiate(template, spawnPosition, template.transform.rotation);
+        enemy.name = template.name + " (Spawned)";
         enemy.SetActive(true);
 
         Rigidbody2D enemyBody = enemy.GetComponent<Rigidbody2D>();
@@ -571,9 +627,12 @@ public class CharMovement : MonoBehaviour
             return;
         }
 
+        playerAttack.RegisterTarget(enemy);
+        if (!spawnWithBreach)
+            return;
+
         enemyBody.simulated = false;
         enemyCollider.enabled = false;
-        playerAttack.RegisterTarget(enemy);
         if (enemyAI != null)
             enemyAI.BeginBreach();
         else
