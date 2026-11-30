@@ -125,7 +125,7 @@ Rigidbody2D:
   m_Interpolate: 0
   m_SleepingMode: 1
   m_CollisionDetection: 0
-  m_Constraints: 0
+  m_Constraints: 4
 --- !u!61 &2872462542964072328
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -214,6 +214,11 @@ MonoBehaviour:
   attackDuration: 0.75
   launchJumpHeight: 3
   spawnStartOffset: {x: 5, y: -2}
+  groundMask:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  groundForwardOffset: 0.2
+  groundCheckLength: 0.25
   chaseJumpForce: 8
   chaseJumpCooldown: 0.8
   chaseJumpTargetHeight: 100000

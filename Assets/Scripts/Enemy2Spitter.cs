@@ -30,7 +30,7 @@ public class Enemy2Spitter : MonoBehaviour, IDamageable
     [SerializeField] LayerMask groundMask = -1;
     [SerializeField] LayerMask wallMask = -1;
     [SerializeField] float groundForwardOffset = 0.2f;
-    [SerializeField] float groundCheckLength = 1f;
+    [SerializeField] float groundCheckLength = 0.25f;
     [SerializeField] float wallOriginOffset = 0.05f;
     [SerializeField] float wallCheckLength = 0.4f;
     [SerializeField] float edgeRecheckInterval = 0.2f;
@@ -73,6 +73,7 @@ public class Enemy2Spitter : MonoBehaviour, IDamageable
         bodyColliders = GetComponentsInChildren<Collider2D>();
         currentHealth = Mathf.Max(1, maxHealth);
         SetFacingDirection(transform.localScale.x < 0f ? -1f : 1f);
+        body.constraints |= RigidbodyConstraints2D.FreezeRotation;
     }
 
     void Start()
@@ -163,6 +164,10 @@ public class Enemy2Spitter : MonoBehaviour, IDamageable
     {
         if (state == BehaviorState.Dead)
             return;
+
+        float direction = Mathf.Sign(body.linearVelocity.x);
+        if (direction != 0f && !HasGroundAhead(direction))
+            StopHorizontalMovement();
 
         if (state == BehaviorState.Spawning)
         {

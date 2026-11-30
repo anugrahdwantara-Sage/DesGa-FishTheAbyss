@@ -225,7 +225,7 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 4294967295
   groundForwardOffset: 0.2
-  groundCheckLength: 1
+  groundCheckLength: 0.25
   wallOriginOffset: 0.05
   wallCheckLength: 0.4
   edgeRecheckInterval: 0.2

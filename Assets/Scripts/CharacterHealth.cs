@@ -72,6 +72,10 @@ public class CharacterHealth : MonoBehaviour, IDamageable
             pushDirection = Mathf.Sign(differenceX);
         }
 
+        Enemy1AI enemyAI = GetComponent<Enemy1AI>();
+        if (enemyAI != null && !enemyAI.CanMoveInDirection(pushDirection))
+            return;
+
         body.linearVelocity = new Vector2(
             pushDirection * knockbackSpeed,
             Mathf.Max(0f, body.linearVelocity.y) + knockbackLift);

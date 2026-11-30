@@ -13,6 +13,9 @@ public class Enemy1AI : MonoBehaviour
     [SerializeField] float attackDuration = 0.75f;
     [SerializeField] float launchJumpHeight = 1.5f;
     [SerializeField] Vector2 spawnStartOffset = new Vector2(0f, -2f);
+    [SerializeField] LayerMask groundMask = -1;
+    [SerializeField] float groundForwardOffset = 0.2f;
+    [SerializeField] float groundCheckLength = 0.25f;
     [SerializeField] float chaseJumpForce = 8f;
     [SerializeField] float chaseJumpCooldown = 0.8f;
     [SerializeField] float chaseJumpTargetHeight = 0.35f;
@@ -22,6 +25,7 @@ public class Enemy1AI : MonoBehaviour
 
     readonly ContactPoint2D[] contacts = new ContactPoint2D[8];
     Rigidbody2D body;
+    Collider2D bodyCollider;
     Animator animator;
     SpriteRenderer spriteRenderer;
     PlayerAttack playerAttack;
@@ -35,10 +39,19 @@ public class Enemy1AI : MonoBehaviour
     void Awake()
     {
         body = GetComponent<Rigidbody2D>();
+        bodyCollider = GetComponent<Collider2D>();
         animator = GetComponent<Animator>();
         spriteRenderer = GetComponent<SpriteRenderer>();
         playerAttack = GetComponent<PlayerAttack>();
         characterHealth = GetComponent<CharacterHealth>();
+        body.constraints |= RigidbodyConstraints2D.FreezeRotation;
+    }
+
+    void FixedUpdate()
+    {
+        float direction = Mathf.Sign(body.linearVelocity.x);
+        if (direction != 0f && !HasGroundAhead(direction))
+            StopMoving();
     }
 
     void Start()
@@ -102,7 +115,9 @@ public class Enemy1AI : MonoBehaviour
             spriteRenderer.flipX = differenceX < 0f;
 
         float moveDirection = Mathf.Sign(differenceX);
-        TryJumpTowardTarget(moveDirection);
+        bool safeToAdvance = moveDirection == 0f || HasGroundAhead(moveDirection);
+        if (safeToAdvance)
+            TryJumpTowardTarget(moveDirection);
 
         if (distanceX <= attackRange)
         {
@@ -121,8 +136,20 @@ public class Enemy1AI : MonoBehaviour
             return;
         }
 
+        if (!safeToAdvance)
+        {
+            StopMoving();
+            PlayAnimation("idle");
+            return;
+        }
+
         body.linearVelocity = new Vector2(moveDirection * moveSpeed, body.linearVelocity.y);
         PlayAnimation("walk");
+    }
+
+    public bool CanMoveInDirection(float direction)
+    {
+        return direction == 0f || HasGroundAhead(direction);
     }
 
     void TryJumpTowardTarget(float moveDirection)
@@ -162,6 +189,29 @@ public class Enemy1AI : MonoBehaviour
         {
             if (contacts[i].normal.x * direction < -0.5f)
                 return true;
+        }
+
+        return false;
+    }
+
+    bool HasGroundAhead(float direction)
+    {
+        if (bodyCollider == null || direction == 0f)
+            return true;
+
+        Bounds bounds = bodyCollider.bounds;
+        Vector2 origin = new Vector2(
+            bounds.center.x + direction * (bounds.extents.x + groundForwardOffset),
+            bounds.min.y + 0.04f);
+        RaycastHit2D[] hits = Physics2D.RaycastAll(origin, Vector2.down, groundCheckLength, groundMask);
+        for (int i = 0; i < hits.Length; i++)
+        {
+            Collider2D hitCollider = hits[i].collider;
+            if (hitCollider == null || hitCollider.isTrigger ||
+                hitCollider.GetComponentInParent<Enemy1AI>() == this)
+                continue;
+
+            return true;
         }
 
         return false;
