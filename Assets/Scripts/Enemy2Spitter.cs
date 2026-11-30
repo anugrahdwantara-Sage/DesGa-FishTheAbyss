@@ -9,6 +9,7 @@ public class Enemy2Spitter : MonoBehaviour, IDamageable
     enum BehaviorState
     {
         Idle,
+        Spawning,
         Attacking,
         Hurting,
         Dead
@@ -23,6 +24,8 @@ public class Enemy2Spitter : MonoBehaviour, IDamageable
     [SerializeField] float keepDistance = 6f;
     [SerializeField] float attackCooldown = 2.5f;
     [SerializeField] float chaseSpeed = 1.5f;
+    [SerializeField] float launchJumpHeight = 1.5f;
+    [SerializeField] Vector2 spawnStartOffset = new Vector2(0f, -2f);
     [SerializeField] LayerMask lineOfSightMask = -1;
     [SerializeField] LayerMask groundMask = -1;
     [SerializeField] LayerMask wallMask = -1;
@@ -38,6 +41,8 @@ public class Enemy2Spitter : MonoBehaviour, IDamageable
 
     public int CurrentHealth => currentHealth;
     public bool IsDead => state == BehaviorState.Dead;
+    public float LaunchJumpHeight => launchJumpHeight;
+    public Vector2 SpawnStartOffset => spawnStartOffset;
 
     static readonly int AttackTrigger = Animator.StringToHash("Attack");
     static readonly int HurtTrigger = Animator.StringToHash("Hurt");
@@ -89,6 +94,13 @@ public class Enemy2Spitter : MonoBehaviour, IDamageable
     {
         if (state == BehaviorState.Dead)
             return;
+
+        if (state == BehaviorState.Spawning)
+        {
+            StopHorizontalMovement();
+            PlayIdle();
+            return;
+        }
 
         if (state == BehaviorState.Attacking)
         {
@@ -152,6 +164,12 @@ public class Enemy2Spitter : MonoBehaviour, IDamageable
         if (state == BehaviorState.Dead)
             return;
 
+        if (state == BehaviorState.Spawning)
+        {
+            StopHorizontalMovement();
+            return;
+        }
+
         if (state == BehaviorState.Attacking)
         {
             StopHorizontalMovement();
@@ -172,6 +190,26 @@ public class Enemy2Spitter : MonoBehaviour, IDamageable
     public void TakeDamage(int damage)
     {
         TakeDamage(damage, null);
+    }
+
+    public void BeginSpawn()
+    {
+        if (state == BehaviorState.Dead)
+            return;
+
+        state = BehaviorState.Spawning;
+        knockbackTimer = 0f;
+        StopHorizontalMovement();
+        PlayIdle();
+    }
+
+    public void FinishSpawn()
+    {
+        if (state != BehaviorState.Spawning)
+            return;
+
+        state = BehaviorState.Idle;
+        PlayIdle();
     }
 
     public void TakeDamage(int damage, Transform attacker)

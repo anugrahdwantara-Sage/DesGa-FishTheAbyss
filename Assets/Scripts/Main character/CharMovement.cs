@@ -35,7 +35,6 @@ public class CharMovement : MonoBehaviour
     [SerializeField] Transform enemySpawnPointRight;
     [SerializeField] Transform enemySpawnPointRightSecond;
     [SerializeField] float fishingDuration = 3f;
-    [SerializeField] float enemySpawnDepth = 2f;
     [SerializeField] float enemyJumpDuration = 0.8f;
     [SerializeField] float attackDuration = 0.4f;
     [SerializeField] Vector2 fishingLineAnchorOffset = new Vector2(0.25f, 0.1f);
@@ -582,7 +581,7 @@ public class CharMovement : MonoBehaviour
             if (enemyTemplate == null)
                 Debug.LogError("Assign the primary enemy template before fishing.", this);
             else
-                SpawnEnemyAt(enemyTemplate, activeEnemySpawnPoint, true);
+                SpawnEnemyAt(enemyTemplate, activeEnemySpawnPoint);
         }
 
         if (activeEnemySpawnPointSecond != null &&
@@ -591,27 +590,34 @@ public class CharMovement : MonoBehaviour
             if (enemy2Template == null)
                 Debug.LogError("Assign the Enemy2 Spitter template before fishing.", this);
             else
-                SpawnEnemyAt(enemy2Template, activeEnemySpawnPointSecond, false);
+                SpawnEnemyAt(enemy2Template, activeEnemySpawnPointSecond);
         }
     }
 
-    void SpawnEnemyAt(GameObject template, Transform spawnPoint, bool animateBreach)
+    void SpawnEnemyAt(GameObject template, Transform spawnPoint)
     {
-        if (!animateBreach && template.GetComponent<Enemy2Spitter>() == null)
+        Enemy1AI enemyTemplateAI = template.GetComponent<Enemy1AI>();
+        Enemy2Spitter enemyTemplateSpitter = template.GetComponent<Enemy2Spitter>();
+        Animator enemyTemplateAnimator = template.GetComponent<Animator>();
+        if (enemyTemplateAI == null && enemyTemplateSpitter == null && enemyTemplateAnimator == null)
         {
-            Debug.LogError("The second enemy template needs an Enemy2Spitter component.", template);
+            Debug.LogError("Enemy templates need Enemy1AI, Enemy2Spitter, or an Animator.", template);
             return;
         }
 
-        Enemy1AI enemyTemplateAI = template.GetComponent<Enemy1AI>();
-        bool spawnWithBreach = animateBreach && enemyTemplateAI != null;
         float launchJumpHeight = enemyTemplateAI != null
             ? enemyTemplateAI.LaunchJumpHeight
-            : 1.5f;
+            : enemyTemplateSpitter != null
+                ? enemyTemplateSpitter.LaunchJumpHeight
+                : 1.5f;
+        Vector2 spawnStartOffset = enemyTemplateAI != null
+            ? enemyTemplateAI.SpawnStartOffset
+            : enemyTemplateSpitter != null
+                ? enemyTemplateSpitter.SpawnStartOffset
+                : new Vector2(0f, -2f);
         Vector3 landingPosition = spawnPoint.position;
-        Vector3 spawnPosition = spawnWithBreach
-            ? landingPosition + Vector3.down * enemySpawnDepth
-            : landingPosition;
+        Vector3 spawnPosition = landingPosition +
+            new Vector3(spawnStartOffset.x, spawnStartOffset.y, 0f);
 
         GameObject enemy = Instantiate(template, spawnPosition, template.transform.rotation);
         enemy.name = template.name + " (Spawned)";
@@ -620,6 +626,8 @@ public class CharMovement : MonoBehaviour
         Rigidbody2D enemyBody = enemy.GetComponent<Rigidbody2D>();
         Collider2D enemyCollider = enemy.GetComponent<Collider2D>();
         Enemy1AI enemyAI = enemy.GetComponent<Enemy1AI>();
+        Enemy2Spitter enemySpitter = enemy.GetComponent<Enemy2Spitter>();
+        Animator enemyAnimator = enemy.GetComponent<Animator>();
         if (enemyBody == null || enemyCollider == null)
         {
             Debug.LogError("The enemy template needs a Rigidbody2D and a Collider2D.", enemy);
@@ -628,27 +636,21 @@ public class CharMovement : MonoBehaviour
         }
 
         playerAttack.RegisterTarget(enemy);
-        if (!spawnWithBreach)
-            return;
-
         enemyBody.simulated = false;
         enemyCollider.enabled = false;
         if (enemyAI != null)
             enemyAI.BeginBreach();
+        else if (enemySpitter != null)
+            enemySpitter.BeginSpawn();
         else
-        {
-            Animator enemyAnimator = enemy.GetComponent<Animator>();
-            if (enemyAnimator == null)
-                Debug.LogError("The enemy template needs an Animator with a breach state.", enemy);
-            else
-                enemyAnimator.Play("breach", 0, 0f);
-        }
+            enemyAnimator.Play("breach", 0, 0f);
 
         StartCoroutine(AnimateEnemySpawn(
             enemy.transform,
             enemyBody,
             enemyCollider,
             enemyAI,
+            enemySpitter,
             spawnPosition,
             landingPosition,
             launchJumpHeight));
@@ -671,6 +673,7 @@ public class CharMovement : MonoBehaviour
         Rigidbody2D enemyBody,
         Collider2D enemyCollider,
         Enemy1AI enemyAI,
+        Enemy2Spitter enemySpitter,
         Vector3 startPosition,
         Vector3 landingPosition,
         float launchJumpHeight)
@@ -695,6 +698,8 @@ public class CharMovement : MonoBehaviour
         enemyBody.linearVelocity = Vector2.zero;
         if (enemyAI != null)
             enemyAI.FinishBreach();
+        else if (enemySpitter != null)
+            enemySpitter.FinishSpawn();
     }
 
     bool IsGrounded()

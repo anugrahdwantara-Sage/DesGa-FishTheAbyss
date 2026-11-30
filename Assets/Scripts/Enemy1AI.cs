@@ -12,11 +12,13 @@ public class Enemy1AI : MonoBehaviour
     [SerializeField] float attackCooldown = 1.5f;
     [SerializeField] float attackDuration = 0.75f;
     [SerializeField] float launchJumpHeight = 1.5f;
+    [SerializeField] Vector2 spawnStartOffset = new Vector2(0f, -2f);
     [SerializeField] float chaseJumpForce = 8f;
     [SerializeField] float chaseJumpCooldown = 0.8f;
     [SerializeField] float chaseJumpTargetHeight = 0.35f;
 
     public float LaunchJumpHeight => launchJumpHeight;
+    public Vector2 SpawnStartOffset => spawnStartOffset;
 
     readonly ContactPoint2D[] contacts = new ContactPoint2D[8];
     Rigidbody2D body;

@@ -213,9 +213,10 @@ MonoBehaviour:
   attackCooldown: 1.5
   attackDuration: 0.75
   launchJumpHeight: 3
+  spawnStartOffset: {x: 5, y: -2}
   chaseJumpForce: 8
   chaseJumpCooldown: 0.8
-  chaseJumpTargetHeight: 10000
+  chaseJumpTargetHeight: 100000
 --- !u!114 &1756741345215027073
 MonoBehaviour:
   m_ObjectHideFlags: 0

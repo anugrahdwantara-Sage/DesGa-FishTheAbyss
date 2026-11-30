@@ -213,6 +213,8 @@ MonoBehaviour:
   keepDistance: 6
   attackCooldown: 2.5
   chaseSpeed: 1.5
+  launchJumpHeight: 3
+  spawnStartOffset: {x: 0, y: -2}
   lineOfSightMask:
     serializedVersion: 2
     m_Bits: 4294967295
