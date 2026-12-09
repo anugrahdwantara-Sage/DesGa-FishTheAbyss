@@ -1,0 +1,81 @@
+{
+ "Panel_9Slice": {
+  "w": 128,
+  "h": 128,
+  "sliced_border_px": 40,
+  "unity": "Sprite Mode Single, Mesh Type Full Rect, Border L/R/T/B = 40, Image Type Sliced (or Tiled, middle tile 48 px)"
+ },
+ "Slot": {
+  "w": 80,
+  "h": 80
+ },
+ "Slot_Selected": {
+  "w": 96,
+  "h": 96,
+  "note": "overlay, 96x96; place centred over a Slot (80x80)"
+ },
+ "Preview_Frame": {
+  "w": 96,
+  "h": 96
+ },
+ "Tab_Normal": {
+  "w": 64,
+  "h": 74
+ },
+ "Tab_Selected": {
+  "w": 64,
+  "h": 74
+ },
+ "Arrow_Left": {
+  "w": 26,
+  "h": 34
+ },
+ "Arrow_Right": {
+  "w": 26,
+  "h": 34
+ },
+ "Divider": {
+  "w": 240,
+  "h": 16
+ },
+ "Tab_Icon_Items": {
+  "w": 34,
+  "h": 34
+ },
+ "Tab_Icon_Fish": {
+  "w": 34,
+  "h": 34
+ },
+ "Tab_Icon_Gear": {
+  "w": 34,
+  "h": 34
+ },
+ "Tab_Icon_Keys": {
+  "w": 34,
+  "h": 34
+ },
+ "Item_Cave_Carp": {
+  "w": 50,
+  "h": 50
+ },
+ "Item_Glow_Fish": {
+  "w": 50,
+  "h": 50
+ },
+ "Item_Red_Snapper": {
+  "w": 50,
+  "h": 50
+ },
+ "Item_Worm_Bait": {
+  "w": 50,
+  "h": 50
+ },
+ "Item_Spinner_Lure": {
+  "w": 50,
+  "h": 50
+ },
+ "Item_Old_Key": {
+  "w": 50,
+  "h": 50
+ }
+}

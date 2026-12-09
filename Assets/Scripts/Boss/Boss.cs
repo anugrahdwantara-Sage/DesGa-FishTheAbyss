@@ -88,6 +88,7 @@ public class Boss : MonoBehaviour
     public int CurrentHealth { get; private set; }
     public int MaxHealth => maxHealth;
     public bool IsEmerging => state == State.Intro;
+    public static bool IsAnyBossEmerging { get; private set; }
 
     State state;
     State lastAttack;
@@ -443,6 +444,8 @@ public class Boss : MonoBehaviour
 
     void OnDestroy()
     {
+        if (state == State.Intro)
+            IsAnyBossEmerging = false;
         UnregisterHookTargets();
     }
 
@@ -482,6 +485,7 @@ public class Boss : MonoBehaviour
     {
         state = next;
         startedAt = Time.time;
+        IsAnyBossEmerging = state == State.Intro;
     }
 
     void Pose(Vector2 position, float swim, float coil, float tail)

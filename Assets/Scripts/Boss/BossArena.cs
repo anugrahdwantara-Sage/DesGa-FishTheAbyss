@@ -5,6 +5,7 @@ using UnityEngine.SceneManagement;
 public class BossArena : MonoBehaviour
 {
     public const string SceneName = "BossArena";
+    public const string BossDefeatedFlag = "BossDefeated";
 
     [SerializeField] Boss bossPrefab;
     [SerializeField] Transform bossSpawnPoint;
@@ -31,7 +32,8 @@ public class BossArena : MonoBehaviour
     Vector3[] backgroundStarts;
     float shakeEnds;
     float introCameraBlend;
-    bool reloading;
+
+    public bool IsBossIntroRunning => fight == Fight.Active && boss != null && boss.IsEmerging;
 
     void Start()
     {
@@ -50,12 +52,24 @@ public class BossArena : MonoBehaviour
         backgroundStarts = new Vector3[parallaxBackgrounds.Length];
         for (int i = 0; i < parallaxBackgrounds.Length; i++)
             backgroundStarts[i] = parallaxBackgrounds[i].position;
+
+        if (GameSession.Instance != null && GameSession.Instance.flags.Contains(BossDefeatedFlag))
+        {
+            fight = Fight.Won;
+            if (barrier != null)
+                barrier.SetActive(false);
+            if (returnPortal != null)
+                returnPortal.SetActive(true);
+        }
     }
 
     public bool TryCatchBoss(CharMovement character, Transform fishingSpawn)
     {
         if (fight != Fight.Ready || character != movement || player == null ||
             (fishingSpawn != leftFishingSpawn && fishingSpawn != rightFishingSpawn))
+            return false;
+
+        if (GameSession.Instance != null && GameSession.Instance.flags.Contains(BossDefeatedFlag))
             return false;
 
         Vector3 spawnPosition = bossSpawnPoint.position;
@@ -67,19 +81,6 @@ public class BossArena : MonoBehaviour
         returnPortal.SetActive(false);
         boss.Begin(player, spawnPosition, swimBounds, headReach);
         return true;
-    }
-
-    void Update()
-    {
-        if (!reloading && (movement == null || player == null || player.CurrentHealth <= 0))
-        {
-            reloading = true;
-            Scene scene = gameObject.scene;
-            if (scene.buildIndex >= 0)
-                SceneManager.LoadSceneAsync(scene.buildIndex);
-            else
-                SceneManager.LoadSceneAsync(scene.name);
-        }
     }
 
     void LateUpdate()
@@ -124,6 +125,11 @@ public class BossArena : MonoBehaviour
     void Finish()
     {
         fight = Fight.Won;
+        if (GameSession.Instance != null)
+        {
+            GameSession.Instance.flags.Add(BossDefeatedFlag);
+            GameSession.Instance.GrantBossDefeatedLoot();
+        }
         barrier.SetActive(false);
         returnPortal.SetActive(true);
     }

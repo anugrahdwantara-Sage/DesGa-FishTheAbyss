@@ -2,17 +2,11 @@ using UnityEngine;
 
 public class BruteVictoryGate : MonoBehaviour
 {
+    public const string BruteDefeatedFlag = "BruteDefeated";
+
     [SerializeField] BruteFishingSpawn fishingSpawn;
     [SerializeField] GameObject openPortal;
     [SerializeField] GameObject lockedVisual;
-
-    static bool bruteDefeated;
-
-    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
-    static void ResetSession()
-    {
-        bruteDefeated = false;
-    }
 
     void OnEnable()
     {
@@ -21,7 +15,9 @@ public class BruteVictoryGate : MonoBehaviour
 
     void Start()
     {
-        SetOpen(bruteDefeated);
+        bool defeated = GameSession.Instance != null &&
+            GameSession.Instance.flags.Contains(BruteDefeatedFlag);
+        SetOpen(defeated);
     }
 
     void OnDisable()
@@ -31,7 +27,7 @@ public class BruteVictoryGate : MonoBehaviour
 
     void Open()
     {
-        bruteDefeated = true;
+        GameSession.Instance?.flags.Add(BruteDefeatedFlag);
         SetOpen(true);
     }
 

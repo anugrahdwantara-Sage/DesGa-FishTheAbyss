@@ -456,6 +456,7 @@ public class Enemy2Spitter : MonoBehaviour, IDamageable
         }
 
         animator.SetBool(IsDeadParameter, true);
+        GameSession.Instance?.GrantEnemyDefeatedLoot();
         OnDeath?.Invoke();
         Destroy(gameObject);
     }

@@ -1,0 +1,77 @@
+{
+ "file": "Boss-Dash-FX.aseprite",
+ "canvas": [
+  256,
+  160
+ ],
+ "layers_bottom_to_top": [
+  "Glow",
+  "Water",
+  "Spray"
+ ],
+ "note": "Tag ranges are inclusive and 0-based. Frame count = end - start + 1. All FX are drawn for a dash toward the RIGHT; rotate/flip the FX object with the dash direction.",
+ "origin_head_px": [
+  64,
+  80
+ ],
+ "origin_head_pivot_normalised": [
+  0.25,
+  0.5
+ ],
+ "tags": {
+  "Telegraph": {
+   "from": 0,
+   "to": 7,
+   "frames": 8,
+   "frame_ms": 80,
+   "loop": true,
+   "anchor": "head origin (64,80)",
+   "chevrons_px_from_origin": [
+    62,
+    96,
+    130
+   ],
+   "purpose": "charge ring at the head + direction chevrons, play (looping) while the boss prepares the dash"
+  },
+  "Burst": {
+   "from": 8,
+   "to": 13,
+   "frames": 6,
+   "frame_ms": 60,
+   "loop": false,
+   "anchor": "head origin (64,80)",
+   "purpose": "one-shot shock ring + speed lines at the moment the dash starts"
+  },
+  "TrailLoop": {
+   "from": 14,
+   "to": 21,
+   "frames": 8,
+   "frame_ms": 50,
+   "loop": true,
+   "anchor": "head side = RIGHT edge of the sprite",
+   "tile_width_px": 256,
+   "seamless_period_px": 128,
+   "content_height_px": 104,
+   "canvas_height_px": 160,
+   "purpose": "speed streaks/mist/droplets behind the head, tiled along the body (Draw Mode Tiled), streams to the left"
+  },
+  "TrailFade": {
+   "from": 22,
+   "to": 24,
+   "frames": 3,
+   "frame_ms": 60,
+   "loop": false,
+   "anchor": "same as TrailLoop",
+   "purpose": "trail shrinks and disappears when the dash pass ends"
+  }
+ },
+ "sprite_import_notes": "Filter Point, no compression, Mesh Type Full Rect and Wrap Mode Repeat for the TrailLoop frames so Draw Mode Tiled works. Trail pivot = (1.0, 0.5) so the right edge sits at the head.",
+ "suggested_unity_timing_defaults": {
+  "telegraph_seconds": 0.8,
+  "burst_at_dash_start": true,
+  "dash_speed_units_per_second": "about one screen width in 0.6 s (serialized)",
+  "passes_per_attack": 3,
+  "pause_between_passes_seconds": 0.25,
+  "return_to_arena_seconds": 1.2
+ }
+}

@@ -1,0 +1,1588 @@
+fileFormatVersion: 2
+guid: a8a40a4445108be47a7ba846cacd0865
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 320648143457571594
+    second: Boss-Dash-FX-telegraph_0
+  - first:
+      213: 5069460371442241045
+    second: Boss-Dash-FX-telegraph_1
+  - first:
+      213: -6934706326065678069
+    second: Boss-Dash-FX-telegraph_2
+  - first:
+      213: 4384196825998551396
+    second: Boss-Dash-FX-telegraph_3
+  - first:
+      213: 1143649547032283115
+    second: Boss-Dash-FX-telegraph_4
+  - first:
+      213: 6716865867768461746
+    second: Boss-Dash-FX-telegraph_5
+  - first:
+      213: 2517027063328010963
+    second: Boss-Dash-FX-telegraph_6
+  - first:
+      213: 6946504084340384409
+    second: Boss-Dash-FX-telegraph_7
+  - first:
+      213: -3536053959514126707
+    second: Boss-Dash-FX-telegraph_8
+  - first:
+      213: 1468755830000333291
+    second: Boss-Dash-FX-telegraph_9
+  - first:
+      213: -5410327366586595326
+    second: Boss-Dash-FX-telegraph_10
+  - first:
+      213: -3669328476455165717
+    second: Boss-Dash-FX-telegraph_11
+  - first:
+      213: 3570696554075074231
+    second: Boss-Dash-FX-telegraph_12
+  - first:
+      213: -4435487351644760041
+    second: Boss-Dash-FX-telegraph_13
+  - first:
+      213: 8733186189957939546
+    second: Boss-Dash-FX-telegraph_14
+  - first:
+      213: 1062160331321694340
+    second: Boss-Dash-FX-telegraph_15
+  - first:
+      213: 5837473643288013061
+    second: Boss-Dash-FX-telegraph_16
+  - first:
+      213: 6025045650140178123
+    second: Boss-Dash-FX-telegraph_17
+  - first:
+      213: 2201549569769090839
+    second: Boss-Dash-FX-telegraph_18
+  - first:
+      213: 4170204083500653943
+    second: Boss-Dash-FX-telegraph_19
+  - first:
+      213: 4691214138438012565
+    second: Boss-Dash-FX-telegraph_20
+  - first:
+      213: 3836418338653807154
+    second: Boss-Dash-FX-telegraph_21
+  - first:
+      213: 5472139345690770280
+    second: Boss-Dash-FX-telegraph_22
+  - first:
+      213: -6846050616029153183
+    second: Boss-Dash-FX-telegraph_23
+  - first:
+      213: 5456179208669419800
+    second: Boss-Dash-FX-telegraph_24
+  - first:
+      213: -6156388248748900438
+    second: Boss-Dash-FX-telegraph_25
+  - first:
+      213: 1711319021560665580
+    second: Boss-Dash-FX-telegraph_26
+  - first:
+      213: -4384243157101491302
+    second: Boss-Dash-FX-telegraph_27
+  - first:
+      213: 2743605203107198381
+    second: Boss-Dash-FX-telegraph_28
+  - first:
+      213: -6484183914035803710
+    second: Boss-Dash-FX-telegraph_29
+  - first:
+      213: -8895847377914854285
+    second: Boss-Dash-FX-telegraph_30
+  - first:
+      213: -4786137305698201228
+    second: Boss-Dash-FX-telegraph_31
+  - first:
+      213: 8208022622009615303
+    second: Boss-Dash-FX-telegraph_32
+  - first:
+      213: 357497208360654831
+    second: Boss-Dash-FX-telegraph_33
+  - first:
+      213: 5612395784205572548
+    second: Boss-Dash-FX-telegraph_34
+  - first:
+      213: -4218447567516333391
+    second: Boss-Dash-FX-telegraph_35
+  - first:
+      213: 8822183250771573944
+    second: Boss-Dash-FX-telegraph_36
+  - first:
+      213: -4288774372890584707
+    second: Boss-Dash-FX-telegraph_37
+  - first:
+      213: 6591525898843725783
+    second: Boss-Dash-FX-telegraph_38
+  - first:
+      213: -5007986890621491889
+    second: Boss-Dash-FX-telegraph_39
+  - first:
+      213: 4423756542138908676
+    second: Boss-Dash-FX-telegraph_40
+  - first:
+      213: -2164823743944055517
+    second: Boss-Dash-FX-telegraph_41
+  - first:
+      213: -5552140935591773020
+    second: Boss-Dash-FX-telegraph_42
+  - first:
+      213: 2868811419859025443
+    second: Boss-Dash-FX-telegraph_43
+  - first:
+      213: 6353683790998422306
+    second: Boss-Dash-FX-telegraph_44
+  - first:
+      213: 7581641306847541373
+    second: Boss-Dash-FX-telegraph_45
+  - first:
+      213: -4377912011578656399
+    second: Boss-Dash-FX-telegraph_46
+  - first:
+      213: -4159523508018379188
+    second: Boss-Dash-FX-telegraph_47
+  - first:
+      213: -8851991375110072739
+    second: Boss-Dash-FX-telegraph_48
+  - first:
+      213: -6825973546059239160
+    second: Boss-Dash-FX-telegraph_49
+  - first:
+      213: 88044855467134618
+    second: Boss-Dash-FX-telegraph_50
+  - first:
+      213: -1307049242726774252
+    second: Boss-Dash-FX-telegraph_51
+  - first:
+      213: 4829659344932134990
+    second: Boss-Dash-FX-telegraph_52
+  - first:
+      213: 104312343406380496
+    second: Boss-Dash-FX-telegraph_53
+  - first:
+      213: -2330397487606572453
+    second: Boss-Dash-FX-telegraph_54
+  - first:
+      213: -999266409017172529
+    second: Boss-Dash-FX-telegraph_55
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Boss-Dash-FX-telegraph_0
+      rect:
+        serializedVersion: 2
+        x: 14
+        y: 1186
+        width: 8
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a035da0a9cb237400800000000000000
+      internalID: 320648143457571594
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boss-Dash-FX-telegraph_1
+      rect:
+        serializedVersion: 2
+        x: 24
+        y: 1143
+        width: 76
+        height: 92
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 51e0cb249575a5640800000000000000
+      internalID: 5069460371442241045
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boss-Dash-FX-telegraph_2
+      rect:
+        serializedVersion: 2
+        x: 99
+        y: 1186
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b09733d8659f2cf90800000000000000
+      internalID: -6934706326065678069
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boss-Dash-FX-telegraph_3
+      rect:
+        serializedVersion: 2
+        x: 119
+        y: 1185
+        width: 19
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 469e907e8cbc7dc30800000000000000
+      internalID: 4384196825998551396
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boss-Dash-FX-telegraph_4
+      rect:
+        serializedVersion: 2
+        x: 153
+        y: 1185
+        width: 19
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: be74566243f0fdf00800000000000000
+      internalID: 1143649547032283115
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boss-Dash-FX-telegraph_5
+      rect:
+        serializedVersion: 2
+        x: 187
+        y: 1185
+        width: 19
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2b9f8445be9173d50800000000000000
+      internalID: 6716865867768461746
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boss-Dash-FX-telegraph_6
+      rect:
+        serializedVersion: 2
+        x: 73
+        y: 1160
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3d2f5bf37c64ee220800000000000000
+      internalID: 2517027063328010963
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boss-Dash-FX-telegraph_7
+      rect:
+        serializedVersion: 2
+        x: 88
+        y: 1150
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 992a8e919a0f66060800000000000000
+      internalID: 6946504084340384409
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boss-Dash-FX-telegraph_8
+      rect:
+        serializedVersion: 2
+        x: 8
+        y: 1059
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d860c8c98a96deec0800000000000000
+      internalID: -3536053959514126707
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boss-Dash-FX-telegraph_9
+      rect:
+        serializedVersion: 2
+        x: 18
+        y: 983
+        width: 87
+        height: 109
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: be134f445a1126410800000000000000
+      internalID: 1468755830000333291
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boss-Dash-FX-telegraph_10
+      rect:
+        serializedVersion: 2
+        x: 14
+        y: 1035
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 208080cdce7aae4b0800000000000000
+      internalID: -5410327366586595326
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boss-Dash-FX-telegraph_11
+      rect:
+        serializedVersion: 2
+        x: 119
+        y: 1025
+        width: 19
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: be02aac013de31dc0800000000000000
+      internalID: -3669328476455165717
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boss-Dash-FX-telegraph_12
+      rect:
+        serializedVersion: 2
+        x: 153
+        y: 1025
+        width: 19
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7be2b5af899ad8130800000000000000
+      internalID: 3570696554075074231
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boss-Dash-FX-telegraph_13
+      rect:
+        serializedVersion: 2
+        x: 187
+        y: 1025
+        width: 19
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 718d97ff0cbf172c0800000000000000
+      internalID: -4435487351644760041
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boss-Dash-FX-telegraph_14
+      rect:
+        serializedVersion: 2
+        x: 88
+        y: 990
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a514ac1c192823970800000000000000
+      internalID: 8733186189957939546
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boss-Dash-FX-telegraph_15
+      rect:
+        serializedVersion: 2
+        x: 11
+        y: 898
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 488d0fa913d8dbe00800000000000000
+      internalID: 1062160331321694340
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boss-Dash-FX-telegraph_16
+      rect:
+        serializedVersion: 2
+        x: 20
+        y: 826
+        width: 86
+        height: 104
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 50923eda95fd20150800000000000000
+      internalID: 5837473643288013061
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boss-Dash-FX-telegraph_17
+      rect:
+        serializedVersion: 2
+        x: 16
+        y: 875
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bc62e14c8134d9350800000000000000
+      internalID: 6025045650140178123
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boss-Dash-FX-telegraph_18
+      rect:
+        serializedVersion: 2
+        x: 119
+        y: 865
+        width: 19
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 71f208d5ba97d8e10800000000000000
+      internalID: 2201549569769090839
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boss-Dash-FX-telegraph_19
+      rect:
+        serializedVersion: 2
+        x: 153
+        y: 865
+        width: 19
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 77d90fde48a8fd930800000000000000
+      internalID: 4170204083500653943
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boss-Dash-FX-telegraph_20
+      rect:
+        serializedVersion: 2
+        x: 187
+        y: 865
+        width: 19
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 59e43ee576a8a1140800000000000000
+      internalID: 4691214138438012565
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boss-Dash-FX-telegraph_21
+      rect:
+        serializedVersion: 2
+        x: 87
+        y: 832
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 232214d1722bd3530800000000000000
+      internalID: 3836418338653807154
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boss-Dash-FX-telegraph_22
+      rect:
+        serializedVersion: 2
+        x: 16
+        y: 735
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 86b36550eb1f0fb40800000000000000
+      internalID: 5472139345690770280
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boss-Dash-FX-telegraph_23
+      rect:
+        serializedVersion: 2
+        x: 22
+        y: 673
+        width: 98
+        height: 92
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 168fc359c31fdf0a0800000000000000
+      internalID: -6846050616029153183
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boss-Dash-FX-telegraph_24
+      rect:
+        serializedVersion: 2
+        x: 119
+        y: 705
+        width: 19
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 819dc9b051e38bb40800000000000000
+      internalID: 5456179208669419800
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boss-Dash-FX-telegraph_25
+      rect:
+        serializedVersion: 2
+        x: 153
+        y: 705
+        width: 19
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aafbee5718d109aa0800000000000000
+      internalID: -6156388248748900438
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boss-Dash-FX-telegraph_26
+      rect:
+        serializedVersion: 2
+        x: 187
+        y: 705
+        width: 19
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ce51e794593dfb710800000000000000
+      internalID: 1711319021560665580
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boss-Dash-FX-telegraph_27
+      rect:
+        serializedVersion: 2
+        x: 83
+        y: 678
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a9b470cc31a0823c0800000000000000
+      internalID: -4384243157101491302
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boss-Dash-FX-telegraph_28
+      rect:
+        serializedVersion: 2
+        x: 82
+        y: 651
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: da53e1f556e331620800000000000000
+      internalID: 2743605203107198381
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boss-Dash-FX-telegraph_29
+      rect:
+        serializedVersion: 2
+        x: 24
+        y: 572
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2c90899b51d8306a0800000000000000
+      internalID: -6484183914035803710
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boss-Dash-FX-telegraph_30
+      rect:
+        serializedVersion: 2
+        x: 29
+        y: 523
+        width: 83
+        height: 75
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3748b4721f99b8480800000000000000
+      internalID: -8895847377914854285
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boss-Dash-FX-telegraph_31
+      rect:
+        serializedVersion: 2
+        x: 116
+        y: 542
+        width: 22
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4711d9f7a79349db0800000000000000
+      internalID: -4786137305698201228
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boss-Dash-FX-telegraph_32
+      rect:
+        serializedVersion: 2
+        x: 153
+        y: 545
+        width: 19
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7c3e0453611c8e170800000000000000
+      internalID: 8208022622009615303
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boss-Dash-FX-telegraph_33
+      rect:
+        serializedVersion: 2
+        x: 187
+        y: 545
+        width: 19
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fe7d78021d516f400800000000000000
+      internalID: 357497208360654831
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boss-Dash-FX-telegraph_34
+      rect:
+        serializedVersion: 2
+        x: 79
+        y: 501
+        width: 16
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4c91970ea3c33ed40800000000000000
+      internalID: 5612395784205572548
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boss-Dash-FX-telegraph_35
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 369
+        width: 72
+        height: 61
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1ba0492a9401575c0800000000000000
+      internalID: -4218447567516333391
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boss-Dash-FX-telegraph_36
+      rect:
+        serializedVersion: 2
+        x: 107
+        y: 384
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8bcf3a5bce0be6a70800000000000000
+      internalID: 8822183250771573944
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boss-Dash-FX-telegraph_37
+      rect:
+        serializedVersion: 2
+        x: 119
+        y: 385
+        width: 19
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d79de064e663b74c0800000000000000
+      internalID: -4288774372890584707
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boss-Dash-FX-telegraph_38
+      rect:
+        serializedVersion: 2
+        x: 153
+        y: 385
+        width: 19
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7df1e50b1edc97b50800000000000000
+      internalID: 6591525898843725783
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boss-Dash-FX-telegraph_39
+      rect:
+        serializedVersion: 2
+        x: 187
+        y: 385
+        width: 19
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f4561b8d47e008ab0800000000000000
+      internalID: -5007986890621491889
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boss-Dash-FX-telegraph_40
+      rect:
+        serializedVersion: 2
+        x: 61
+        y: 338
+        width: 29
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 40000031327546d30800000000000000
+      internalID: 4423756542138908676
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boss-Dash-FX-telegraph_41
+      rect:
+        serializedVersion: 2
+        x: 15
+        y: 210
+        width: 84
+        height: 59
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 32522ec464005f1e0800000000000000
+      internalID: -2164823743944055517
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boss-Dash-FX-telegraph_42
+      rect:
+        serializedVersion: 2
+        x: 101
+        y: 225
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4acb52f4c35d2f2b0800000000000000
+      internalID: -5552140935591773020
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boss-Dash-FX-telegraph_43
+      rect:
+        serializedVersion: 2
+        x: 119
+        y: 225
+        width: 19
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 32ef74869c010d720800000000000000
+      internalID: 2868811419859025443
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boss-Dash-FX-telegraph_44
+      rect:
+        serializedVersion: 2
+        x: 153
+        y: 225
+        width: 19
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2234e91aeb1dc2850800000000000000
+      internalID: 6353683790998422306
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boss-Dash-FX-telegraph_45
+      rect:
+        serializedVersion: 2
+        x: 187
+        y: 225
+        width: 19
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d78731d6996673960800000000000000
+      internalID: 7581641306847541373
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boss-Dash-FX-telegraph_46
+      rect:
+        serializedVersion: 2
+        x: 61
+        y: 180
+        width: 26
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 17930fb78388e33c0800000000000000
+      internalID: -4377912011578656399
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boss-Dash-FX-telegraph_47
+      rect:
+        serializedVersion: 2
+        x: 89
+        y: 188
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c468da558676646c0800000000000000
+      internalID: -4159523508018379188
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boss-Dash-FX-telegraph_48
+      rect:
+        serializedVersion: 2
+        x: 14
+        y: 66
+        width: 8
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d561eb38eb8672580800000000000000
+      internalID: -8851991375110072739
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boss-Dash-FX-telegraph_49
+      rect:
+        serializedVersion: 2
+        x: 34
+        y: 49
+        width: 63
+        height: 61
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 801fce4b9354541a0800000000000000
+      internalID: -6825973546059239160
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boss-Dash-FX-telegraph_50
+      rect:
+        serializedVersion: 2
+        x: 99
+        y: 66
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a9e4b6e545cc83100800000000000000
+      internalID: 88044855467134618
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boss-Dash-FX-telegraph_51
+      rect:
+        serializedVersion: 2
+        x: 119
+        y: 65
+        width: 19
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 41ac35783ad6cdde0800000000000000
+      internalID: -1307049242726774252
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boss-Dash-FX-telegraph_52
+      rect:
+        serializedVersion: 2
+        x: 153
+        y: 65
+        width: 19
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e4063d8e595660340800000000000000
+      internalID: 4829659344932134990
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boss-Dash-FX-telegraph_53
+      rect:
+        serializedVersion: 2
+        x: 187
+        y: 65
+        width: 19
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0d50d6e0687927100800000000000000
+      internalID: 104312343406380496
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boss-Dash-FX-telegraph_54
+      rect:
+        serializedVersion: 2
+        x: 61
+        y: 23
+        width: 24
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b5a5fbdf4d3c8afd0800000000000000
+      internalID: -2330397487606572453
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boss-Dash-FX-telegraph_55
+      rect:
+        serializedVersion: 2
+        x: 88
+        y: 30
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fcd1d8ece74e122f0800000000000000
+      internalID: -999266409017172529
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Boss-Dash-FX-telegraph_0: 320648143457571594
+      Boss-Dash-FX-telegraph_1: 5069460371442241045
+      Boss-Dash-FX-telegraph_10: -5410327366586595326
+      Boss-Dash-FX-telegraph_11: -3669328476455165717
+      Boss-Dash-FX-telegraph_12: 3570696554075074231
+      Boss-Dash-FX-telegraph_13: -4435487351644760041
+      Boss-Dash-FX-telegraph_14: 8733186189957939546
+      Boss-Dash-FX-telegraph_15: 1062160331321694340
+      Boss-Dash-FX-telegraph_16: 5837473643288013061
+      Boss-Dash-FX-telegraph_17: 6025045650140178123
+      Boss-Dash-FX-telegraph_18: 2201549569769090839
+      Boss-Dash-FX-telegraph_19: 4170204083500653943
+      Boss-Dash-FX-telegraph_2: -6934706326065678069
+      Boss-Dash-FX-telegraph_20: 4691214138438012565
+      Boss-Dash-FX-telegraph_21: 3836418338653807154
+      Boss-Dash-FX-telegraph_22: 5472139345690770280
+      Boss-Dash-FX-telegraph_23: -6846050616029153183
+      Boss-Dash-FX-telegraph_24: 5456179208669419800
+      Boss-Dash-FX-telegraph_25: -6156388248748900438
+      Boss-Dash-FX-telegraph_26: 1711319021560665580
+      Boss-Dash-FX-telegraph_27: -4384243157101491302
+      Boss-Dash-FX-telegraph_28: 2743605203107198381
+      Boss-Dash-FX-telegraph_29: -6484183914035803710
+      Boss-Dash-FX-telegraph_3: 4384196825998551396
+      Boss-Dash-FX-telegraph_30: -8895847377914854285
+      Boss-Dash-FX-telegraph_31: -4786137305698201228
+      Boss-Dash-FX-telegraph_32: 8208022622009615303
+      Boss-Dash-FX-telegraph_33: 357497208360654831
+      Boss-Dash-FX-telegraph_34: 5612395784205572548
+      Boss-Dash-FX-telegraph_35: -4218447567516333391
+      Boss-Dash-FX-telegraph_36: 8822183250771573944
+      Boss-Dash-FX-telegraph_37: -4288774372890584707
+      Boss-Dash-FX-telegraph_38: 6591525898843725783
+      Boss-Dash-FX-telegraph_39: -5007986890621491889
+      Boss-Dash-FX-telegraph_4: 1143649547032283115
+      Boss-Dash-FX-telegraph_40: 4423756542138908676
+      Boss-Dash-FX-telegraph_41: -2164823743944055517
+      Boss-Dash-FX-telegraph_42: -5552140935591773020
+      Boss-Dash-FX-telegraph_43: 2868811419859025443
+      Boss-Dash-FX-telegraph_44: 6353683790998422306
+      Boss-Dash-FX-telegraph_45: 7581641306847541373
+      Boss-Dash-FX-telegraph_46: -4377912011578656399
+      Boss-Dash-FX-telegraph_47: -4159523508018379188
+      Boss-Dash-FX-telegraph_48: -8851991375110072739
+      Boss-Dash-FX-telegraph_49: -6825973546059239160
+      Boss-Dash-FX-telegraph_5: 6716865867768461746
+      Boss-Dash-FX-telegraph_50: 88044855467134618
+      Boss-Dash-FX-telegraph_51: -1307049242726774252
+      Boss-Dash-FX-telegraph_52: 4829659344932134990
+      Boss-Dash-FX-telegraph_53: 104312343406380496
+      Boss-Dash-FX-telegraph_54: -2330397487606572453
+      Boss-Dash-FX-telegraph_55: -999266409017172529
+      Boss-Dash-FX-telegraph_6: 2517027063328010963
+      Boss-Dash-FX-telegraph_7: 6946504084340384409
+      Boss-Dash-FX-telegraph_8: -3536053959514126707
+      Boss-Dash-FX-telegraph_9: 1468755830000333291
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

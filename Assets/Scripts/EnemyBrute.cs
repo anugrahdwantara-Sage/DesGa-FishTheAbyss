@@ -229,6 +229,7 @@ public class EnemyBrute : MonoBehaviour, IDamageable
             knockback.Cancel();
             bodyCollider.enabled = false;
             body.simulated = false;
+            GameSession.Instance?.GrantEnemyDefeatedLoot();
             OnDeath?.Invoke();
             Destroy(gameObject);
             return;

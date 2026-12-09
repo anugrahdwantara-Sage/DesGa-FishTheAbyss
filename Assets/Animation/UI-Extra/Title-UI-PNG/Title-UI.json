@@ -1,0 +1,77 @@
+{
+ "canvas": [
+  1280,
+  720
+ ],
+ "centre_x": 700,
+ "fonts": "Cinzel Decorative Regular (title), Cinzel SemiBold (menu), both OFL",
+ "note": "positions are canvas pixels, y down, designed over the 1280x720 background (2x of the 640x360 Title-Background). Backdrop is an optional soft dark vignette behind the text. Selected variants are brighter with side flourishes.",
+ "items": {
+  "Backdrop": {
+   "x": 212,
+   "y": 56,
+   "w": 977,
+   "h": 489
+  },
+  "Title Top Ornament": {
+   "x": 462,
+   "y": 40,
+   "w": 476,
+   "h": 36
+  },
+  "Title": {
+   "x": 237,
+   "y": 58,
+   "w": 925,
+   "h": 199
+  },
+  "Title Ornament": {
+   "x": 344,
+   "y": 202,
+   "w": 712,
+   "h": 85
+  },
+  "Title Sparkles": {
+   "x": 315,
+   "y": 44,
+   "w": 812,
+   "h": 126
+  },
+  "Start": {
+   "x": 599,
+   "y": 332,
+   "w": 201,
+   "h": 54
+  },
+  "Setting": {
+   "x": 561,
+   "y": 404,
+   "w": 278,
+   "h": 54
+  },
+  "Exit": {
+   "x": 624,
+   "y": 476,
+   "w": 151,
+   "h": 54
+  },
+  "Start (Selected)": {
+   "x": 479,
+   "y": 288,
+   "w": 441,
+   "h": 137
+  },
+  "Setting (Selected)": {
+   "x": 442,
+   "y": 360,
+   "w": 515,
+   "h": 137
+  },
+  "Exit (Selected)": {
+   "x": 504,
+   "y": 432,
+   "w": 391,
+   "h": 137
+  }
+ }
+}

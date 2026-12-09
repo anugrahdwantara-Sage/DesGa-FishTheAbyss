@@ -1,0 +1,58 @@
+{
+ "canvas": [
+  1280,
+  720
+ ],
+ "centre_x": 640,
+ "items": {
+  "Dim Overlay": {
+   "x": 0,
+   "y": 0,
+   "w": 1280,
+   "h": 720
+  },
+  "Empty Vessels": {
+   "x": 508,
+   "y": 158,
+   "w": 264,
+   "h": 53
+  },
+  "Title": {
+   "x": 260,
+   "y": 269,
+   "w": 763,
+   "h": 101
+  },
+  "Title Ornament": {
+   "x": 319,
+   "y": 366,
+   "w": 643,
+   "h": 29
+  },
+  "Respawn": {
+   "x": 515,
+   "y": 435,
+   "w": 251,
+   "h": 45
+  },
+  "Back to Menu": {
+   "x": 437,
+   "y": 505,
+   "w": 405,
+   "h": 45
+  },
+  "Respawn (Selected)": {
+   "x": 448,
+   "y": 424,
+   "w": 384,
+   "h": 67
+  },
+  "Back to Menu (Selected)": {
+   "x": 371,
+   "y": 494,
+   "w": 538,
+   "h": 67
+  }
+ },
+ "note": "Dim Overlay is full-screen (1280x720) and should stretch to the screen; text is Cinzel SemiBold; menu items normal=72% opaque, Selected=bright with markers."
+}

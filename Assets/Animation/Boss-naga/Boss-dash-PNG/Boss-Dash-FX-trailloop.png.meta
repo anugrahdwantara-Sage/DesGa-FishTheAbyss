@@ -1,0 +1,626 @@
+fileFormatVersion: 2
+guid: c863baea999cac2448b9aa06bdc71987
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 6566883159567015608
+    second: Boss-Dash-FX-trailloop_0
+  - first:
+      213: 1505596070193614580
+    second: Boss-Dash-FX-trailloop_1
+  - first:
+      213: 393155245325360548
+    second: Boss-Dash-FX-trailloop_2
+  - first:
+      213: -6858923957891698693
+    second: Boss-Dash-FX-trailloop_3
+  - first:
+      213: -6273354288093629089
+    second: Boss-Dash-FX-trailloop_4
+  - first:
+      213: 1204443685597785794
+    second: Boss-Dash-FX-trailloop_5
+  - first:
+      213: 692804434212371016
+    second: Boss-Dash-FX-trailloop_6
+  - first:
+      213: 2960559818258536860
+    second: Boss-Dash-FX-trailloop_7
+  - first:
+      213: 1515554047236778528
+    second: Boss-Dash-FX-trailloop_8
+  - first:
+      213: -1101328221178441193
+    second: Boss-Dash-FX-trailloop_9
+  - first:
+      213: 7285243384642387839
+    second: Boss-Dash-FX-trailloop_10
+  - first:
+      213: 2382045185557304517
+    second: Boss-Dash-FX-trailloop_11
+  - first:
+      213: 6761544844198763521
+    second: Boss-Dash-FX-trailloop_12
+  - first:
+      213: -8919627463460144023
+    second: Boss-Dash-FX-trailloop_13
+  - first:
+      213: 3444858485012561152
+    second: Boss-Dash-FX-trailloop_14
+  - first:
+      213: -8090924031873236108
+    second: Boss-Dash-FX-trailloop_15
+  - first:
+      213: 5780591847036181600
+    second: Boss-Dash-FX-trailloop_16
+  - first:
+      213: -958784099835594711
+    second: Boss-Dash-FX-trailloop_17
+  - first:
+      213: 4266752681407320879
+    second: Boss-Dash-FX-trailloop_18
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Boss-Dash-FX-trailloop_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 337
+        width: 768
+        height: 115
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8be9c77d071422b50800000000000000
+      internalID: 6566883159567015608
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boss-Dash-FX-trailloop_1
+      rect:
+        serializedVersion: 2
+        x: 41
+        y: 339
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4fe4d1b16a3f4e410800000000000000
+      internalID: 1505596070193614580
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boss-Dash-FX-trailloop_2
+      rect:
+        serializedVersion: 2
+        x: 169
+        y: 339
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4ad1333dc94c47500800000000000000
+      internalID: 393155245325360548
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boss-Dash-FX-trailloop_3
+      rect:
+        serializedVersion: 2
+        x: 265
+        y: 339
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bffe27c100530d0a0800000000000000
+      internalID: -6858923957891698693
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boss-Dash-FX-trailloop_4
+      rect:
+        serializedVersion: 2
+        x: 393
+        y: 339
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f55710c338190f8a0800000000000000
+      internalID: -6273354288093629089
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boss-Dash-FX-trailloop_5
+      rect:
+        serializedVersion: 2
+        x: 617
+        y: 339
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2cea400962b07b010800000000000000
+      internalID: 1204443685597785794
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boss-Dash-FX-trailloop_6
+      rect:
+        serializedVersion: 2
+        x: 745
+        y: 339
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 84a3b0856f55d9900800000000000000
+      internalID: 692804434212371016
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boss-Dash-FX-trailloop_7
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 177
+        width: 768
+        height: 115
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c99589f0875061920800000000000000
+      internalID: 2960559818258536860
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boss-Dash-FX-trailloop_8
+      rect:
+        serializedVersion: 2
+        x: 73
+        y: 179
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 02a247f4064580510800000000000000
+      internalID: 1515554047236778528
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boss-Dash-FX-trailloop_9
+      rect:
+        serializedVersion: 2
+        x: 201
+        y: 179
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 712db8361db47b0f0800000000000000
+      internalID: -1101328221178441193
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boss-Dash-FX-trailloop_10
+      rect:
+        serializedVersion: 2
+        x: 297
+        y: 179
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f7fbfdb62426a1560800000000000000
+      internalID: 7285243384642387839
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boss-Dash-FX-trailloop_11
+      rect:
+        serializedVersion: 2
+        x: 425
+        y: 179
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5c49214c979be0120800000000000000
+      internalID: 2382045185557304517
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boss-Dash-FX-trailloop_12
+      rect:
+        serializedVersion: 2
+        x: 521
+        y: 179
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 10c575b2635d5dd50800000000000000
+      internalID: 6761544844198763521
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boss-Dash-FX-trailloop_13
+      rect:
+        serializedVersion: 2
+        x: 649
+        y: 179
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 96cb3a7841e173480800000000000000
+      internalID: -8919627463460144023
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boss-Dash-FX-trailloop_14
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 17
+        width: 513
+        height: 115
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 00df9ac5a889ecf20800000000000000
+      internalID: 3444858485012561152
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boss-Dash-FX-trailloop_15
+      rect:
+        serializedVersion: 2
+        x: 105
+        y: 19
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4734687e57347bf80800000000000000
+      internalID: -8090924031873236108
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boss-Dash-FX-trailloop_16
+      rect:
+        serializedVersion: 2
+        x: 233
+        y: 19
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 06c5c1278a9c83050800000000000000
+      internalID: 5780591847036181600
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boss-Dash-FX-trailloop_17
+      rect:
+        serializedVersion: 2
+        x: 329
+        y: 19
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 928b109e0f6b1b2f0800000000000000
+      internalID: -958784099835594711
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boss-Dash-FX-trailloop_18
+      rect:
+        serializedVersion: 2
+        x: 457
+        y: 19
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f239abf15fc863b30800000000000000
+      internalID: 4266752681407320879
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Boss-Dash-FX-trailloop_0: 6566883159567015608
+      Boss-Dash-FX-trailloop_1: 1505596070193614580
+      Boss-Dash-FX-trailloop_10: 7285243384642387839
+      Boss-Dash-FX-trailloop_11: 2382045185557304517
+      Boss-Dash-FX-trailloop_12: 6761544844198763521
+      Boss-Dash-FX-trailloop_13: -8919627463460144023
+      Boss-Dash-FX-trailloop_14: 3444858485012561152
+      Boss-Dash-FX-trailloop_15: -8090924031873236108
+      Boss-Dash-FX-trailloop_16: 5780591847036181600
+      Boss-Dash-FX-trailloop_17: -958784099835594711
+      Boss-Dash-FX-trailloop_18: 4266752681407320879
+      Boss-Dash-FX-trailloop_2: 393155245325360548
+      Boss-Dash-FX-trailloop_3: -6858923957891698693
+      Boss-Dash-FX-trailloop_4: -6273354288093629089
+      Boss-Dash-FX-trailloop_5: 1204443685597785794
+      Boss-Dash-FX-trailloop_6: 692804434212371016
+      Boss-Dash-FX-trailloop_7: 2960559818258536860
+      Boss-Dash-FX-trailloop_8: 1515554047236778528
+      Boss-Dash-FX-trailloop_9: -1101328221178441193
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

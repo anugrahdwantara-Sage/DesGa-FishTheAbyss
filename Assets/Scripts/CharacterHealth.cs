@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using UnityEngine;
 
@@ -15,6 +16,11 @@ public class CharacterHealth : MonoBehaviour, IDamageable
     public int CurrentHealth { get; private set; }
     public int MaxHealth => maxHealth;
     public bool IsHurt => useHurtAnimation && isHurt;
+    public bool IsDead => CurrentHealth <= 0;
+
+    public event Action<int, int> OnHealthChanged;
+    public event Action<int> OnMaxHealthChanged;
+    public event Action OnPlayerDied;
 
     Rigidbody2D body;
     Animator animator;
@@ -27,9 +33,15 @@ public class CharacterHealth : MonoBehaviour, IDamageable
     float[] blinkAlphas;
     bool isHurt;
     bool blinkHidden;
+    bool isPlayer;
+    bool deathTriggered;
 
     void Awake()
     {
+        isPlayer = CompareTag("Player") || GetComponent<CharMovement>() != null;
+        if (isPlayer && GameSession.Instance != null && GameSession.Instance.hasMaxHealthOverride)
+            maxHealth = GameSession.Instance.maxHealth;
+
         maxHealth = Mathf.Max(1, maxHealth);
         CurrentHealth = maxHealth;
         body = GetComponent<Rigidbody2D>();
@@ -69,9 +81,31 @@ public class CharacterHealth : MonoBehaviour, IDamageable
         CurrentHealth = Mathf.Max(0, CurrentHealth - damage);
         StopBlink();
         hitFlash?.Flash();
+        OnHealthChanged?.Invoke(CurrentHealth, maxHealth);
 
         if (CurrentHealth == 0)
         {
+            if (isPlayer)
+            {
+                if (!deathTriggered)
+                {
+                    deathTriggered = true;
+                    isHurt = false;
+                    if (hurtCoroutine != null)
+                    {
+                        StopCoroutine(hurtCoroutine);
+                        hurtCoroutine = null;
+                    }
+                    if (body != null)
+                        body.linearVelocity = Vector2.zero;
+                    OnPlayerDied?.Invoke();
+                }
+                return;
+            }
+
+            if (enemyAI != null)
+                GameSession.Instance?.GrantEnemyDefeatedLoot();
+
             enemyKnockback?.Cancel();
             Destroy(gameObject);
             return;
@@ -186,6 +220,62 @@ public class CharacterHealth : MonoBehaviour, IDamageable
             color.a = hidden ? 0f : blinkAlphas[i];
             sprite.color = color;
         }
+    }
+
+    public void Heal(int amount)
+    {
+        if (amount <= 0 || CurrentHealth <= 0)
+            return;
+
+        int previous = CurrentHealth;
+        CurrentHealth = Mathf.Min(maxHealth, CurrentHealth + amount);
+        if (CurrentHealth != previous)
+            OnHealthChanged?.Invoke(CurrentHealth, maxHealth);
+    }
+
+    public void RestoreFullHealth()
+    {
+        deathTriggered = false;
+        int previous = CurrentHealth;
+        CurrentHealth = maxHealth;
+        if (CurrentHealth != previous)
+            OnHealthChanged?.Invoke(CurrentHealth, maxHealth);
+    }
+
+    public void SetMaxHealth(int newMax, bool healToNewMax = false)
+    {
+        newMax = Mathf.Max(1, newMax);
+        int oldMax = maxHealth;
+        int oldCurrent = CurrentHealth;
+        maxHealth = newMax;
+        CurrentHealth = healToNewMax ? maxHealth : Mathf.Min(CurrentHealth, maxHealth);
+
+        if (isPlayer)
+            GameSession.Instance?.RecordMaxHealth(maxHealth);
+
+        if (maxHealth != oldMax)
+            OnMaxHealthChanged?.Invoke(maxHealth);
+        if (maxHealth != oldMax || CurrentHealth != oldCurrent)
+            OnHealthChanged?.Invoke(CurrentHealth, maxHealth);
+    }
+
+    public void ResetStatusForRespawn()
+    {
+        deathTriggered = false;
+        isHurt = false;
+        if (hurtCoroutine != null)
+        {
+            StopCoroutine(hurtCoroutine);
+            hurtCoroutine = null;
+        }
+
+        StopBlink();
+        if (body != null)
+            body.linearVelocity = Vector2.zero;
+        if (animator != null && animator.HasState(0, Animator.StringToHash("Base Layer.idle")))
+            animator.Play("idle", 0, 0f);
+
+        RestoreFullHealth();
     }
 
     void OnDisable()

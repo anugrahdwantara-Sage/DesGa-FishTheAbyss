@@ -81,6 +81,8 @@ public class CharMovement : MonoBehaviour
     LineRenderer fishingBobber;
     Material fishingLineMaterial;
 
+    public bool IsFishing => isFishing;
+
     void Awake()
     {
         body = GetComponent<Rigidbody2D>();
@@ -141,8 +143,24 @@ public class CharMovement : MonoBehaviour
         Keyboard keyboard = Keyboard.current;
         RefreshFishingAreas();
         bool swimming = IsSwimming();
-        jumpHeld = keyboard != null && keyboard.spaceKey.isPressed;
         playerAttack.SetFacing(spriteRenderer != null && spriteRenderer.flipX);
+
+        if (characterHealth.IsDead || InputLock.IsLocked)
+        {
+            jumpHeld = false;
+            if (characterHealth.IsDead)
+            {
+                isFishing = false;
+                isAttacking = false;
+                dashTimer = 0f;
+                SetFishingVisualsVisible(false);
+                if (body != null)
+                    body.linearVelocity = new Vector2(0f, body.linearVelocity.y);
+            }
+            return;
+        }
+
+        jumpHeld = keyboard != null && keyboard.jKey.isPressed;
 
         if (characterHealth.IsHurt)
         {
@@ -199,7 +217,7 @@ public class CharMovement : MonoBehaviour
         }
 
         Mouse mouse = Mouse.current;
-        bool attackPressed = keyboard != null && keyboard.enterKey.wasPressedThisFrame;
+        bool attackPressed = keyboard != null && keyboard.kKey.wasPressedThisFrame;
         attackPressed |= mouse != null && mouse.leftButton.wasPressedThisFrame;
         if (attackPressed && !swimming && !isAttacking && dashTimer <= 0f)
             StartAttack();
@@ -223,7 +241,7 @@ public class CharMovement : MonoBehaviour
         Vector2 velocity = body.linearVelocity;
         velocity.x = input * (swimming ? swimSpeed : moveSpeed);
 
-        bool jumpPressed = keyboard != null && keyboard.spaceKey.wasPressedThisFrame;
+        bool jumpPressed = keyboard != null && keyboard.jKey.wasPressedThisFrame;
         if (jumpPressed)
             jumpBufferTimer = jumpBufferDuration;
         else
@@ -234,7 +252,7 @@ public class CharMovement : MonoBehaviour
             : Mathf.Max(0f, coyoteTimer - Time.deltaTime);
         dashCooldownTimer = Mathf.Max(0f, dashCooldownTimer - Time.deltaTime);
 
-        if (swimming && keyboard != null && keyboard.spaceKey.wasPressedThisFrame)
+        if (swimming && keyboard != null && keyboard.jKey.wasPressedThisFrame)
         {
             isSwimming = false;
             velocity.y = jumpForce;
@@ -246,7 +264,7 @@ public class CharMovement : MonoBehaviour
             float verticalInput = 0f;
             if (keyboard != null)
             {
-                if (keyboard.wKey.isPressed || keyboard.spaceKey.isPressed)
+                if (keyboard.wKey.isPressed || keyboard.jKey.isPressed)
                     verticalInput += 1f;
                 if (keyboard.sKey.isPressed)
                     verticalInput -= 1f;
@@ -475,6 +493,15 @@ public class CharMovement : MonoBehaviour
         attackTimer = 0f;
         activeEnemySpawnPoint = null;
         activeEnemySpawnPointSecond = null;
+        currentAnimation = null;
+    }
+
+    public void SnapCameraToPlayer()
+    {
+        if (followCamera == null)
+            followCamera = Camera.main;
+        if (followCamera != null)
+            followCamera.transform.position = transform.position + cameraOffset;
     }
 
     public void SetFollowCamera(Camera camera)

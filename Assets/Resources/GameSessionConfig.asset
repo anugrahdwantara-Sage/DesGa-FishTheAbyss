@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 041099b901451294f934e2497b46f258, type: 3}
+  m_Name: GameSessionConfig
+  m_EditorClassIdentifier: Assembly-CSharp::GameSessionConfig
+  wormBait: {fileID: 11400000, guid: 24dbccda2a7c6004494869584853e9a1, type: 2}
+  caveCarp: {fileID: 11400000, guid: f837022d418382246b6ad174dc025a06, type: 2}
+  glowFish: {fileID: 11400000, guid: 273e0837275c53b45a5902232d16f98a, type: 2}
+  redSnapper: {fileID: 11400000, guid: 27a867496596265428ede2fe772c83eb, type: 2}
+  spinnerLure: {fileID: 11400000, guid: 03875f8813955f9448bc0beac5cbf0e0, type: 2}
+  oldKey: {fileID: 11400000, guid: 705e54d0f6ce82442a91e9ff94e2356d, type: 2}
+  inputActions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
+  screenFaderPrefab: {fileID: 1316163464606035312, guid: cfdca94eeec61c741bbf8e08ffef5dcf, type: 3}
