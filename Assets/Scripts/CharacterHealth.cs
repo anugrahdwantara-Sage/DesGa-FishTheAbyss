@@ -7,14 +7,26 @@ public class CharacterHealth : MonoBehaviour, IDamageable
     [SerializeField] float hurtDuration = 0.583f;
     [SerializeField] float knockbackSpeed = 2.5f;
     [SerializeField] float knockbackLift = 0.25f;
+    [SerializeField] bool useHurtAnimation = true;
+    [Tooltip("Blink during post-hit recovery. This setting does not grant damage immunity.")]
+    [SerializeField] bool blinkDuringInvulnerability;
+    [SerializeField, Min(0.01f)] float blinkInterval = 0.1f;
 
     public int CurrentHealth { get; private set; }
     public int MaxHealth => maxHealth;
-    public bool IsHurt { get; private set; }
+    public bool IsHurt => useHurtAnimation && isHurt;
 
     Rigidbody2D body;
     Animator animator;
+    Enemy1AI enemyAI;
+    HitFlash hitFlash;
+    KnockbackReceiver enemyKnockback;
     Coroutine hurtCoroutine;
+    Coroutine blinkCoroutine;
+    SpriteRenderer[] blinkSprites;
+    float[] blinkAlphas;
+    bool isHurt;
+    bool blinkHidden;
 
     void Awake()
     {
@@ -22,6 +34,15 @@ public class CharacterHealth : MonoBehaviour, IDamageable
         CurrentHealth = maxHealth;
         body = GetComponent<Rigidbody2D>();
         animator = GetComponent<Animator>();
+        enemyAI = GetComponent<Enemy1AI>();
+        hitFlash = GetComponent<HitFlash>();
+        if (enemyAI != null)
+            enemyKnockback = GetComponent<KnockbackReceiver>();
+        else if (hitFlash != null)
+        {
+            blinkSprites = GetComponentsInChildren<SpriteRenderer>(true);
+            blinkAlphas = new float[blinkSprites.Length];
+        }
     }
 
     public void TakeDamage(int damage)
@@ -31,28 +52,49 @@ public class CharacterHealth : MonoBehaviour, IDamageable
 
     public void TakeDamage(int damage, Transform attacker)
     {
+        TakeDamage(damage, attacker, default);
+    }
+
+    public void TakeDamage(int damage, Transform attacker, KnockbackAttack knockback)
+    {
         if (damage <= 0)
         {
             Debug.LogError("Damage must be greater than zero.", this);
             return;
         }
 
-        if (CurrentHealth <= 0)
+        if (CurrentHealth <= 0 || (enemyAI != null && !enemyAI.TryAcceptHit()))
             return;
 
         CurrentHealth = Mathf.Max(0, CurrentHealth - damage);
+        StopBlink();
+        hitFlash?.Flash();
+
         if (CurrentHealth == 0)
         {
+            enemyKnockback?.Cancel();
             Destroy(gameObject);
             return;
         }
 
-        ApplyKnockback(attacker);
-        PlayHurtAnimation();
+        if (enemyAI != null)
+        {
+            enemyKnockback.Apply(knockback, attacker);
+            return;
+        }
 
-        if (hurtCoroutine != null)
-            StopCoroutine(hurtCoroutine);
-        hurtCoroutine = StartCoroutine(RecoverFromHurt());
+        ApplyKnockback(attacker);
+        if (useHurtAnimation)
+        {
+            PlayHurtAnimation();
+
+            if (hurtCoroutine != null)
+                StopCoroutine(hurtCoroutine);
+            hurtCoroutine = StartCoroutine(RecoverFromHurt());
+        }
+
+        if (blinkDuringInvulnerability && blinkSprites != null)
+            blinkCoroutine = StartCoroutine(BlinkAfterHit());
     }
 
     void ApplyKnockback(Transform attacker)
@@ -72,10 +114,6 @@ public class CharacterHealth : MonoBehaviour, IDamageable
             pushDirection = Mathf.Sign(differenceX);
         }
 
-        Enemy1AI enemyAI = GetComponent<Enemy1AI>();
-        if (enemyAI != null && !enemyAI.CanMoveInDirection(pushDirection))
-            return;
-
         body.linearVelocity = new Vector2(
             pushDirection * knockbackSpeed,
             Mathf.Max(0f, body.linearVelocity.y) + knockbackLift);
@@ -94,9 +132,64 @@ public class CharacterHealth : MonoBehaviour, IDamageable
 
     IEnumerator RecoverFromHurt()
     {
-        IsHurt = true;
+        isHurt = true;
         yield return new WaitForSeconds(Mathf.Max(0.01f, hurtDuration));
-        IsHurt = false;
+        isHurt = false;
         hurtCoroutine = null;
+    }
+
+    IEnumerator BlinkAfterHit()
+    {
+        float endsAt = Time.time + Mathf.Max(0.01f, hurtDuration);
+        float nextBlinkAt = Time.time + Mathf.Max(0.01f, blinkInterval);
+        while (blinkDuringInvulnerability && Time.time < endsAt)
+        {
+            if (Time.time >= nextBlinkAt)
+            {
+                SetBlinkHidden(!blinkHidden);
+                nextBlinkAt = Time.time + Mathf.Max(0.01f, blinkInterval);
+            }
+
+            yield return null;
+        }
+
+        SetBlinkHidden(false);
+        blinkCoroutine = null;
+    }
+
+    void StopBlink()
+    {
+        if (blinkCoroutine != null)
+        {
+            StopCoroutine(blinkCoroutine);
+            blinkCoroutine = null;
+        }
+
+        SetBlinkHidden(false);
+    }
+
+    void SetBlinkHidden(bool hidden)
+    {
+        if (hidden == blinkHidden)
+            return;
+
+        blinkHidden = hidden;
+        for (int i = 0; i < blinkSprites.Length; i++)
+        {
+            SpriteRenderer sprite = blinkSprites[i];
+            if (sprite == null)
+                continue;
+
+            Color color = sprite.color;
+            if (hidden)
+                blinkAlphas[i] = color.a;
+            color.a = hidden ? 0f : blinkAlphas[i];
+            sprite.color = color;
+        }
+    }
+
+    void OnDisable()
+    {
+        StopBlink();
     }
 }

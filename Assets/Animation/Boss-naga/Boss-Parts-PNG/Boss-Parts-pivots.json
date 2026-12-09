@@ -1,0 +1,446 @@
+{
+ "canvas": [
+  640,
+  490
+ ],
+ "layer_order_bottom_to_top": [
+  "Tail Fan",
+  "Sail Left",
+  "Sail Right",
+  "Seg_00",
+  "Seg_01",
+  "Seg_02",
+  "Seg_03",
+  "Seg_04",
+  "Seg_05",
+  "Seg_06",
+  "Seg_07",
+  "Seg_08",
+  "Seg_09",
+  "Seg_10",
+  "Seg_11",
+  "Seg_12",
+  "Seg_13",
+  "Seg_14",
+  "Seg_15",
+  "Seg_16",
+  "Seg_17",
+  "Seg_18",
+  "Seg_19",
+  "Seg_20",
+  "Seg_21",
+  "Seg_22",
+  "Pectoral Fin",
+  "Jaw",
+  "Head"
+ ],
+ "parts": {
+  "Tail Fan": {
+   "cel_x": 14,
+   "cel_y": 349,
+   "w": 72,
+   "h": 96,
+   "pivot_canvas": [
+    84.0,
+    404.0
+   ],
+   "pivot_local": [
+    70.0,
+    55.0
+   ]
+  },
+  "Sail Left": {
+   "cel_x": 213,
+   "cel_y": 112,
+   "w": 180,
+   "h": 90,
+   "pivot_canvas": [
+    357.0,
+    164.4
+   ],
+   "pivot_local": [
+    144.0,
+    52.4
+   ]
+  },
+  "Sail Right": {
+   "cel_x": 225,
+   "cel_y": 59,
+   "w": 196,
+   "h": 105,
+   "pivot_canvas": [
+    383.9,
+    137.6
+   ],
+   "pivot_local": [
+    158.9,
+    78.6
+   ]
+  },
+  "Seg_00": {
+   "cel_x": 82,
+   "cel_y": 379,
+   "w": 20,
+   "h": 32,
+   "pivot_canvas": [
+    88.2,
+    405.3
+   ],
+   "pivot_local": [
+    6.2,
+    26.3
+   ]
+  },
+  "Seg_01": {
+   "cel_x": 88,
+   "cel_y": 380,
+   "w": 21,
+   "h": 36,
+   "pivot_canvas": [
+    98.0,
+    408.6
+   ],
+   "pivot_local": [
+    10.0,
+    28.6
+   ]
+  },
+  "Seg_02": {
+   "cel_x": 97,
+   "cel_y": 382,
+   "w": 23,
+   "h": 38,
+   "pivot_canvas": [
+    107.6,
+    411.8
+   ],
+   "pivot_local": [
+    10.6,
+    29.8
+   ]
+  },
+  "Seg_03": {
+   "cel_x": 107,
+   "cel_y": 382,
+   "w": 24,
+   "h": 42,
+   "pivot_canvas": [
+    118.2,
+    414.7
+   ],
+   "pivot_local": [
+    11.2,
+    32.7
+   ]
+  },
+  "Seg_04": {
+   "cel_x": 118,
+   "cel_y": 380,
+   "w": 21,
+   "h": 47,
+   "pivot_canvas": [
+    131.9,
+    417.4
+   ],
+   "pivot_local": [
+    13.9,
+    37.4
+   ]
+  },
+  "Seg_05": {
+   "cel_x": 132,
+   "cel_y": 375,
+   "w": 18,
+   "h": 54,
+   "pivot_canvas": [
+    145.3,
+    418.0
+   ],
+   "pivot_local": [
+    13.3,
+    43.0
+   ]
+  },
+  "Seg_06": {
+   "cel_x": 146,
+   "cel_y": 367,
+   "w": 22,
+   "h": 64,
+   "pivot_canvas": [
+    159.3,
+    417.1
+   ],
+   "pivot_local": [
+    13.3,
+    50.1
+   ]
+  },
+  "Seg_07": {
+   "cel_x": 158,
+   "cel_y": 359,
+   "w": 30,
+   "h": 72,
+   "pivot_canvas": [
+    177.0,
+    414.5
+   ],
+   "pivot_local": [
+    19.0,
+    55.5
+   ]
+  },
+  "Seg_08": {
+   "cel_x": 171,
+   "cel_y": 350,
+   "w": 37,
+   "h": 80,
+   "pivot_canvas": [
+    195.0,
+    410.4
+   ],
+   "pivot_local": [
+    24.0,
+    60.4
+   ]
+  },
+  "Seg_09": {
+   "cel_x": 185,
+   "cel_y": 340,
+   "w": 46,
+   "h": 87,
+   "pivot_canvas": [
+    216.0,
+    404.0
+   ],
+   "pivot_local": [
+    31.0,
+    64.0
+   ]
+  },
+  "Seg_10": {
+   "cel_x": 201,
+   "cel_y": 326,
+   "w": 55,
+   "h": 97,
+   "pivot_canvas": [
+    237.8,
+    395.8
+   ],
+   "pivot_local": [
+    36.8,
+    69.8
+   ]
+  },
+  "Seg_11": {
+   "cel_x": 216,
+   "cel_y": 313,
+   "w": 72,
+   "h": 101,
+   "pivot_canvas": [
+    259.6,
+    385.8
+   ],
+   "pivot_local": [
+    43.6,
+    72.8
+   ]
+  },
+  "Seg_12": {
+   "cel_x": 230,
+   "cel_y": 301,
+   "w": 86,
+   "h": 103,
+   "pivot_canvas": [
+    284.5,
+    370.1
+   ],
+   "pivot_local": [
+    54.5,
+    69.1
+   ]
+  },
+  "Seg_13": {
+   "cel_x": 240,
+   "cel_y": 288,
+   "w": 103,
+   "h": 98,
+   "pivot_canvas": [
+    308.2,
+    348.4
+   ],
+   "pivot_local": [
+    68.2,
+    60.4
+   ]
+  },
+  "Seg_14": {
+   "cel_x": 254,
+   "cel_y": 280,
+   "w": 113,
+   "h": 81,
+   "pivot_canvas": [
+    327.4,
+    323.6
+   ],
+   "pivot_local": [
+    73.4,
+    43.6
+   ]
+  },
+  "Seg_15": {
+   "cel_x": 268,
+   "cel_y": 264,
+   "w": 113,
+   "h": 64,
+   "pivot_canvas": [
+    341.7,
+    289.0
+   ],
+   "pivot_local": [
+    73.7,
+    25.0
+   ]
+  },
+  "Seg_16": {
+   "cel_x": 287,
+   "cel_y": 225,
+   "w": 102,
+   "h": 58,
+   "pivot_canvas": [
+    348.5,
+    255.4
+   ],
+   "pivot_local": [
+    61.5,
+    30.4
+   ]
+  },
+  "Seg_17": {
+   "cel_x": 293,
+   "cel_y": 188,
+   "w": 103,
+   "h": 65,
+   "pivot_canvas": [
+    357.6,
+    220.2
+   ],
+   "pivot_local": [
+    64.6,
+    32.2
+   ]
+  },
+  "Seg_18": {
+   "cel_x": 304,
+   "cel_y": 138,
+   "w": 101,
+   "h": 81,
+   "pivot_canvas": [
+    370.0,
+    188.0
+   ],
+   "pivot_local": [
+    66.0,
+    50.0
+   ]
+  },
+  "Seg_19": {
+   "cel_x": 335,
+   "cel_y": 112,
+   "w": 87,
+   "h": 86,
+   "pivot_canvas": [
+    392.8,
+    162.1
+   ],
+   "pivot_local": [
+    57.8,
+    50.1
+   ]
+  },
+  "Seg_20": {
+   "cel_x": 370,
+   "cel_y": 65,
+   "w": 68,
+   "h": 115,
+   "pivot_canvas": [
+    419.0,
+    143.9
+   ],
+   "pivot_local": [
+    49.0,
+    78.9
+   ]
+  },
+  "Seg_21": {
+   "cel_x": 407,
+   "cel_y": 67,
+   "w": 56,
+   "h": 101,
+   "pivot_canvas": [
+    445.6,
+    136.6
+   ],
+   "pivot_local": [
+    38.6,
+    69.6
+   ]
+  },
+  "Seg_22": {
+   "cel_x": 451,
+   "cel_y": 102,
+   "w": 37,
+   "h": 59,
+   "pivot_canvas": [
+    462.0,
+    134.0
+   ],
+   "pivot_local": [
+    11.0,
+    32.0
+   ]
+  },
+  "Pectoral Fin": {
+   "cel_x": 386,
+   "cel_y": 173,
+   "w": 43,
+   "h": 75,
+   "pivot_canvas": [
+    394.7,
+    179.1
+   ],
+   "pivot_local": [
+    8.7,
+    6.1
+   ]
+  },
+  "Jaw": {
+   "cel_x": 472,
+   "cel_y": 145,
+   "w": 100,
+   "h": 33,
+   "pivot_canvas": [
+    482,
+    152
+   ],
+   "pivot_local": [
+    10,
+    7
+   ]
+  },
+  "Head": {
+   "cel_x": 437,
+   "cel_y": 86,
+   "w": 136,
+   "h": 84,
+   "pivot_canvas": [
+    462.0,
+    134.0
+   ],
+   "pivot_local": [
+    25.0,
+    48.0
+   ]
+  }
+ },
+ "note": "Seg_00 = tail end ... Seg_NN = neck. Chain order for Unity: Head <- Seg_NN <- ... <- Seg_00 <- Tail Fan. Jaw hinges on Head. pivot_local is px from cel top-left (y down); Unity pivot y = 1 - local_y/h."
+}

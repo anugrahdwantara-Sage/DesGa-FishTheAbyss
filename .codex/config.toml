@@ -1,0 +1,6 @@
+[mcp_servers.ai-game-developer]
+enabled = true
+http_headers = { "Authorization" = "Bearer agd_pk_pDxPSccvhleaZ_LRn6UwS6lUqrsqpGxIglztjWXQbqE" }
+startup_timeout_sec = 30
+tool_timeout_sec = 300
+url = "https://ai-game.dev/mcp/p/42811c73"

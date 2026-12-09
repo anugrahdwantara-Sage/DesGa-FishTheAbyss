@@ -1,0 +1,353 @@
+fileFormatVersion: 2
+guid: d8100f0e9bcbf5f4eaf10e595a25a8fa
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -2206435915948445214
+    second: Boss-Spit-Laser-impact_0
+  - first:
+      213: 1633341626194005503
+    second: Boss-Spit-Laser-impact_1
+  - first:
+      213: -496598323831328042
+    second: Boss-Spit-Laser-impact_2
+  - first:
+      213: 6063402646869225630
+    second: Boss-Spit-Laser-impact_3
+  - first:
+      213: 7138947062617206746
+    second: Boss-Spit-Laser-impact_4
+  - first:
+      213: -6647635902078812139
+    second: Boss-Spit-Laser-impact_5
+  - first:
+      213: -775506964777503451
+    second: Boss-Spit-Laser-impact_6
+  - first:
+      213: -7492390471749599088
+    second: Boss-Spit-Laser-impact_7
+  - first:
+      213: -7800618128674253808
+    second: Boss-Spit-Laser-impact_8
+  - first:
+      213: 3290916275290016980
+    second: Boss-Spit-Laser-impact_9
+  - first:
+      213: -891335137415555482
+    second: Boss-Spit-Laser-impact_10
+  - first:
+      213: 2330414287135669871
+    second: Boss-Spit-Laser-impact_11
+  - first:
+      213: -849214668485348777
+    second: Boss-Spit-Laser-impact_12
+  - first:
+      213: -8930253395917043127
+    second: Boss-Spit-Laser-impact_13
+  - first:
+      213: -6149601076662767569
+    second: Boss-Spit-Laser-impact_14
+  - first:
+      213: 5695652197286689973
+    second: Boss-Spit-Laser-impact_15
+  - first:
+      213: 2902814623976936954
+    second: Boss-Spit-Laser-impact_16
+  - first:
+      213: 6906403359029627792
+    second: Boss-Spit-Laser-impact_17
+  - first:
+      213: 4929245686701515270
+    second: Boss-Spit-Laser-impact_18
+  - first:
+      213: 5808812410862720766
+    second: Boss-Spit-Laser-impact_19
+  - first:
+      213: -2048189723784770321
+    second: Boss-Spit-Laser-impact_20
+  - first:
+      213: 881562774280289474
+    second: Boss-Spit-Laser-impact_21
+  - first:
+      213: 2500034987075026583
+    second: Boss-Spit-Laser-impact_22
+  - first:
+      213: 5745900224139014742
+    second: Boss-Spit-Laser-impact_23
+  - first:
+      213: -1365627271933959808
+    second: Boss-Spit-Laser-impact_24
+  - first:
+      213: 1449515074863218223
+    second: Boss-Spit-Laser-impact_25
+  - first:
+      213: -5779588345473738381
+    second: Boss-Spit-Laser-impact_26
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Boss-Spit-Laser-impact_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 112
+        width: 128
+        height: 112
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2e1ba32893a2161e0800000000000000
+      internalID: -2206435915948445214
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boss-Spit-Laser-impact_1
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 112
+        width: 128
+        height: 112
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ffd07222e8bcaa610800000000000000
+      internalID: 1633341626194005503
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boss-Spit-Laser-impact_2
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 112
+        width: 128
+        height: 112
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6d2baff947abb19f0800000000000000
+      internalID: -496598323831328042
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boss-Spit-Laser-impact_3
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 128
+        height: 112
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e90bdc00598852450800000000000000
+      internalID: 6063402646869225630
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boss-Spit-Laser-impact_4
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 0
+        width: 128
+        height: 112
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: adfed999782a21360800000000000000
+      internalID: 7138947062617206746
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boss-Spit-Laser-impact_5
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 0
+        width: 128
+        height: 112
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 51085742e5adeb3a0800000000000000
+      internalID: -6647635902078812139
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 0f678674d48900b4495df1625de0acb5
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":3.0,"y":2.0},"gridSpriteSize":{"x":128.0,"y":112.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":2,"keepEmptyRects":false,"isAlternate":false}'
+    nameFileIdTable:
+      Boss-Spit-Laser-impact_0: -2206435915948445214
+      Boss-Spit-Laser-impact_1: 1633341626194005503
+      Boss-Spit-Laser-impact_2: -496598323831328042
+      Boss-Spit-Laser-impact_3: 6063402646869225630
+      Boss-Spit-Laser-impact_4: 7138947062617206746
+      Boss-Spit-Laser-impact_5: -6647635902078812139
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

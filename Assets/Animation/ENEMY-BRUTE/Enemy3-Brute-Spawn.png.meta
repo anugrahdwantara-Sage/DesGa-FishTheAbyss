@@ -1,0 +1,555 @@
+fileFormatVersion: 2
+guid: 4945373894d365b4db4aae17ef293f74
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -7954843321672135535
+    second: Enemy3-Brute-Spawn_0
+  - first:
+      213: 2044747828099527132
+    second: Enemy3-Brute-Spawn_1
+  - first:
+      213: 2150271908677487951
+    second: Enemy3-Brute-Spawn_2
+  - first:
+      213: 8891416519837257549
+    second: Enemy3-Brute-Spawn_3
+  - first:
+      213: 6898614435799234687
+    second: Enemy3-Brute-Spawn_4
+  - first:
+      213: 169229405222607346
+    second: Enemy3-Brute-Spawn_5
+  - first:
+      213: 2173449346775239859
+    second: Enemy3-Brute-Spawn_6
+  - first:
+      213: -508151060484627133
+    second: Enemy3-Brute-Spawn_7
+  - first:
+      213: 5501993140443861390
+    second: Enemy3-Brute-Spawn_8
+  - first:
+      213: -256557586012828772
+    second: Enemy3-Brute-Spawn_9
+  - first:
+      213: 918089853285768184
+    second: Enemy3-Brute-Spawn_10
+  - first:
+      213: -4680610094414775752
+    second: Enemy3-Brute-Spawn_11
+  - first:
+      213: 3854226789463186699
+    second: Enemy3-Brute-Spawn_12
+  - first:
+      213: -7506598621975300149
+    second: Enemy3-Brute-Spawn_13
+  - first:
+      213: -7882361041721059138
+    second: Enemy3-Brute-Spawn_14
+  - first:
+      213: 4057535226991009502
+    second: Enemy3-Brute-Spawn_15
+  - first:
+      213: -7226090492211285410
+    second: Enemy3-Brute-Spawn_16
+  - first:
+      213: -1540530159376737617
+    second: Enemy3-Brute-Spawn_17
+  - first:
+      213: -1326832561718424199
+    second: Enemy3-Brute-Spawn_18
+  - first:
+      213: 8408020252006254974
+    second: Enemy3-Brute-Spawn_19
+  - first:
+      213: -2835583389682595052
+    second: Enemy3-Brute-Spawn_20
+  - first:
+      213: 4866450062800060687
+    second: Enemy3-Brute-Spawn_21
+  - first:
+      213: -159244162060672152
+    second: Enemy3-Brute-Spawn_22
+  - first:
+      213: -3225271066639827406
+    second: Enemy3-Brute-Spawn_23
+  - first:
+      213: 6123419901410809193
+    second: Enemy3-Brute-Spawn_24
+  - first:
+      213: -3470778983228109946
+    second: Enemy3-Brute-Spawn_25
+  - first:
+      213: 1581194385088525355
+    second: Enemy3-Brute-Spawn_26
+  - first:
+      213: 8095751064614919736
+    second: Enemy3-Brute-Spawn_27
+  - first:
+      213: -3615051114774346170
+    second: Enemy3-Brute-Spawn_28
+  - first:
+      213: -3718605812100074132
+    second: Enemy3-Brute-Spawn_29
+  - first:
+      213: 6406815525179333631
+    second: Enemy3-Brute-Spawn_30
+  - first:
+      213: 2202345681444846227
+    second: Enemy3-Brute-Spawn_31
+  - first:
+      213: -7830272128450446580
+    second: Enemy3-Brute-Spawn_32
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Enemy3-Brute-Spawn_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1746
+        width: 418
+        height: 582
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 19c08df3528ba9190800000000000000
+      internalID: -7954843321672135535
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Enemy3-Brute-Spawn_1
+      rect:
+        serializedVersion: 2
+        x: 418
+        y: 1746
+        width: 418
+        height: 582
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cd1bf1de057606c10800000000000000
+      internalID: 2044747828099527132
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Enemy3-Brute-Spawn_2
+      rect:
+        serializedVersion: 2
+        x: 836
+        y: 1746
+        width: 418
+        height: 582
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f4d093788ec47dd10800000000000000
+      internalID: 2150271908677487951
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Enemy3-Brute-Spawn_3
+      rect:
+        serializedVersion: 2
+        x: 1254
+        y: 1746
+        width: 418
+        height: 582
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d4f80fe4738a46b70800000000000000
+      internalID: 8891416519837257549
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Enemy3-Brute-Spawn_4
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1164
+        width: 418
+        height: 582
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f78f138674dccbf50800000000000000
+      internalID: 6898614435799234687
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Enemy3-Brute-Spawn_5
+      rect:
+        serializedVersion: 2
+        x: 418
+        y: 1164
+        width: 418
+        height: 582
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2f918d75f39395200800000000000000
+      internalID: 169229405222607346
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Enemy3-Brute-Spawn_6
+      rect:
+        serializedVersion: 2
+        x: 836
+        y: 1164
+        width: 418
+        height: 582
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3bcc7db5aa4a92e10800000000000000
+      internalID: 2173449346775239859
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Enemy3-Brute-Spawn_7
+      rect:
+        serializedVersion: 2
+        x: 1254
+        y: 1164
+        width: 418
+        height: 582
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 34563938d4fa2f8f0800000000000000
+      internalID: -508151060484627133
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Enemy3-Brute-Spawn_8
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 582
+        width: 418
+        height: 582
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e81dac44c910b5c40800000000000000
+      internalID: 5501993140443861390
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Enemy3-Brute-Spawn_9
+      rect:
+        serializedVersion: 2
+        x: 418
+        y: 582
+        width: 418
+        height: 582
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c9b064d1c36807cf0800000000000000
+      internalID: -256557586012828772
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Enemy3-Brute-Spawn_10
+      rect:
+        serializedVersion: 2
+        x: 836
+        y: 582
+        width: 418
+        height: 582
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8fb1df87bd5bdbc00800000000000000
+      internalID: 918089853285768184
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Enemy3-Brute-Spawn_11
+      rect:
+        serializedVersion: 2
+        x: 1254
+        y: 582
+        width: 418
+        height: 582
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 83abc460be12b0fb0800000000000000
+      internalID: -4680610094414775752
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Enemy3-Brute-Spawn_12
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 418
+        height: 582
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b0d5fbd28d6fc7530800000000000000
+      internalID: 3854226789463186699
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Enemy3-Brute-Spawn_13
+      rect:
+        serializedVersion: 2
+        x: 418
+        y: 0
+        width: 418
+        height: 582
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bc7b9b1335433d790800000000000000
+      internalID: -7506598621975300149
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: cc0bf57a5ae743e46b572faef341ae9a
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":4.0,"y":4.0},"gridSpriteSize":{"x":418.0,"y":582.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":2,"keepEmptyRects":false,"isAlternate":false}'
+    nameFileIdTable:
+      Enemy3-Brute-Spawn_0: -7954843321672135535
+      Enemy3-Brute-Spawn_1: 2044747828099527132
+      Enemy3-Brute-Spawn_10: 918089853285768184
+      Enemy3-Brute-Spawn_11: -4680610094414775752
+      Enemy3-Brute-Spawn_12: 3854226789463186699
+      Enemy3-Brute-Spawn_13: -7506598621975300149
+      Enemy3-Brute-Spawn_2: 2150271908677487951
+      Enemy3-Brute-Spawn_3: 8891416519837257549
+      Enemy3-Brute-Spawn_4: 6898614435799234687
+      Enemy3-Brute-Spawn_5: 169229405222607346
+      Enemy3-Brute-Spawn_6: 2173449346775239859
+      Enemy3-Brute-Spawn_7: -508151060484627133
+      Enemy3-Brute-Spawn_8: 5501993140443861390
+      Enemy3-Brute-Spawn_9: -256557586012828772
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -73,6 +73,10 @@ public class CharMovement : MonoBehaviour
     float attackTimer;
     Transform activeEnemySpawnPoint;
     Transform activeEnemySpawnPointSecond;
+    Transform arenaFishingSpawnLeft;
+    Transform arenaFishingSpawnRight;
+    GameObject arenaFishingTemplate;
+    BossArena fishingArena;
     LineRenderer fishingLine;
     LineRenderer fishingBobber;
     Material fishingLineMaterial;
@@ -393,11 +397,36 @@ public class CharMovement : MonoBehaviour
         bool facingLeft = spriteRenderer != null && spriteRenderer.flipX;
         if (HasActiveFishingArea(leftFishingAreas) && !facingLeft)
         {
+            foreach (Collider2D area in leftFishingAreas)
+            {
+                if (area == null || !area.isActiveAndEnabled)
+                    continue;
+
+                BruteFishingSpawn bruteSpawn = area.GetComponentInChildren<BruteFishingSpawn>();
+                if (bruteSpawn != null)
+                {
+                    first = bruteSpawn.transform;
+                    return true;
+                }
+            }
+
+            if (arenaFishingSpawnLeft != null)
+            {
+                first = arenaFishingSpawnLeft;
+                return true;
+            }
+
             first = enemySpawnPointLeft;
             second = enemySpawnPointLeftSecond;
         }
         else if (HasActiveFishingArea(rightFishingAreas) && facingLeft)
         {
+            if (arenaFishingSpawnRight != null)
+            {
+                first = arenaFishingSpawnRight;
+                return true;
+            }
+
             first = enemySpawnPointRight;
             second = enemySpawnPointRightSecond;
         }
@@ -453,6 +482,14 @@ public class CharMovement : MonoBehaviour
         followCamera = camera;
         if (followCamera != null)
             cameraOffset = followCamera.transform.position - transform.position;
+    }
+
+    public void SetArenaFishingSpawns(Transform left, Transform right, GameObject template, BossArena arena)
+    {
+        arenaFishingSpawnLeft = left;
+        arenaFishingSpawnRight = right;
+        arenaFishingTemplate = template;
+        fishingArena = arena;
     }
 
     void OnDestroy()
@@ -578,10 +615,20 @@ public class CharMovement : MonoBehaviour
 
         if (activeEnemySpawnPoint != null)
         {
-            if (enemyTemplate == null)
+            if (fishingArena != null && fishingArena.TryCatchBoss(this, activeEnemySpawnPoint))
+                return;
+
+            GameObject primaryTemplate = enemyTemplate;
+            if (activeEnemySpawnPoint == arenaFishingSpawnLeft || activeEnemySpawnPoint == arenaFishingSpawnRight)
+                primaryTemplate = arenaFishingTemplate;
+            BruteFishingSpawn bruteSpawn = activeEnemySpawnPoint.GetComponent<BruteFishingSpawn>();
+            if (bruteSpawn != null)
+                primaryTemplate = bruteSpawn.Prefab != null ? bruteSpawn.Prefab.gameObject : null;
+
+            if (primaryTemplate == null)
                 Debug.LogError("Assign the primary enemy template before fishing.", this);
             else
-                SpawnEnemyAt(enemyTemplate, activeEnemySpawnPoint);
+                SpawnEnemyAt(primaryTemplate, activeEnemySpawnPoint);
         }
 
         if (activeEnemySpawnPointSecond != null &&
@@ -596,6 +643,7 @@ public class CharMovement : MonoBehaviour
 
     void SpawnEnemyAt(GameObject template, Transform spawnPoint)
     {
+        BruteFishingSpawn bruteSpawn = spawnPoint.GetComponent<BruteFishingSpawn>();
         Enemy1AI enemyTemplateAI = template.GetComponent<Enemy1AI>();
         Enemy2Spitter enemyTemplateSpitter = template.GetComponent<Enemy2Spitter>();
         Animator enemyTemplateAnimator = template.GetComponent<Animator>();
@@ -615,9 +663,11 @@ public class CharMovement : MonoBehaviour
             : enemyTemplateSpitter != null
                 ? enemyTemplateSpitter.SpawnStartOffset
                 : new Vector2(0f, -2f);
-        Vector3 landingPosition = spawnPoint.position;
-        Vector3 spawnPosition = landingPosition +
-            new Vector3(spawnStartOffset.x, spawnStartOffset.y, 0f);
+        Vector3 landingPosition = bruteSpawn != null ? bruteSpawn.LandingPosition : spawnPoint.position;
+        // Brute's sprite frames already include the leap.
+        Vector3 spawnPosition = bruteSpawn != null
+            ? landingPosition
+            : landingPosition + (Vector3)spawnStartOffset;
 
         GameObject enemy = Instantiate(template, spawnPosition, template.transform.rotation);
         enemy.name = template.name + " (Spawned)";
@@ -627,6 +677,7 @@ public class CharMovement : MonoBehaviour
         Collider2D enemyCollider = enemy.GetComponent<Collider2D>();
         Enemy1AI enemyAI = enemy.GetComponent<Enemy1AI>();
         Enemy2Spitter enemySpitter = enemy.GetComponent<Enemy2Spitter>();
+        EnemyBrute enemyBrute = enemy.GetComponent<EnemyBrute>();
         Animator enemyAnimator = enemy.GetComponent<Animator>();
         if (enemyBody == null || enemyCollider == null)
         {
@@ -642,6 +693,13 @@ public class CharMovement : MonoBehaviour
             enemyAI.BeginBreach();
         else if (enemySpitter != null)
             enemySpitter.BeginSpawn();
+        else if (enemyBrute != null)
+        {
+            enemyBrute.OnDeath += () => playerAttack.UnregisterTarget(enemy);
+            if (bruteSpawn != null)
+                bruteSpawn.TrackDefeat(enemyBrute);
+            enemyBrute.BeginSpawn(transform);
+        }
         else
             enemyAnimator.Play("breach", 0, 0f);
 
@@ -651,6 +709,7 @@ public class CharMovement : MonoBehaviour
             enemyCollider,
             enemyAI,
             enemySpitter,
+            enemyBrute,
             spawnPosition,
             landingPosition,
             launchJumpHeight));
@@ -674,12 +733,19 @@ public class CharMovement : MonoBehaviour
         Collider2D enemyCollider,
         Enemy1AI enemyAI,
         Enemy2Spitter enemySpitter,
+        EnemyBrute enemyBrute,
         Vector3 startPosition,
         Vector3 landingPosition,
         float launchJumpHeight)
     {
         float elapsed = 0f;
-        while (elapsed < enemyJumpDuration)
+        if (enemyBrute != null)
+        {
+            while (enemyBrute != null && !enemyBrute.SpawnAnimationFinished)
+                yield return null;
+        }
+
+        while (enemyBrute == null && enemyTransform != null && elapsed < enemyJumpDuration)
         {
             float progress = elapsed / enemyJumpDuration;
             float horizontalProgress = 1f - (1f - progress) * (1f - progress);
@@ -692,7 +758,11 @@ public class CharMovement : MonoBehaviour
             yield return null;
         }
 
-        enemyTransform.position = landingPosition;
+        if (enemyTransform == null)
+            yield break;
+
+        if (enemyBrute == null)
+            enemyTransform.position = landingPosition;
         enemyCollider.enabled = true;
         enemyBody.simulated = true;
         enemyBody.linearVelocity = Vector2.zero;
@@ -700,6 +770,8 @@ public class CharMovement : MonoBehaviour
             enemyAI.FinishBreach();
         else if (enemySpitter != null)
             enemySpitter.FinishSpawn();
+        else if (enemyBrute != null)
+            enemyBrute.FinishSpawn();
     }
 
     bool IsGrounded()

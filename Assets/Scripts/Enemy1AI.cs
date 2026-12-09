@@ -3,6 +3,7 @@ using UnityEngine;
 [RequireComponent(typeof(Rigidbody2D))]
 [RequireComponent(typeof(Animator))]
 [RequireComponent(typeof(PlayerAttack))]
+[RequireComponent(typeof(HitFlash), typeof(KnockbackReceiver))]
 public class Enemy1AI : MonoBehaviour
 {
     [SerializeField] Transform target;
@@ -19,6 +20,7 @@ public class Enemy1AI : MonoBehaviour
     [SerializeField] float chaseJumpForce = 8f;
     [SerializeField] float chaseJumpCooldown = 0.8f;
     [SerializeField] float chaseJumpTargetHeight = 0.35f;
+    [SerializeField, Min(0f)] float hitInvulnerability = 0.15f;
 
     public float LaunchJumpHeight => launchJumpHeight;
     public Vector2 SpawnStartOffset => spawnStartOffset;
@@ -29,11 +31,12 @@ public class Enemy1AI : MonoBehaviour
     Animator animator;
     SpriteRenderer spriteRenderer;
     PlayerAttack playerAttack;
-    CharacterHealth characterHealth;
+    KnockbackReceiver knockback;
     string currentAnimation;
     float attackTimer;
     float attackCooldownTimer;
     float chaseJumpCooldownTimer;
+    float nextDamageAt;
     bool isBreaching;
 
     void Awake()
@@ -43,7 +46,8 @@ public class Enemy1AI : MonoBehaviour
         animator = GetComponent<Animator>();
         spriteRenderer = GetComponent<SpriteRenderer>();
         playerAttack = GetComponent<PlayerAttack>();
-        characterHealth = GetComponent<CharacterHealth>();
+        knockback = GetComponent<KnockbackReceiver>();
+        knockback.Bind(bodyCollider, HasGroundAhead, GetKnockbackState);
         body.constraints |= RigidbodyConstraints2D.FreezeRotation;
     }
 
@@ -77,19 +81,13 @@ public class Enemy1AI : MonoBehaviour
         if (isBreaching)
             return;
 
-        if (characterHealth.IsHurt)
-        {
-            currentAnimation = null;
-            return;
-        }
-
         attackCooldownTimer -= Time.deltaTime;
         chaseJumpCooldownTimer = Mathf.Max(0f, chaseJumpCooldownTimer - Time.deltaTime);
 
         if (attackTimer > 0f)
         {
             attackTimer -= Time.deltaTime;
-            body.linearVelocity = new Vector2(0f, body.linearVelocity.y);
+            StopMoving();
             if (attackTimer <= 0f)
                 PlayAnimation("idle");
             return;
@@ -143,13 +141,27 @@ public class Enemy1AI : MonoBehaviour
             return;
         }
 
-        body.linearVelocity = new Vector2(moveDirection * moveSpeed, body.linearVelocity.y);
+        knockback.SetMoveSpeed(moveDirection * moveSpeed);
         PlayAnimation("walk");
     }
 
-    public bool CanMoveInDirection(float direction)
+    public bool TryAcceptHit()
     {
-        return direction == 0f || HasGroundAhead(direction);
+        if (isBreaching || Time.time < nextDamageAt)
+            return false;
+
+        nextDamageAt = Time.time + hitInvulnerability;
+        return true;
+    }
+
+    KnockbackState GetKnockbackState()
+    {
+        if (isBreaching)
+            return KnockbackState.None;
+        if (attackTimer > 0f)
+            return KnockbackState.Attack;
+
+        return currentAnimation == "walk" ? KnockbackState.Moving : KnockbackState.Idle;
     }
 
     void TryJumpTowardTarget(float moveDirection)
@@ -194,16 +206,16 @@ public class Enemy1AI : MonoBehaviour
         return false;
     }
 
-    bool HasGroundAhead(float direction)
+    bool HasGroundAhead(float direction, float travel = 0f, float lift = 0f)
     {
         if (bodyCollider == null || direction == 0f)
             return true;
 
         Bounds bounds = bodyCollider.bounds;
         Vector2 origin = new Vector2(
-            bounds.center.x + direction * (bounds.extents.x + groundForwardOffset),
+            bounds.center.x + direction * (bounds.extents.x + groundForwardOffset + travel),
             bounds.min.y + 0.04f);
-        RaycastHit2D[] hits = Physics2D.RaycastAll(origin, Vector2.down, groundCheckLength, groundMask);
+        RaycastHit2D[] hits = Physics2D.RaycastAll(origin, Vector2.down, groundCheckLength + lift, groundMask);
         for (int i = 0; i < hits.Length; i++)
         {
             Collider2D hitCollider = hits[i].collider;
@@ -238,7 +250,7 @@ public class Enemy1AI : MonoBehaviour
 
     void StopMoving()
     {
-        body.linearVelocity = new Vector2(0f, body.linearVelocity.y);
+        knockback.SetMoveSpeed(0f);
     }
 
     void PlayAnimation(string animationName)

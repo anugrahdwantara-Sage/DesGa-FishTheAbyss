@@ -8,6 +8,13 @@ public class PlayerAttack : MonoBehaviour
     [SerializeField] float facingRightOffsetX = 1.3f;
     [SerializeField] float facingLeftOffsetX = -1.3f;
     [SerializeField] int damage = 1;
+    [SerializeField] KnockbackAttack knockback = new KnockbackAttack
+    {
+        fixedWorldDirection = Vector2.right,
+        force = 3f,
+        upwardForce = 0.6f,
+        duration = 0.16f
+    };
 
     readonly HashSet<GameObject> attackableTargets = new HashSet<GameObject>();
     readonly HashSet<GameObject> damagedTargets = new HashSet<GameObject>();
@@ -43,6 +50,11 @@ public class PlayerAttack : MonoBehaviour
             attackableTargets.Add(target);
     }
 
+    public void UnregisterTarget(GameObject target)
+    {
+        attackableTargets.Remove(target);
+    }
+
     public void SetFacing(bool isFacingLeft)
     {
         if (attackArea == null || (hasFacingDirection && facingLeft == isFacingLeft))
@@ -58,6 +70,11 @@ public class PlayerAttack : MonoBehaviour
     }
 
     public void PerformAttack(bool facingLeft)
+    {
+        PerformAttack(facingLeft, knockback);
+    }
+
+    public void PerformAttack(bool facingLeft, KnockbackAttack attackKnockback)
     {
         if (attackArea == null)
         {
@@ -88,7 +105,7 @@ public class PlayerAttack : MonoBehaviour
                 continue;
             }
 
-            damageable.TakeDamage(damage, transform);
+            damageable.TakeDamage(damage, transform, attackKnockback);
             CharacterHealth health = target.GetComponent<CharacterHealth>();
             Enemy2Spitter spitter = target.GetComponent<Enemy2Spitter>();
             if ((health != null && health.CurrentHealth <= 0) ||

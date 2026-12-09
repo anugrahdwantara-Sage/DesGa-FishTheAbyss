@@ -4,6 +4,7 @@ using UnityEngine;
 [RequireComponent(typeof(Rigidbody2D))]
 [RequireComponent(typeof(Animator))]
 [RequireComponent(typeof(Collider2D))]
+[RequireComponent(typeof(HitFlash), typeof(KnockbackReceiver))]
 public class Enemy2Spitter : MonoBehaviour, IDamageable
 {
     enum BehaviorState
@@ -11,7 +12,6 @@ public class Enemy2Spitter : MonoBehaviour, IDamageable
         Idle,
         Spawning,
         Attacking,
-        Hurting,
         Dead
     }
 
@@ -34,8 +34,7 @@ public class Enemy2Spitter : MonoBehaviour, IDamageable
     [SerializeField] float wallOriginOffset = 0.05f;
     [SerializeField] float wallCheckLength = 0.4f;
     [SerializeField] float edgeRecheckInterval = 0.2f;
-    [SerializeField] float knockbackSpeed = 2f;
-    [SerializeField] float knockbackDuration = 0.15f;
+    [SerializeField, Min(0f)] float hitInvulnerability = 0.15f;
 
     public event Action OnDeath;
 
@@ -45,22 +44,21 @@ public class Enemy2Spitter : MonoBehaviour, IDamageable
     public Vector2 SpawnStartOffset => spawnStartOffset;
 
     static readonly int AttackTrigger = Animator.StringToHash("Attack");
-    static readonly int HurtTrigger = Animator.StringToHash("Hurt");
     static readonly int IsDeadParameter = Animator.StringToHash("IsDead");
 
     Rigidbody2D body;
     Animator animator;
     Collider2D bodyCollider;
     Collider2D[] bodyColliders;
+    HitFlash hitFlash;
+    KnockbackReceiver knockback;
     BehaviorState state;
     int currentHealth;
     bool projectileReleased;
-    bool hurtQueued;
     bool attackAnimationEntered;
-    bool hurtAnimationEntered;
-    Transform queuedHurtAttacker;
+    bool isChasing;
     float nextAttackTime;
-    float knockbackTimer;
+    float nextDamageAt;
     float nextEdgeRecheckTime;
     float blockedDirection;
     float facingDirection = 1f;
@@ -71,6 +69,9 @@ public class Enemy2Spitter : MonoBehaviour, IDamageable
         animator = GetComponent<Animator>();
         bodyCollider = GetComponent<Collider2D>();
         bodyColliders = GetComponentsInChildren<Collider2D>();
+        hitFlash = GetComponent<HitFlash>();
+        knockback = GetComponent<KnockbackReceiver>();
+        knockback.Bind(bodyCollider, CanAdvance, GetKnockbackState);
         currentHealth = Mathf.Max(1, maxHealth);
         SetFacingDirection(transform.localScale.x < 0f ? -1f : 1f);
         body.constraints |= RigidbodyConstraints2D.FreezeRotation;
@@ -107,12 +108,6 @@ public class Enemy2Spitter : MonoBehaviour, IDamageable
         {
             StopHorizontalMovement();
             UpdateAttackState();
-            return;
-        }
-
-        if (state == BehaviorState.Hurting)
-        {
-            UpdateHurtState();
             return;
         }
 
@@ -169,27 +164,8 @@ public class Enemy2Spitter : MonoBehaviour, IDamageable
         if (direction != 0f && !HasGroundAhead(direction))
             StopHorizontalMovement();
 
-        if (state == BehaviorState.Spawning)
-        {
+        if (state == BehaviorState.Spawning || state == BehaviorState.Attacking)
             StopHorizontalMovement();
-            return;
-        }
-
-        if (state == BehaviorState.Attacking)
-        {
-            StopHorizontalMovement();
-            return;
-        }
-
-        if (state != BehaviorState.Hurting || knockbackTimer <= 0f)
-            return;
-
-        knockbackTimer -= Time.fixedDeltaTime;
-        if (knockbackTimer <= 0f)
-        {
-            knockbackTimer = 0f;
-            StopHorizontalMovement();
-        }
     }
 
     public void TakeDamage(int damage)
@@ -203,7 +179,7 @@ public class Enemy2Spitter : MonoBehaviour, IDamageable
             return;
 
         state = BehaviorState.Spawning;
-        knockbackTimer = 0f;
+        knockback.Cancel();
         StopHorizontalMovement();
         PlayIdle();
     }
@@ -219,41 +195,30 @@ public class Enemy2Spitter : MonoBehaviour, IDamageable
 
     public void TakeDamage(int damage, Transform attacker)
     {
+        TakeDamage(damage, attacker, default);
+    }
+
+    public void TakeDamage(int damage, Transform attacker, KnockbackAttack attackKnockback)
+    {
         if (damage <= 0)
         {
             Debug.LogError("Damage must be greater than zero.", this);
             return;
         }
 
-        if (state == BehaviorState.Dead)
+        if (state == BehaviorState.Dead || state == BehaviorState.Spawning || Time.time < nextDamageAt)
             return;
 
         currentHealth = Mathf.Max(0, currentHealth - damage);
+        hitFlash.Flash();
         if (currentHealth == 0)
         {
             Die();
             return;
         }
 
-        if (state == BehaviorState.Attacking && projectileReleased)
-        {
-            hurtQueued = true;
-            queuedHurtAttacker = attacker;
-            return;
-        }
-
-        if (state == BehaviorState.Hurting)
-            return;
-
-        ApplyKnockback(attacker);
-        state = BehaviorState.Hurting;
-        hurtAnimationEntered = false;
-        projectileReleased = false;
-        hurtQueued = false;
-        queuedHurtAttacker = null;
-        animator.ResetTrigger(AttackTrigger);
-        animator.ResetTrigger(HurtTrigger);
-        animator.SetTrigger(HurtTrigger);
+        nextDamageAt = Time.time + hitInvulnerability;
+        knockback.Apply(attackKnockback, attacker);
     }
 
     public void FireProjectile()
@@ -371,7 +336,7 @@ public class Enemy2Spitter : MonoBehaviour, IDamageable
             blockedDirection = 0f;
         }
 
-        if (!HasGroundAhead(direction) || HasWallAhead(direction))
+        if (!CanAdvance(direction))
         {
             blockedDirection = direction;
             nextEdgeRecheckTime = Time.time + Mathf.Max(0.01f, edgeRecheckInterval);
@@ -381,17 +346,23 @@ public class Enemy2Spitter : MonoBehaviour, IDamageable
         }
 
         blockedDirection = 0f;
-        body.linearVelocity = new Vector2(direction * chaseSpeed, body.linearVelocity.y);
+        isChasing = true;
+        knockback.SetMoveSpeed(direction * chaseSpeed);
         PlayIdle();
     }
 
-    bool HasGroundAhead(float direction)
+    bool CanAdvance(float direction, float travel = 0f, float lift = 0f)
+    {
+        return HasGroundAhead(direction, travel, lift) && !HasWallAhead(direction);
+    }
+
+    bool HasGroundAhead(float direction, float travel = 0f, float lift = 0f)
     {
         Bounds bounds = GetBodyBounds();
         Vector2 origin = new Vector2(
-            bounds.center.x + direction * (bounds.extents.x + groundForwardOffset),
+            bounds.center.x + direction * (bounds.extents.x + groundForwardOffset + travel),
             bounds.min.y + 0.04f);
-        RaycastHit2D[] hits = Physics2D.RaycastAll(origin, Vector2.down, groundCheckLength, groundMask);
+        RaycastHit2D[] hits = Physics2D.RaycastAll(origin, Vector2.down, groundCheckLength + lift, groundMask);
         for (int i = 0; i < hits.Length; i++)
         {
             Collider2D hitCollider = hits[i].collider;
@@ -434,7 +405,6 @@ public class Enemy2Spitter : MonoBehaviour, IDamageable
         state = BehaviorState.Attacking;
         attackAnimationEntered = false;
         projectileReleased = false;
-        hurtQueued = false;
         nextAttackTime = Time.time + Mathf.Max(0f, attackCooldown);
         StopHorizontalMovement();
         animator.ResetTrigger(AttackTrigger);
@@ -455,69 +425,28 @@ public class Enemy2Spitter : MonoBehaviour, IDamageable
             return;
         }
 
-        if (hurtQueued)
-        {
-            state = BehaviorState.Hurting;
-            hurtAnimationEntered = false;
-            hurtQueued = false;
-            projectileReleased = false;
-            ApplyKnockback(queuedHurtAttacker);
-            queuedHurtAttacker = null;
-            animator.ResetTrigger(HurtTrigger);
-            animator.SetTrigger(HurtTrigger);
-        }
-        else
-        {
-            state = BehaviorState.Idle;
-            projectileReleased = false;
-            PlayIdle();
-        }
+        state = BehaviorState.Idle;
+        projectileReleased = false;
+        PlayIdle();
     }
 
-    void UpdateHurtState()
+    KnockbackState GetKnockbackState()
     {
-        AnimatorStateInfo current = animator.GetCurrentAnimatorStateInfo(0);
-        if (current.IsName("Hurt"))
+        switch (state)
         {
-            hurtAnimationEntered = true;
-            if (current.normalizedTime < 1f)
-                return;
+            case BehaviorState.Idle:
+                return isChasing ? KnockbackState.Moving : KnockbackState.Idle;
+            case BehaviorState.Attacking:
+                return KnockbackState.Attack;
+            default:
+                return KnockbackState.None;
         }
-        else if (!hurtAnimationEntered)
-        {
-            return;
-        }
-
-        if (hurtAnimationEntered)
-        {
-            state = BehaviorState.Idle;
-            PlayIdle();
-        }
-    }
-
-    void ApplyKnockback(Transform attacker)
-    {
-        float direction;
-        if (attacker == null)
-        {
-            direction = -facingDirection;
-        }
-        else
-        {
-            float deltaX = transform.position.x - attacker.position.x;
-            direction = Mathf.Abs(deltaX) > 0.01f ? Mathf.Sign(deltaX) : -facingDirection;
-        }
-
-        bool safeToMove = HasGroundAhead(direction) && !HasWallAhead(direction);
-        knockbackTimer = safeToMove ? Mathf.Max(0f, knockbackDuration) : 0f;
-        body.linearVelocity = new Vector2(
-            safeToMove ? direction * knockbackSpeed : 0f,
-            body.linearVelocity.y);
     }
 
     void Die()
     {
         state = BehaviorState.Dead;
+        knockback.Cancel();
         body.linearVelocity = Vector2.zero;
         body.simulated = false;
         for (int i = 0; i < bodyColliders.Length; i++)
@@ -553,7 +482,8 @@ public class Enemy2Spitter : MonoBehaviour, IDamageable
 
     void StopHorizontalMovement()
     {
-        body.linearVelocity = new Vector2(0f, body.linearVelocity.y);
+        isChasing = false;
+        knockback.SetMoveSpeed(0f);
     }
 
     void PlayIdle()
