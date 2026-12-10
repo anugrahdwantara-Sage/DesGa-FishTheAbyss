@@ -15,7 +15,7 @@ using UnityEngine.UI;
 /// </summary>
 public class PauseMenuController : MonoBehaviour
 {
-    enum ViewMode
+    public enum ViewMode
     {
         None = 0,
         Pause = 1,
@@ -402,7 +402,7 @@ public class PauseMenuController : MonoBehaviour
             (gamepad != null && gamepad.dpad.down.wasPressedThisFrame);
         bool left = (keyboard != null && (keyboard.leftArrowKey.wasPressedThisFrame || keyboard.aKey.wasPressedThisFrame)) ||
             (gamepad != null && gamepad.dpad.left.wasPressedThisFrame);
-        bool right = (keyboard != null && (keyboard.rightArrowKey.wasPressedThisFrame || keyboard.dpad.right.wasPressedThisFrame)) ||
+        bool right = (keyboard != null && (keyboard.rightArrowKey.wasPressedThisFrame || keyboard.dKey.wasPressedThisFrame)) ||
             (gamepad != null && gamepad.dpad.right.wasPressedThisFrame);
         bool submit = (keyboard != null && (keyboard.enterKey.wasPressedThisFrame || keyboard.spaceKey.wasPressedThisFrame)) ||
             (gamepad != null && gamepad.buttonSouth.wasPressedThisFrame);
