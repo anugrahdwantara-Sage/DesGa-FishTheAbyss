@@ -10,6 +10,8 @@ public class GameSession : MonoBehaviour
 {
     public const string MainMenuSceneName = "MainMenu";
     public const string StartingSceneName = "SampleScene";
+    public const string DashUnlockedFlag = "Ability_Dash";
+    public const string DoubleJumpUnlockedFlag = "Ability_DoubleJump";
 
     static GameSession instance;
     static GameSessionConfig cachedConfig;
@@ -24,6 +26,10 @@ public class GameSession : MonoBehaviour
     public bool hasMaxHealthOverride;
     public Inventory Inventory { get; private set; } = new Inventory();
     public readonly HashSet<string> flags = new HashSet<string>();
+    public readonly HashSet<string> visitedScenes = new HashSet<string>();
+
+    public bool HasDash => flags.Contains(DashUnlockedFlag);
+    public bool HasDoubleJump => flags.Contains(DoubleJumpUnlockedFlag);
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
     static void ResetStatics()
@@ -89,6 +95,9 @@ public class GameSession : MonoBehaviour
 
     void OnSceneLoaded(Scene scene, LoadSceneMode mode)
     {
+        if (scene.name != MainMenuSceneName && !string.IsNullOrEmpty(scene.name))
+            visitedScenes.Add(scene.name);
+
         if (scene.name == StartingSceneName && !hasCheckpoint)
         {
             GameObject player = GameObject.FindWithTag("Player");
@@ -118,6 +127,7 @@ public class GameSession : MonoBehaviour
         hasMaxHealthOverride = false;
         Inventory.Clear();
         flags.Clear();
+        visitedScenes.Clear();
     }
 
     public void SetCheckpoint(string sceneName, Vector3 position)

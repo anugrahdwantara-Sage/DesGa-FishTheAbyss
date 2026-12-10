@@ -82,6 +82,30 @@ public class CharMovement : MonoBehaviour
     Material fishingLineMaterial;
 
     public bool IsFishing => isFishing;
+    public bool IsDashUnlocked => dashUnlocked;
+    public bool IsDoubleJumpUnlocked => doubleJumpUnlocked;
+
+    void Start()
+    {
+        SyncUnlockedAbilities();
+    }
+
+    void SyncUnlockedAbilities()
+    {
+        GameSession session = GameSession.Instance;
+        if (session == null)
+            return;
+
+        if (dashUnlocked)
+            session.flags.Add(GameSession.DashUnlockedFlag);
+        else if (session.HasDash)
+            dashUnlocked = true;
+
+        if (doubleJumpUnlocked)
+            session.flags.Add(GameSession.DoubleJumpUnlockedFlag);
+        else if (session.HasDoubleJump)
+            doubleJumpUnlocked = true;
+    }
 
     void Awake()
     {
@@ -426,6 +450,14 @@ public class CharMovement : MonoBehaviour
                     first = bruteSpawn.transform;
                     return true;
                 }
+
+                Transform localSpawn = area.transform.Find("EnemySpawnPointLeft");
+                if (localSpawn != null)
+                {
+                    first = localSpawn;
+                    second = area.transform.Find("EnemySpawnPointLeftSecond");
+                    return true;
+                }
             }
 
             if (arenaFishingSpawnLeft != null)
@@ -471,15 +503,18 @@ public class CharMovement : MonoBehaviour
     public void UnlockDash()
     {
         dashUnlocked = true;
+        GameSession.Instance?.flags.Add(GameSession.DashUnlockedFlag);
     }
 
     public void UnlockDoubleJump()
     {
         doubleJumpUnlocked = true;
+        GameSession.Instance?.flags.Add(GameSession.DoubleJumpUnlockedFlag);
     }
 
     public void ResetAfterRoomTransition()
     {
+        SyncUnlockedAbilities();
         body.linearVelocity = Vector2.zero;
         isFishing = false;
         SetFishingVisualsVisible(false);
@@ -507,7 +542,7 @@ public class CharMovement : MonoBehaviour
     public void SetFollowCamera(Camera camera)
     {
         followCamera = camera;
-        if (followCamera != null)
+        if (followCamera != null && cameraOffset.z >= -0.1f)
             cameraOffset = followCamera.transform.position - transform.position;
     }
 

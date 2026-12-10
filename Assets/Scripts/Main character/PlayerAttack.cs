@@ -23,9 +23,11 @@ public class PlayerAttack : MonoBehaviour
     Vector3 attackAreaDefaultPosition;
     bool hasFacingDirection;
     bool facingLeft;
+    bool isPlayer;
 
     void Awake()
     {
+        isPlayer = GetComponent<CharMovement>() != null;
         if (attackArea == null)
         {
             Transform areaTransform = transform.Find("attackarea");
@@ -95,7 +97,12 @@ public class PlayerAttack : MonoBehaviour
                 ? hit.attachedRigidbody.gameObject
                 : hit.gameObject;
 
-            if (!attackableTargets.Contains(target) || !damagedTargets.Add(target))
+            bool isRegistered = attackableTargets.Contains(target);
+            bool isSceneEnemy = isPlayer && (
+                target.GetComponent<Enemy1AI>() != null ||
+                target.GetComponent<Enemy2Spitter>() != null ||
+                target.GetComponent<EnemyBrute>() != null);
+            if ((!isRegistered && !isSceneEnemy) || !damagedTargets.Add(target))
                 continue;
 
             IDamageable damageable = target.GetComponentInParent<IDamageable>();

@@ -5,6 +5,7 @@ using UnityEngine.InputSystem;
 public class Checkpoint : MonoBehaviour
 {
     CharMovement playerInRange;
+    GUIStyle promptStyle;
 
     void Awake()
     {
@@ -21,6 +22,8 @@ public class Checkpoint : MonoBehaviour
             : FindPlayerHealth();
         if (health != null)
             health.RestoreFullHealth();
+
+        MetroidvaniaMapHUD.ShowToast("Checkpoint Saved & Health Restored", 2.2f);
     }
 
     void OnTriggerEnter2D(Collider2D other)
@@ -53,6 +56,39 @@ public class Checkpoint : MonoBehaviour
 
         if (interactPressed)
             Activate();
+    }
+
+    void OnGUI()
+    {
+        if (playerInRange == null || InputLock.IsLocked || UIState.IsAnyModalOpen)
+            return;
+
+        CharacterHealth health = playerInRange.GetComponent<CharacterHealth>();
+        if (health != null && health.IsDead)
+            return;
+
+        if (promptStyle == null)
+        {
+            promptStyle = new GUIStyle(GUI.skin.box)
+            {
+                alignment = TextAnchor.MiddleCenter,
+                fontSize = 15,
+                fontStyle = FontStyle.Bold,
+                normal = { textColor = new Color(0.86f, 1f, 0.92f) }
+            };
+        }
+
+        const string text = "[E] Rest & Save Checkpoint";
+        Vector2 size = promptStyle.CalcSize(new GUIContent(text)) + new Vector2(26f, 12f);
+        Rect rect = new Rect((Screen.width - size.x) * 0.5f, Screen.height - 92f, size.x, size.y);
+        Color prev = GUI.color;
+        GUI.color = new Color(0.06f, 0.14f, 0.16f, 0.9f);
+        GUI.DrawTexture(rect, Texture2D.whiteTexture);
+        GUI.color = new Color(0.4f, 0.95f, 0.72f, 0.9f);
+        GUI.DrawTexture(new Rect(rect.x, rect.y, rect.width, 2f), Texture2D.whiteTexture);
+        GUI.color = Color.white;
+        GUI.Label(rect, text, promptStyle);
+        GUI.color = prev;
     }
 
     static CharacterHealth FindPlayerHealth()
