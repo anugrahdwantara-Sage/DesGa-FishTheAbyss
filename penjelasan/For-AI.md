@@ -22,6 +22,7 @@
   5. **Assets, Prefabs & Scenes:**
      - Created 6 `ItemData` assets in `Assets/Data/Items/` (`CaveCarp`, `GlowFish`, `RedSnapper`, `WormBait`, `SpinnerLure`, `OldKey`) and `Assets/Resources/GameSessionConfig.asset`.
      - Built prefabs in `Assets/Prefabs/UI/`: `ScreenFader`, `HealthDrop`, `HealthHUD`, `RespawnScreen`, `BackpackUI`, `CheckpointTestObject`.
+     - **Checkpoint visuals:** `CheckpointTestObject` uses `Checkpoint-Spring-inactive.png` by default and switches to `Checkpoint-Spring-active.png` only when its scene and position match the saved MC spawn point. Updating or resetting the checkpoint refreshes the visuals; the prefab's sprite scale and trigger size are configured for the new art.
      - Created `Assets/Scenes/MainMenu.unity`, wired `Assets/Scenes/SampleScene.unity` (`HealthHUD`, `RespawnScreen`, `BackpackUI`, `ScreenFader`, `EventSystem`, `CheckpointTestObject`), updated `EditorBuildSettings` (`0: MainMenu`, `1: SampleScene`, `2: NextArea`, `3: BossArena`).
      - Converted the 20 sliced/trimmed UI PNGs in `Assets/Animation/UI-Extra/` (`Empty_Vessels.png`, `Back_to_Menu.png`, `Title_Sparkles.png`, `Tab_Selected.png`, `Tab_Icon_Gear.png`, plus 15 trimmed UI sprites) to `SpriteMode = Single` (`MeshType = FullRect`) and re-bound their Sprite references across `MainMenu`, `HealthHUD`, `HealthDrop`, `BackpackUI`, `RespawnScreen`, and the 6 `ItemData` assets.
      - Verified `MainMenu`, `Start -> SampleScene`, `HealthHUD`, `BackpackUI`, `Checkpoint`, `RespawnScreen` (`Respawn` & `Back to Menu`), loot drop logic, and boss flag persistence in Play Mode with fresh Game View captures and zero script/runtime errors.
@@ -83,6 +84,7 @@
 - [x] **Part 2A:** Update Boss to fly in air (`Boss.cs`, `BossChain.cs`, `BossArena.cs`, `BossPixelCamera.cs`, `Boss.prefab`, `BossArena.unity`): airborne hover bounds, sorting order after intro splash, trigger-only collisions, falling limp death.
 - [x] **Part 2B:** Slice & configure `Boss-Dash-FX` assets (`Telegraph`, `Burst`, `TrailLoop`, `TrailFade`), create FX objects/prefab wiring, implement Dash attack state + straight-body chain pose + whole-body hitbox + Phase 2 + gizmos.
 - [x] **Part 2C:** Play Mode verification of all checklist items and final update to `penjelasan/For-AI.md`.
+- [x] **Checkpoint visuals:** Wired the inactive/active spring sprites to the checkpoint prefab and tied the active state to the saved checkpoint scene and position.
 
 - [x] **Metroidvania Map & Escape Pause/Settings:** Created 5 new interconnected scenes (`SunkenCrossroads`, `TidalShaft`, `FloodedDepths`, `SkySanctum`, `UpperGrotto`), wired `RoomSpawnPoint` / `AbilityUnlockPickup` / `MetroidvaniaMapHUD`, added `GameSettings`, `GameKeybinds`, and `PauseMenuController` (`Escape` -> Continue / Setting -> Key Bindings / Exit to Main Menu) and wired `MainMenuController.OnSettingsPressed`, and updated `GameSessionConfig` & `EditorBuildSettings`.
 - [ ] **Unity Editor Playtest Verification:** Open project in Unity Editor and verify compilation + Play Mode walkthrough of the 8-room Metroidvania loop, `Escape` Pause Menu (`Continue`, `Setting`, `Exit to Main Menu`), and `MainMenu` Settings modal.
@@ -91,5 +93,9 @@
 - Wire water droplet splash FX to `Boss.WaterImpact` once the user finishes the droplet art.
 - Fix `Boss-Head-Anims-bite.png` (currently 9 slices vs 10 expected) and `Boss-Head-Anims-spit.png` (currently 11 slices vs 12 expected) if Bite/Spit clips are needed, then run `Tools/Fish The Abyss/Refresh Boss Animation Bindings`.
 - Wire real `Animator` controllers (triggers `Lose`, `Refill`, `Appear`, looping `Idle` state) to `HealthDropView` when art arrives.
+<<<<<<< HEAD
 - Implement `BackpackUIController.OnSlotSubmit` (`// TODO`) if item usage/equipping is added later.
 - Replace `CheckpointTestObject` placeholder art with final checkpoint visuals and place in other scenes as needed.
+=======
+- Implement `MainMenuController.OnSettingsPressed` and `BackpackUIController.OnSlotSubmit` (`// TODO`).
+>>>>>>> 6a4b00df8c68a3faeb003bbad24ee5a2a9c6c396
