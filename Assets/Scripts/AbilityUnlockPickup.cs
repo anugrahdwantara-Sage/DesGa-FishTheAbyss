@@ -21,20 +21,23 @@ public class AbilityUnlockPickup : MonoBehaviour
 
     CharMovement playerInRange;
     Vector3 visualBaseLocalPosition;
+    Vector3 visualBaseLocalScale;
     bool collected;
     GUIStyle promptStyle;
 
     void Awake()
     {
         GetComponent<Collider2D>().isTrigger = true;
-        if (visualTransform == null)
-        {
-            SpriteRenderer sr = GetComponentInChildren<SpriteRenderer>();
-            if (sr != null && sr.transform != transform)
-                visualTransform = sr.transform;
-        }
+        SpriteRenderer sr = GetComponentInChildren<SpriteRenderer>();
+        if (visualTransform == null && sr != null && sr.transform != transform)
+            visualTransform = sr.transform;
+        if (sr != null && sr.sprite == null)
+            AssignFallbackSprite(sr);
         if (visualTransform != null)
+        {
             visualBaseLocalPosition = visualTransform.localPosition;
+            visualBaseLocalScale = visualTransform.localScale;
+        }
     }
 
     void Start()
@@ -68,7 +71,9 @@ public class AbilityUnlockPickup : MonoBehaviour
         if (visualTransform != null)
         {
             float offset = Mathf.Sin(Time.time * bobSpeed) * bobAmplitude;
+            float pulse = 1f + 0.06f * Mathf.Sin(Time.time * bobSpeed * 1.4f);
             visualTransform.localPosition = visualBaseLocalPosition + new Vector3(0f, offset, 0f);
+            visualTransform.localScale = visualBaseLocalScale * pulse;
         }
 
         if (playerInRange == null || InputLock.IsLocked || UIState.IsAnyModalOpen)
@@ -78,13 +83,33 @@ public class AbilityUnlockPickup : MonoBehaviour
         if (health != null && health.IsDead)
             return;
 
-        Keyboard keyboard = Keyboard.current;
         Gamepad gamepad = Gamepad.current;
-        bool interactPressed = (keyboard != null && keyboard.eKey.wasPressedThisFrame) ||
+        bool interactPressed = GameKeybinds.WasPressedThisFrame(GameAction.Interact) ||
             (gamepad != null && gamepad.buttonNorth.wasPressedThisFrame);
 
         if (interactPressed)
             Claim(playerInRange);
+    }
+
+    void AssignFallbackSprite(SpriteRenderer sr)
+    {
+        GameSessionConfig cfg = GameSession.Config;
+        if (cfg == null)
+            return;
+
+        switch (abilityType)
+        {
+            case AbilityType.Dash:
+                if (cfg.spinnerLure != null) sr.sprite = cfg.spinnerLure.icon;
+                break;
+            case AbilityType.AbyssalKey:
+                if (cfg.oldKey != null) sr.sprite = cfg.oldKey.icon;
+                break;
+            case AbilityType.DoubleJump:
+            case AbilityType.HealthVessel:
+                if (cfg.glowFish != null) sr.sprite = cfg.glowFish.icon;
+                break;
+        }
     }
 
     bool IsAlreadyCollected()
@@ -149,11 +174,11 @@ public class AbilityUnlockPickup : MonoBehaviour
         {
             case AbilityType.Dash:
                 movement.UnlockDash();
-                MetroidvaniaMapHUD.ShowToast("Unlocked Tide Dash! Press [Shift] or [L] to dash.");
+                MetroidvaniaMapHUD.ShowToast($"Unlocked Tide Dash! Press [{GameKeybinds.GetDisplayName(GameAction.Dash)}] to dash.");
                 break;
             case AbilityType.DoubleJump:
                 movement.UnlockDoubleJump();
-                MetroidvaniaMapHUD.ShowToast("Unlocked Double Jump! Press [J] again mid-air.");
+                MetroidvaniaMapHUD.ShowToast($"Unlocked Double Jump! Press [{GameKeybinds.GetDisplayName(GameAction.Jump)}] again mid-air.");
                 break;
             case AbilityType.AbyssalKey:
                 ItemData keyItem = GameSession.Config != null ? GameSession.Config.oldKey : null;
@@ -192,7 +217,7 @@ public class AbilityUnlockPickup : MonoBehaviour
             };
         }
 
-        string text = $"[E] Claim {GetTitle()}";
+        string text = $"[{GameKeybinds.GetDisplayName(GameAction.Interact)}] Claim {GetTitle()}";
         Vector2 size = promptStyle.CalcSize(new GUIContent(text)) + new Vector2(28f, 14f);
         Rect rect = new Rect((Screen.width - size.x) * 0.5f, Screen.height - 92f, size.x, size.y);
         Color prev = GUI.color;

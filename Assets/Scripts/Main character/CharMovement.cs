@@ -164,7 +164,6 @@ public class CharMovement : MonoBehaviour
 
     void Update()
     {
-        Keyboard keyboard = Keyboard.current;
         RefreshFishingAreas();
         bool swimming = IsSwimming();
         playerAttack.SetFacing(spriteRenderer != null && spriteRenderer.flipX);
@@ -184,7 +183,7 @@ public class CharMovement : MonoBehaviour
             return;
         }
 
-        jumpHeld = keyboard != null && keyboard.jKey.isPressed;
+        jumpHeld = GameKeybinds.IsPressed(GameAction.Jump);
 
         if (characterHealth.IsHurt)
         {
@@ -192,7 +191,7 @@ public class CharMovement : MonoBehaviour
             return;
         }
 
-        if (keyboard != null && keyboard.fKey.wasPressedThisFrame &&
+        if (GameKeybinds.WasPressedThisFrame(GameAction.Fish) &&
             !isFishing && !isAttacking && dashTimer <= 0f)
         {
             if (swimming)
@@ -241,7 +240,7 @@ public class CharMovement : MonoBehaviour
         }
 
         Mouse mouse = Mouse.current;
-        bool attackPressed = keyboard != null && keyboard.kKey.wasPressedThisFrame;
+        bool attackPressed = GameKeybinds.WasPressedThisFrame(GameAction.Attack);
         attackPressed |= mouse != null && mouse.leftButton.wasPressedThisFrame;
         if (attackPressed && !swimming && !isAttacking && dashTimer <= 0f)
             StartAttack();
@@ -254,18 +253,15 @@ public class CharMovement : MonoBehaviour
         }
 
         float input = 0f;
-        if (keyboard != null)
-        {
-            if (keyboard.aKey.isPressed || keyboard.leftArrowKey.isPressed)
-                input -= 1f;
-            if (keyboard.dKey.isPressed || keyboard.rightArrowKey.isPressed)
-                input += 1f;
-        }
+        if (GameKeybinds.IsPressed(GameAction.MoveLeft))
+            input -= 1f;
+        if (GameKeybinds.IsPressed(GameAction.MoveRight))
+            input += 1f;
 
         Vector2 velocity = body.linearVelocity;
         velocity.x = input * (swimming ? swimSpeed : moveSpeed);
 
-        bool jumpPressed = keyboard != null && keyboard.jKey.wasPressedThisFrame;
+        bool jumpPressed = GameKeybinds.WasPressedThisFrame(GameAction.Jump);
         if (jumpPressed)
             jumpBufferTimer = jumpBufferDuration;
         else
@@ -276,7 +272,7 @@ public class CharMovement : MonoBehaviour
             : Mathf.Max(0f, coyoteTimer - Time.deltaTime);
         dashCooldownTimer = Mathf.Max(0f, dashCooldownTimer - Time.deltaTime);
 
-        if (swimming && keyboard != null && keyboard.jKey.wasPressedThisFrame)
+        if (swimming && jumpPressed)
         {
             isSwimming = false;
             velocity.y = jumpForce;
@@ -286,13 +282,10 @@ public class CharMovement : MonoBehaviour
         else if (swimming)
         {
             float verticalInput = 0f;
-            if (keyboard != null)
-            {
-                if (keyboard.wKey.isPressed || keyboard.jKey.isPressed)
-                    verticalInput += 1f;
-                if (keyboard.sKey.isPressed)
-                    verticalInput -= 1f;
-            }
+            if (GameKeybinds.IsPressed(GameAction.SwimUp) || GameKeybinds.IsPressed(GameAction.Jump))
+                verticalInput += 1f;
+            if (GameKeybinds.IsPressed(GameAction.SwimDown))
+                verticalInput -= 1f;
 
             Vector2 swimInput = new Vector2(input, verticalInput);
             if (swimInput.sqrMagnitude > 1f)
@@ -304,10 +297,7 @@ public class CharMovement : MonoBehaviour
         else
         {
             int wallDirection = GetWallDirection();
-            bool dashPressed = keyboard != null &&
-                (keyboard.leftShiftKey.wasPressedThisFrame ||
-                 keyboard.rightShiftKey.wasPressedThisFrame ||
-                 keyboard.lKey.wasPressedThisFrame);
+            bool dashPressed = GameKeybinds.WasPressedThisFrame(GameAction.Dash);
 
             if (dashUnlocked && dashPressed && dashCooldownTimer <= 0f && !isAttacking && !isFishing)
             {

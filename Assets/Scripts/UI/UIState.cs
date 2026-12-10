@@ -9,18 +9,41 @@ public static class UIState
     static float timeScaleBeforePause = 1f;
     static bool isBackpackOpen;
     static bool isRespawnOpen;
+    static bool isPauseMenuOpen;
     static bool isCutsceneOrDialogActive;
+    static int lastModalClosedFrame = -1;
 
     public static bool IsBackpackOpen
     {
         get => isBackpackOpen;
-        set => isBackpackOpen = value;
+        set
+        {
+            if (isBackpackOpen && !value)
+                lastModalClosedFrame = Time.frameCount;
+            isBackpackOpen = value;
+        }
     }
 
     public static bool IsRespawnOpen
     {
         get => isRespawnOpen;
-        set => isRespawnOpen = value;
+        set
+        {
+            if (isRespawnOpen && !value)
+                lastModalClosedFrame = Time.frameCount;
+            isRespawnOpen = value;
+        }
+    }
+
+    public static bool IsPauseMenuOpen
+    {
+        get => isPauseMenuOpen;
+        set
+        {
+            if (isPauseMenuOpen && !value)
+                lastModalClosedFrame = Time.frameCount;
+            isPauseMenuOpen = value;
+        }
     }
 
     public static bool IsCutsceneOrDialogActive
@@ -29,7 +52,8 @@ public static class UIState
         set => isCutsceneOrDialogActive = value;
     }
 
-    public static bool IsAnyModalOpen => isBackpackOpen || isRespawnOpen;
+    public static int LastModalClosedFrame => lastModalClosedFrame;
+    public static bool IsAnyModalOpen => isBackpackOpen || isRespawnOpen || isPauseMenuOpen;
     public static bool IsPaused => pauseModalCount > 0;
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
@@ -39,7 +63,9 @@ public static class UIState
         timeScaleBeforePause = 1f;
         isBackpackOpen = false;
         isRespawnOpen = false;
+        isPauseMenuOpen = false;
         isCutsceneOrDialogActive = false;
+        lastModalClosedFrame = -1;
     }
 
     public static void PushPause()
@@ -71,6 +97,8 @@ public static class UIState
         timeScaleBeforePause = 1f;
         isBackpackOpen = false;
         isRespawnOpen = false;
+        isPauseMenuOpen = false;
         isCutsceneOrDialogActive = false;
+        lastModalClosedFrame = -1;
     }
 }

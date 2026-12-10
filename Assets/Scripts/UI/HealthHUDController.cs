@@ -136,7 +136,7 @@ public class HealthHUDController : MonoBehaviour
 
     public void UpdateModalVisibility()
     {
-        bool shouldShow = !UIState.IsBackpackOpen && !UIState.IsRespawnOpen;
+        bool shouldShow = !UIState.IsAnyModalOpen;
         if (shouldShow == isVisible)
             return;
 
@@ -148,7 +148,7 @@ public class HealthHUDController : MonoBehaviour
 
     void RefreshVisibilityImmediate()
     {
-        isVisible = !UIState.IsBackpackOpen && !UIState.IsRespawnOpen;
+        isVisible = !UIState.IsAnyModalOpen;
         if (fadeCoroutine != null)
         {
             StopCoroutine(fadeCoroutine);

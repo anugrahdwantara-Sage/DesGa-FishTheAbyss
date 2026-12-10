@@ -20,3 +20,9 @@ MonoBehaviour:
   oldKey: {fileID: 11400000, guid: 705e54d0f6ce82442a91e9ff94e2356d, type: 2}
   inputActions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
   screenFaderPrefab: {fileID: 1316163464606035312, guid: cfdca94eeec61c741bbf8e08ffef5dcf, type: 3}
+  menuPanelSprite: {fileID: 21300000, guid: 23633c97422a8354e8c2f5e02a9367a1, type: 3}
+  menuDividerSprite: {fileID: 21300000, guid: 52156c5cb4f18b34da23a9b65a75e264, type: 3}
+  menuButtonNormalSprite: {fileID: 21300000, guid: 1c1df230bce344743ad856ddb9e57c26, type: 3}
+  menuButtonSelectedSprite: {fileID: 21300000, guid: bfda36f632f513947933da91f3c604b2, type: 3}
+  headingFont: {fileID: 11400000, guid: a2b8b658bb4c0d84aba695344e0d1c14, type: 2}
+  bodyFont: {fileID: 11400000, guid: f8d9618e501f37f4aadded35004601d3, type: 2}

@@ -202,7 +202,17 @@ public class MainMenuController : MonoBehaviour
 
     public void OnSettingsPressed()
     {
-        // TODO: Implement settings screen
+        if (isTransitioning)
+            return;
+
+        if (menuButtonGroup != null)
+            menuButtonGroup.SetInteractable(false);
+
+        PauseMenuController.OpenMainMenuSettings(() =>
+        {
+            if (menuButtonGroup != null && !isTransitioning)
+                menuButtonGroup.SetInteractable(true);
+        });
     }
 
     public void OnExitPressed()

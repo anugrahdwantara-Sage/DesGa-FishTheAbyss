@@ -264,7 +264,13 @@ public class BackpackUIController : MonoBehaviour
             GameSession.Instance?.DebugAddSampleItems();
 #endif
 
-        if (backpackAction != null && backpackAction.WasPressedThisFrame())
+        bool customBackpackKey = GameKeybinds.GetKey(GameAction.Backpack) != Key.Tab;
+        bool togglePressed = customBackpackKey
+            ? GameKeybinds.WasPressedThisFrame(GameAction.Backpack) ||
+              (Gamepad.current != null && Gamepad.current.selectButton.wasPressedThisFrame)
+            : (backpackAction != null && backpackAction.WasPressedThisFrame());
+
+        if (togglePressed)
         {
             if (isOpen)
                 Close();

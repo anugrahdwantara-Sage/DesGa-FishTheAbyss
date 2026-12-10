@@ -25,6 +25,18 @@
      - Created `Assets/Scenes/MainMenu.unity`, wired `Assets/Scenes/SampleScene.unity` (`HealthHUD`, `RespawnScreen`, `BackpackUI`, `ScreenFader`, `EventSystem`, `CheckpointTestObject`), updated `EditorBuildSettings` (`0: MainMenu`, `1: SampleScene`, `2: NextArea`, `3: BossArena`).
      - Converted the 20 sliced/trimmed UI PNGs in `Assets/Animation/UI-Extra/` (`Empty_Vessels.png`, `Back_to_Menu.png`, `Title_Sparkles.png`, `Tab_Selected.png`, `Tab_Icon_Gear.png`, plus 15 trimmed UI sprites) to `SpriteMode = Single` (`MeshType = FullRect`) and re-bound their Sprite references across `MainMenu`, `HealthHUD`, `HealthDrop`, `BackpackUI`, `RespawnScreen`, and the 6 `ItemData` assets.
      - Verified `MainMenu`, `Start -> SampleScene`, `HealthHUD`, `BackpackUI`, `Checkpoint`, `RespawnScreen` (`Respawn` & `Back to Menu`), loot drop logic, and boss flag persistence in Play Mode with fresh Game View captures and zero script/runtime errors.
+  6. **Metroidvania World & Progression Expansion:**
+     - Replaced the linear `SampleScene -> NextArea -> BossArena` flow with an interconnected 8-room 2D grid (`EditorBuildSettings` order `0..8`: `MainMenu`, `SampleScene`, `SunkenCrossroads`, `TidalShaft`, `FloodedDepths`, `SkySanctum`, `UpperGrotto`, `NextArea`, `BossArena`).
+     - Added `RoomSpawnPoint` (`Assets/Scripts/RoomSpawnPoint.cs`) and upgraded `SceneLoadingPortal` (`Assets/Scripts/SceneLoadingPortal.cs`) to support multi-door spawn matching (`destinationSpawnId`), optional key/flag gating (`requiresOldKey`, `requiredFlag`, `unlockFlag`, `lockedHint`, `lockedVisual`), and world interaction prompts (`[E]`).
+     - Added `AbilityUnlockPickup` (`Assets/Scripts/AbilityUnlockPickup.cs`) for **Tide Dash** (`FloodedDepths`), **Abyssal Wings / Double Jump** (`SkySanctum`), **Abyssal Key (`OldKey`)** (`UpperGrotto`), and bonus **Abyssal Vessel (+1 Max HP)** (`UpperGrotto`), persisted across scenes/respawns via `GameSession.flags` (`Ability_Dash`, `Ability_DoubleJump`).
+     - Updated `CharMovement` (`SyncUnlockedAbilities()`, camera offset preservation in `SetFollowCamera()`, local `EnemySpawnPointLeft` fallback under `canFishLeft`) and `PlayerAttack` (allows player to hit pre-placed scene `Enemy1AI` / `Enemy2Spitter` / `EnemyBrute` targets).
+     - Added `MetroidvaniaMapHUD` (`Assets/Scripts/UI/MetroidvaniaMapHUD.cs`) with auto-bootstrapped corner minimap, full map toggle (`M`, `Escape` closes expanded map), area name banner, ability/key badges, and unlock/checkpoint toasts.
+  7. **Escape Pause Menu & Settings System:**
+     - Added `GameSettings` (`Assets/Scripts/UI/GameSettings.cs`) persisting `MasterVolume` (`AudioListener.volume`), `Fullscreen` (`Screen.fullScreen`), `VSync` (`QualitySettings.vSyncCount`), and `ShowMinimap` via `PlayerPrefs`, auto-applied on `BeforeSceneLoad`.
+     - Added `GameKeybinds` (`Assets/Scripts/UI/GameKeybinds.cs`) supporting runtime keyboard rebinding with `PlayerPrefs` persistence, automatic conflict swapping, `ESC` cancel while listening, and dynamic key label formatting across `CharMovement`, `SceneLoadingPortal`, `Checkpoint`, `AbilityUnlockPickup`, `MetroidvaniaMapHUD`, and `BackpackUIController`.
+     - Added `PauseMenuController` (`Assets/Scripts/UI/PauseMenuController.cs`, auto-bootstrapped `AfterSceneLoad`, Canvas sort order `95`) supporting `Escape` / Gamepad Start in gameplay scenes with **Continue**, **Setting** (including **Key Bindings** sub-panel), and **Exit to Main Menu** (full run teardown via `ScreenFader`, `UIState.ForceClearAll()`, `InputLock.ForceClear()`, `GameSession.NewRun()`, destroying persistent run objects, and loading `MainMenu`).
+     - Wired `MainMenuController.OnSettingsPressed()` (`Assets/Scripts/UI/MainMenuController.cs`) to open the shared Settings panel (`PauseMenuController.OpenMainMenuSettings`).
+     - Updated `UIState` (`IsPauseMenuOpen`, `LastModalClosedFrame` so closing Backpack or expanded Map with `Escape` does not immediately trigger PauseMenu on the same frame) and `HealthHUDController.UpdateModalVisibility()` (`!UIState.IsAnyModalOpen`), plus extended `GameSessionConfig` (`Assets/Resources/GameSessionConfig.asset`) with UI styling sprites & TMP fonts (`Panel_9Slice`, `Divider`, `Tab_Normal`, `Tab_Selected`, `Cinzel-SemiBold SDF`, `Cardo-Regular SDF`).
   - **Part 1 Completed:** Created `Assets/Editor/PixelArtImportSettings.cs` and applied Point filter, Uncompressed, No Mipmaps, MaxSize 4096 across all 138 game PNGs under `Assets/Animation/` (1 excluded PNG: `Assets/Welcome/2d-template.png`).
   - **Part 2A & 2B Implemented:**
     - `BossPixelCamera.cs`: Added `SetSubmerged(bool)` switching `Boss Pixel Composite` sorting order (`2` under `Cave Pond` during Intro splash -> `5` above pond/ground/ledges/player once airborne).
@@ -37,7 +49,7 @@
 - **Strict Constraints / "Don'ts":**
   - **All pixel-art PNGs must be Point filter, no compression, no mipmaps** (plus `maxTextureSize >= 4096` and preserving PPU/slicing/pivots/9-slice/Wrap Mode/Mesh Type; `TrailLoop` keeps `WrapMode.Repeat` and `SpriteMeshType.FullRect`).
   - Do NOT redraw, re-slice, resize, or edit original art PNGs (except fixing un-sliced/auto-sliced `Boss-Dash-FX` sheets according to `Boss-Dash-FX.json` if confirmed).
-  - Do NOT alter unrelated gameplay rules, world sprite PPU, or add unrequested features (no settings screen, no audio hooks, no disk save, no item use/equip).
+  - Do NOT alter unrelated gameplay rules, world sprite PPU, or add unrequested features (no run disk save, no item use/equip).
   - All UI animations/timings must use unscaled time (`Time.unscaledDeltaTime` / `WaitForSecondsRealtime`) and `1280x720` top-left reference layout (`CanvasScaler`, `Match = 0.5`).
   - `HealthHUD` must remain event-driven (pooled, no per-frame work/allocations).
   - Do NOT leave temporary test screenshots or verification scripts inside `Assets/`.
@@ -72,9 +84,12 @@
 - [x] **Part 2B:** Slice & configure `Boss-Dash-FX` assets (`Telegraph`, `Burst`, `TrailLoop`, `TrailFade`), create FX objects/prefab wiring, implement Dash attack state + straight-body chain pose + whole-body hitbox + Phase 2 + gizmos.
 - [x] **Part 2C:** Play Mode verification of all checklist items and final update to `penjelasan/For-AI.md`.
 
+- [x] **Metroidvania Map & Escape Pause/Settings:** Created 5 new interconnected scenes (`SunkenCrossroads`, `TidalShaft`, `FloodedDepths`, `SkySanctum`, `UpperGrotto`), wired `RoomSpawnPoint` / `AbilityUnlockPickup` / `MetroidvaniaMapHUD`, added `GameSettings`, `GameKeybinds`, and `PauseMenuController` (`Escape` -> Continue / Setting -> Key Bindings / Exit to Main Menu) and wired `MainMenuController.OnSettingsPressed`, and updated `GameSessionConfig` & `EditorBuildSettings`.
+- [ ] **Unity Editor Playtest Verification:** Open project in Unity Editor and verify compilation + Play Mode walkthrough of the 8-room Metroidvania loop, `Escape` Pause Menu (`Continue`, `Setting`, `Exit to Main Menu`), and `MainMenu` Settings modal.
+
 ### Optional Future Work (User-Controlled)
 - Wire water droplet splash FX to `Boss.WaterImpact` once the user finishes the droplet art.
 - Fix `Boss-Head-Anims-bite.png` (currently 9 slices vs 10 expected) and `Boss-Head-Anims-spit.png` (currently 11 slices vs 12 expected) if Bite/Spit clips are needed, then run `Tools/Fish The Abyss/Refresh Boss Animation Bindings`.
 - Wire real `Animator` controllers (triggers `Lose`, `Refill`, `Appear`, looping `Idle` state) to `HealthDropView` when art arrives.
-- Implement `MainMenuController.OnSettingsPressed` and `BackpackUIController.OnSlotSubmit` (`// TODO`).
+- Implement `BackpackUIController.OnSlotSubmit` (`// TODO`) if item usage/equipping is added later.
 - Replace `CheckpointTestObject` placeholder art with final checkpoint visuals and place in other scenes as needed.

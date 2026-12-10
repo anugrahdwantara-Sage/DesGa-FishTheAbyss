@@ -90,6 +90,10 @@ public class MetroidvaniaMapHUD : MonoBehaviour
     string toastText;
     float toastUntil;
     bool expandedMap;
+    int lastExpandedMapClosedFrame = -1;
+
+    public static bool IsExpandedMapOpen => instance != null && instance.expandedMap;
+    public static int LastExpandedMapClosedFrame => instance != null ? instance.lastExpandedMapClosedFrame : -1;
 
     GUIStyle bannerStyle;
     GUIStyle toastStyle;
@@ -197,12 +201,17 @@ public class MetroidvaniaMapHUD : MonoBehaviour
         if (string.IsNullOrEmpty(currentSceneName) || currentSceneName == GameSession.MainMenuSceneName)
             return;
 
-        if (UIState.IsAnyModalOpen)
+        if (UIState.IsAnyModalOpen || InputLock.IsLocked)
             return;
 
         Keyboard keyboard = Keyboard.current;
-        if (keyboard != null && keyboard.mKey.wasPressedThisFrame)
+        if (GameKeybinds.WasPressedThisFrame(GameAction.Map))
             expandedMap = !expandedMap;
+        else if (expandedMap && keyboard != null && keyboard.escapeKey.wasPressedThisFrame)
+        {
+            expandedMap = false;
+            lastExpandedMapClosedFrame = Time.frameCount;
+        }
     }
 
     void OnGUI()
@@ -210,17 +219,18 @@ public class MetroidvaniaMapHUD : MonoBehaviour
         if (string.IsNullOrEmpty(currentSceneName) || currentSceneName == GameSession.MainMenuSceneName)
             return;
 
-        if (UIState.IsRespawnOpen || UIState.IsBackpackOpen)
+        if (UIState.IsAnyModalOpen)
             return;
 
         EnsureStyles();
 
         if (expandedMap)
             DrawMapPanel(new Rect((Screen.width - 540f) * 0.5f, (Screen.height - 390f) * 0.5f, 540f, 390f), true);
-        else
+        else if (GameSettings.ShowMinimap)
             DrawMapPanel(new Rect(Screen.width - 214f, 16f, 198f, 154f), false);
 
-        DrawAbilityBadges();
+        if (expandedMap || GameSettings.ShowMinimap)
+            DrawAbilityBadges();
         DrawAreaBanner();
         DrawToast();
     }
@@ -232,9 +242,10 @@ public class MetroidvaniaMapHUD : MonoBehaviour
         GUI.DrawTexture(panel, Texture2D.whiteTexture);
         DrawOutline(panel, new Color(0.32f, 0.72f, 0.86f, 0.75f), 1.5f);
 
+        string mapKey = GameKeybinds.GetDisplayName(GameAction.Map);
         string header = fullView
-            ? "ABYSS MAP  [M] Close   (Click/Explore Rooms to Chart)"
-            : $"MAP [M] — {FormatSceneDisplayName(currentSceneName)}";
+            ? $"ABYSS MAP  [{mapKey}] Close   (Click/Explore Rooms to Chart)"
+            : $"MAP [{mapKey}] — {FormatSceneDisplayName(currentSceneName)}";
         GUI.color = Color.white;
         GUI.Label(new Rect(panel.x + 8f, panel.y + 4f, panel.width - 16f, 20f), header, labelStyle);
 
@@ -346,9 +357,9 @@ public class MetroidvaniaMapHUD : MonoBehaviour
 
         var badges = new List<string>();
         if (session.HasDash)
-            badges.Add("DASH [Shift]");
+            badges.Add($"DASH [{GameKeybinds.GetDisplayName(GameAction.Dash)}]");
         if (session.HasDoubleJump)
-            badges.Add("2x JUMP [J]");
+            badges.Add($"2x JUMP [{GameKeybinds.GetDisplayName(GameAction.Jump)}]");
         if (GameSession.Config != null && GameSession.Config.oldKey != null &&
             session.Inventory.GetCount(GameSession.Config.oldKey) > 0)
             badges.Add("ABYSSAL KEY");

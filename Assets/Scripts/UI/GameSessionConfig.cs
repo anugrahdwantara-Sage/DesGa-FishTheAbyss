@@ -1,3 +1,4 @@
+using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -15,6 +16,12 @@ public class GameSessionConfig : ScriptableObject
     [Header("Input")]
     public InputActionAsset inputActions;
 
-    [Header("UI Prefabs")]
+    [Header("UI Prefabs & Styling")]
     public GameObject screenFaderPrefab;
+    public Sprite menuPanelSprite;
+    public Sprite menuDividerSprite;
+    public Sprite menuButtonNormalSprite;
+    public Sprite menuButtonSelectedSprite;
+    public TMP_FontAsset headingFont;
+    public TMP_FontAsset bodyFont;
 }

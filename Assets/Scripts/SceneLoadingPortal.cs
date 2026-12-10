@@ -54,8 +54,7 @@ public class SceneLoadingPortal : MonoBehaviour
         if (health != null && health.IsDead)
             return;
 
-        Keyboard keyboard = Keyboard.current;
-        bool interactPressed = keyboard != null && keyboard.eKey.wasPressedThisFrame;
+        bool interactPressed = GameKeybinds.WasPressedThisFrame(GameAction.Interact);
         Gamepad gamepad = Gamepad.current;
         interactPressed |= gamepad != null && gamepad.buttonNorth.wasPressedThisFrame;
         if (!interactPressed)
@@ -155,11 +154,12 @@ public class SceneLoadingPortal : MonoBehaviour
             ? displayName
             : MetroidvaniaMapHUD.FormatSceneDisplayName(destinationScene);
 
+        string keyLabel = GameKeybinds.GetDisplayName(GameAction.Interact);
         string text;
         if (IsPermanentlyUnlocked())
-            text = $"[E] Enter {targetLabel}";
+            text = $"[{keyLabel}] Enter {targetLabel}";
         else if (HasRequirements())
-            text = $"[E] Unlock & Enter {targetLabel}";
+            text = $"[{keyLabel}] Unlock & Enter {targetLabel}";
         else
             text = string.IsNullOrEmpty(lockedHint) ? $"Locked — {targetLabel}" : lockedHint;
 

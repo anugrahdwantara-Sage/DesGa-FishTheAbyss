@@ -49,9 +49,8 @@ public class Checkpoint : MonoBehaviour
         if (health != null && health.IsDead)
             return;
 
-        Keyboard keyboard = Keyboard.current;
         Gamepad gamepad = Gamepad.current;
-        bool interactPressed = (keyboard != null && keyboard.eKey.wasPressedThisFrame) ||
+        bool interactPressed = GameKeybinds.WasPressedThisFrame(GameAction.Interact) ||
             (gamepad != null && gamepad.buttonNorth.wasPressedThisFrame);
 
         if (interactPressed)
@@ -78,7 +77,7 @@ public class Checkpoint : MonoBehaviour
             };
         }
 
-        const string text = "[E] Rest & Save Checkpoint";
+        string text = $"[{GameKeybinds.GetDisplayName(GameAction.Interact)}] Rest & Save Checkpoint";
         Vector2 size = promptStyle.CalcSize(new GUIContent(text)) + new Vector2(26f, 12f);
         Rect rect = new Rect((Screen.width - size.x) * 0.5f, Screen.height - 92f, size.x, size.y);
         Color prev = GUI.color;
