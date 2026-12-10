@@ -1,15 +1,51 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-[RequireComponent(typeof(Collider2D))]
+[RequireComponent(typeof(Collider2D), typeof(SpriteRenderer))]
 public class Checkpoint : MonoBehaviour
 {
+    [SerializeField] Sprite inactiveSprite;
+    [SerializeField] Sprite activeSprite;
+
     CharMovement playerInRange;
     GUIStyle promptStyle;
+    SpriteRenderer spriteRenderer;
+    GameSession subscribedSession;
 
     void Awake()
     {
+        spriteRenderer = GetComponent<SpriteRenderer>();
         GetComponent<Collider2D>().isTrigger = true;
+
+        if (inactiveSprite == null || activeSprite == null)
+            Debug.LogError("Assign both inactive and active sprites to the checkpoint.", this);
+    }
+
+    void OnEnable()
+    {
+        subscribedSession = GameSession.Instance;
+        subscribedSession.CheckpointChanged += RefreshSprite;
+        RefreshSprite();
+    }
+
+    void OnDisable()
+    {
+        if (subscribedSession != null)
+            subscribedSession.CheckpointChanged -= RefreshSprite;
+
+        subscribedSession = null;
+    }
+
+    void RefreshSprite()
+    {
+        if (inactiveSprite == null || activeSprite == null)
+            return;
+
+        GameSession session = GameSession.Instance;
+        bool isActive = session.hasCheckpoint &&
+            session.checkpointScene == gameObject.scene.name &&
+            (session.checkpointPosition - transform.position).sqrMagnitude <= 0.0001f;
+        spriteRenderer.sprite = isActive ? activeSprite : inactiveSprite;
     }
 
     public void Activate()

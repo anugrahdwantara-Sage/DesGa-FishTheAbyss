@@ -27,6 +27,7 @@ public class GameSession : MonoBehaviour
     public Inventory Inventory { get; private set; } = new Inventory();
     public readonly HashSet<string> flags = new HashSet<string>();
     public readonly HashSet<string> visitedScenes = new HashSet<string>();
+    public event System.Action CheckpointChanged;
 
     public bool HasDash => flags.Contains(DashUnlockedFlag);
     public bool HasDoubleJump => flags.Contains(DoubleJumpUnlockedFlag);
@@ -128,6 +129,7 @@ public class GameSession : MonoBehaviour
         Inventory.Clear();
         flags.Clear();
         visitedScenes.Clear();
+        CheckpointChanged?.Invoke();
     }
 
     public void SetCheckpoint(string sceneName, Vector3 position)
@@ -135,6 +137,7 @@ public class GameSession : MonoBehaviour
         checkpointScene = sceneName;
         checkpointPosition = position;
         hasCheckpoint = true;
+        CheckpointChanged?.Invoke();
     }
 
     public void RecordMaxHealth(int newMaxHealth)
