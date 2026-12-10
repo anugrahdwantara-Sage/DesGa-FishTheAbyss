@@ -152,6 +152,8 @@ MonoBehaviour:
   bossPrefab: {fileID: 8014970501682555281, guid: d8e9d25810375254888929480db5d712, type: 3}
   bossSpawnPoint: {fileID: 1966470252}
   arenaCamera: {fileID: 723494015}
+  pixelCamera: {fileID: 723494016}
+  pondWaterCollider: {fileID: 1337913292}
   barrier: {fileID: 1765721878}
   returnPortal: {fileID: 1185565036}
   leftFishingSpawn: {fileID: 1369558029}
@@ -165,16 +167,16 @@ MonoBehaviour:
     height: 19
   swimBounds:
     serializedVersion: 2
-    x: 5.7
-    y: -0.7
-    width: 17
-    height: 2.2
+    x: -17.5
+    y: 1.2
+    width: 42.5
+    height: 8.3
   headReach:
     serializedVersion: 2
-    x: 1.1999998
-    y: -0.7
-    width: 23.8
-    height: 6.8
+    x: -18.5
+    y: 0.8
+    width: 44
+    height: 9.7
   parallaxBackgrounds:
   - {fileID: 788423632}
   - {fileID: 1533247175}
@@ -3166,6 +3168,8 @@ MonoBehaviour:
   bossCamera: {fileID: 1061113715}
   composite: {fileID: 1518464262}
   pixelsPerUnit: 100
+  submergedSortingOrder: 2
+  airborneSortingOrder: 5
 --- !u!114 &723494017
 MonoBehaviour:
   m_ObjectHideFlags: 0

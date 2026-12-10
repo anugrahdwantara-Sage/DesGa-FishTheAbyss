@@ -1,18 +1,18 @@
 using UnityEngine;
 
-[RequireComponent(typeof(BoxCollider2D))]
+[RequireComponent(typeof(Collider2D))]
 public class BossAttackTrigger : MonoBehaviour
 {
     [SerializeField] Boss boss;
 
-    BoxCollider2D hitbox;
+    Collider2D hitbox;
 
-    public BoxCollider2D Hitbox
+    public Collider2D Hitbox
     {
         get
         {
             if (hitbox == null)
-                hitbox = GetComponent<BoxCollider2D>();
+                hitbox = GetComponent<Collider2D>();
             return hitbox;
         }
     }

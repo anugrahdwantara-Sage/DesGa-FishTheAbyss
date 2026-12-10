@@ -10,14 +10,16 @@ public class BossArena : MonoBehaviour
     [SerializeField] Boss bossPrefab;
     [SerializeField] Transform bossSpawnPoint;
     [SerializeField] Camera arenaCamera;
+    [SerializeField] BossPixelCamera pixelCamera;
+    [SerializeField] Collider2D pondWaterCollider;
     [SerializeField] GameObject barrier;
     [SerializeField] GameObject returnPortal;
     [SerializeField] Transform leftFishingSpawn;
     [SerializeField] Transform rightFishingSpawn;
     [SerializeField] GameObject fishingEnemyTemplate;
     [SerializeField] Rect roomBounds = new Rect(-27f, -6.5f, 54f, 19f);
-    [SerializeField] Rect swimBounds = new Rect(-8.5f, -0.7f, 17f, 2.2f);
-    [SerializeField] Rect headReach = new Rect(-13f, -0.7f, 26f, 6.8f);
+    [SerializeField] Rect swimBounds = new Rect(-17.5f, 1.2f, 42.5f, 8.3f);
+    [SerializeField] Rect headReach = new Rect(-18.5f, 0.8f, 44f, 9.7f);
     [SerializeField] Transform[] parallaxBackgrounds;
     [SerializeField, Range(0f, 1f)] float parallax = 0.14f;
     [SerializeField, Min(0f)] float shakeDuration = 0.21f;
@@ -31,6 +33,7 @@ public class BossArena : MonoBehaviour
     CharacterHealth player;
     Vector3[] backgroundStarts;
     float shakeEnds;
+    float shakeScale = 1f;
     float introCameraBlend;
 
     public bool IsBossIntroRunning => fight == Fight.Active && boss != null && boss.IsEmerging;
@@ -48,6 +51,15 @@ public class BossArena : MonoBehaviour
         {
             player = movement.GetComponent<CharacterHealth>();
             movement.SetArenaFishingSpawns(leftFishingSpawn, rightFishingSpawn, fishingEnemyTemplate, this);
+        }
+        if (pixelCamera == null && arenaCamera != null)
+            pixelCamera = arenaCamera.GetComponent<BossPixelCamera>();
+        if (pondWaterCollider == null)
+        {
+            GameObject pond = GameObject.Find("Cave Pond");
+            Transform water = pond != null ? pond.transform.Find("water") : null;
+            if (water != null)
+                pondWaterCollider = water.GetComponent<Collider2D>();
         }
         backgroundStarts = new Vector3[parallaxBackgrounds.Length];
         for (int i = 0; i < parallaxBackgrounds.Length; i++)
@@ -75,11 +87,20 @@ public class BossArena : MonoBehaviour
         Vector3 spawnPosition = bossSpawnPoint.position;
         boss = Instantiate(bossPrefab, spawnPosition, Quaternion.identity);
         boss.Defeated += Finish;
-        boss.WaterImpact += Shake;
+        boss.WaterImpact += OnBossWaterImpact;
+        boss.DashBurst += Shake;
+        pixelCamera?.SetSubmerged(true);
         fight = Fight.Active;
         barrier.SetActive(true);
         returnPortal.SetActive(false);
-        boss.Begin(player, spawnPosition, swimBounds, headReach);
+
+        Rect pondRect = default;
+        if (pondWaterCollider != null)
+        {
+            Bounds b = pondWaterCollider.bounds;
+            pondRect = new Rect(b.min.x, b.min.y, b.size.x, b.size.y);
+        }
+        boss.Begin(player, spawnPosition, swimBounds, headReach, arenaCamera, roomBounds, pondRect);
         return true;
     }
 
@@ -97,8 +118,8 @@ public class BossArena : MonoBehaviour
             float shake = Mathf.Clamp01((shakeEnds - Time.time) / Mathf.Max(0.01f, shakeDuration));
             if (shake > 0f)
             {
-                position.x += Mathf.Sin(Time.time * 93f) * shake * shakeDistance;
-                position.y += Mathf.Cos(Time.time * 117f) * shake * shakeDistance;
+                position.x += Mathf.Sin(Time.time * 93f) * shake * shakeDistance * shakeScale;
+                position.y += Mathf.Cos(Time.time * 117f) * shake * shakeDistance * shakeScale;
             }
             float halfHeight = arenaCamera.orthographicSize;
             position.x = Confine(position.x, roomBounds.xMin, roomBounds.xMax, halfHeight * arenaCamera.aspect);
@@ -117,8 +138,16 @@ public class BossArena : MonoBehaviour
             parallaxBackgrounds[i].position = backgroundStarts[i] + (Vector3)parallaxOffset;
     }
 
-    void Shake()
+    void OnBossWaterImpact()
     {
+        if (boss != null && boss.IsEmerging)
+            pixelCamera?.SetSubmerged(false);
+        Shake(1f);
+    }
+
+    void Shake(float scale = 1f)
+    {
+        shakeScale = Mathf.Max(0f, scale);
         shakeEnds = Time.time + shakeDuration;
     }
 

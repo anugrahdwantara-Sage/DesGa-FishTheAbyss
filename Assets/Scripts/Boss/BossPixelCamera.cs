@@ -9,10 +9,18 @@ public class BossPixelCamera : MonoBehaviour
     [SerializeField] Camera bossCamera;
     [SerializeField] MeshRenderer composite;
     [SerializeField, Min(1)] int pixelsPerUnit = 100;
+    [SerializeField] int submergedSortingOrder = 2;
+    [SerializeField] int airborneSortingOrder = 5;
 
     RenderTexture texture;
     MaterialPropertyBlock properties;
     int originalMask;
+
+    public void SetSubmerged(bool submerged)
+    {
+        if (composite != null)
+            composite.sortingOrder = submerged ? submergedSortingOrder : airborneSortingOrder;
+    }
 
     void OnEnable()
     {

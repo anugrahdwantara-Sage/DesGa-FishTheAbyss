@@ -53,7 +53,7 @@ public class BossLaser : MonoBehaviour
             Draw(impact, impactFrames, tick % impactFrames.Length);
         impact.enabled = showImpact && !fading;
 
-        BoxCollider2D trigger = beamTrigger.Hitbox;
+        BoxCollider2D trigger = (BoxCollider2D)beamTrigger.Hitbox;
         trigger.transform.localPosition = Vector2.right * (length * 0.5f);
         trigger.size = new Vector2(Mathf.Max(0.01f, length), beamThickness);
         trigger.enabled = !fading && length > 0.01f;

@@ -25,33 +25,56 @@
      - Created `Assets/Scenes/MainMenu.unity`, wired `Assets/Scenes/SampleScene.unity` (`HealthHUD`, `RespawnScreen`, `BackpackUI`, `ScreenFader`, `EventSystem`, `CheckpointTestObject`), updated `EditorBuildSettings` (`0: MainMenu`, `1: SampleScene`, `2: NextArea`, `3: BossArena`).
      - Converted the 20 sliced/trimmed UI PNGs in `Assets/Animation/UI-Extra/` (`Empty_Vessels.png`, `Back_to_Menu.png`, `Title_Sparkles.png`, `Tab_Selected.png`, `Tab_Icon_Gear.png`, plus 15 trimmed UI sprites) to `SpriteMode = Single` (`MeshType = FullRect`) and re-bound their Sprite references across `MainMenu`, `HealthHUD`, `HealthDrop`, `BackpackUI`, `RespawnScreen`, and the 6 `ItemData` assets.
      - Verified `MainMenu`, `Start -> SampleScene`, `HealthHUD`, `BackpackUI`, `Checkpoint`, `RespawnScreen` (`Respawn` & `Back to Menu`), loot drop logic, and boss flag persistence in Play Mode with fresh Game View captures and zero script/runtime errors.
+  - **Part 1 Completed:** Created `Assets/Editor/PixelArtImportSettings.cs` and applied Point filter, Uncompressed, No Mipmaps, MaxSize 4096 across all 138 game PNGs under `Assets/Animation/` (1 excluded PNG: `Assets/Welcome/2d-template.png`).
+  - **Part 2A & 2B Implemented:**
+    - `BossPixelCamera.cs`: Added `SetSubmerged(bool)` switching `Boss Pixel Composite` sorting order (`2` under `Cave Pond` during Intro splash -> `5` above pond/ground/ledges/player once airborne).
+    - `BossArena.cs` & `BossArena.unity`: Expanded airborne hover/reach bounds (`swimBounds (-17.5, 1.2, 42.5, 8.3)`, `headReach (-18.5, 0.8, 44, 9.7)`), wired `pixelCamera` and `pondWaterCollider`, passed camera/room/pond bounds to `Boss.Begin`, added scaled `DashBurst` camera shake.
+    - `BossChain.cs`: Added `BodyLength`, `straight` interpolation (`0..1` straightening segment links and rotations along `-headTilt`), and `SnapStraight`.
+    - `BossAttackTrigger.cs` & `BossLaser.cs`: Generalized `BossAttackTrigger.Hitbox` to `Collider2D` so `CapsuleCollider2D` works for whole-body Dash hitbox.
+    - `BossDashFX.cs` & `BossDashFX.mat`: Created separate FX controller (`Telegraph` 8f @ 80ms loop, `Burst` 6f @ 60ms once, `TrailLoop` 8f @ 50ms tiled loop sorted `-1` behind boss parts, `TrailFade` 3f @ 60ms once), configured `Boss-Dash-FX` pivots (`(0.25, 0.5)` / `(1.0, 0.5)`) and `TrailLoop` (`Repeat` + `FullRect`).
+    - `Boss.cs` & `Boss.prefab`: Converted to airborne flight (`introFlyOffset`, `hoverAltitude`, `submergedDip = 0`), gravity-falling limp death with pond impact shake, `State.Dash` (Prepare -> Lock -> Charge -> Leave Map -> Reposition -> Return) with Phase 2 (`<= 50% HP`: +1 pass, shorter telegraph), 1 damage max per pass, whole-body capsule trigger, hit flash without stagger/knockback, and debug gizmos.
+  - **Part 2C Verified (Play Mode):** Verified intro sorting transition (`2 -> 5`), airborne hovering in `BossArena`, Dash Telegraph/Burst/TrailLoop/TrailFade, straight body + left/right/diagonal flip & rotation, Phase 2 (`4` passes), 1-damage-per-pass cap, hit flash without interruption during dash, off-screen exit & return, and high-altitude gravity death fall into pond (`WaterImpact` + `BossDefeated` flag + cleanup) with zero runtime/compile errors.
 - **Strict Constraints / "Don'ts":**
-  - Do NOT redraw, re-slice, resize, or edit original art PNGs.
+  - **All pixel-art PNGs must be Point filter, no compression, no mipmaps** (plus `maxTextureSize >= 4096` and preserving PPU/slicing/pivots/9-slice/Wrap Mode/Mesh Type; `TrailLoop` keeps `WrapMode.Repeat` and `SpriteMeshType.FullRect`).
+  - Do NOT redraw, re-slice, resize, or edit original art PNGs (except fixing un-sliced/auto-sliced `Boss-Dash-FX` sheets according to `Boss-Dash-FX.json` if confirmed).
   - Do NOT alter unrelated gameplay rules, world sprite PPU, or add unrequested features (no settings screen, no audio hooks, no disk save, no item use/equip).
   - All UI animations/timings must use unscaled time (`Time.unscaledDeltaTime` / `WaitForSecondsRealtime`) and `1280x720` top-left reference layout (`CanvasScaler`, `Match = 0.5`).
   - `HealthHUD` must remain event-driven (pooled, no per-frame work/allocations).
   - Do NOT leave temporary test screenshots or verification scripts inside `Assets/`.
+- **Boss & Arena Audit (Current State):**
+  - Existing Boss files: `Boss.cs`, `BossChain.cs`, `BossHead.cs`, `BossArena.cs`, `BossLaser.cs`, `BossPixelCamera.cs`, `BossAttackTrigger.cs`, `BossHurtbox.cs`, `BossArenaAuthoring.cs`, `Assets/Prefabs/Enemies/Boss.prefab`, `Assets/Scenes/BossArena.unity`.
+  - Current `Boss.cs` / `BossArena.cs` implements an aquatic pond-tethered boss (`swimBounds` centered near `Cave Pond`, `Boss Pixel Composite` at `sortingOrder = 2` behind `Cave Pond` `3` and terrain `4`, states `Hidden, Intro, Swim, Bite, Laser, Tail, Death`, `sinkDistance` on death, no Dash state or Phase 2 yet).
+  - `Assets/Animation/Boss-naga/Boss-dash-PNG/` has 4 PNGs (`telegraph`, `burst`, `trailloop`, `trailfade`) + `Boss-Dash-FX.json`, currently auto-sliced into small irregular fragments with `(0,0)` pivots instead of `256x160` frames.
+  - `Boss.prefab` currently has `biteFrames = 0` and `spitFrames = 0` (and `BossHead.controller` has empty `Bite`/`Spit` motions), though `Boss-Head-Anims-bite.png` and `spit.png` have 320×300 slices ready for `BossArenaAuthoring.RefreshBossAnimationBindings()`.
+  - All 139 PNGs under `Assets/` currently have `maxTextureSize = 2048` in `.meta` files.
 
 ## What I Intend to Do
 
-1. Complete Play Mode verification for `BackpackUI` and `RespawnScreen` (including loot drop hooks, boss/brute flags, checkpoint activation, `Respawn` reload, and `Back to Menu` cleanup) with visual screenshot checks.
-2. Clean up temporary `Screenshots/` files, verify zero Unity Console errors, and confirm all scenes/prefabs are saved cleanly.
-3. Update this `penjelasan/For-AI.md` file with final verified status and present the complete deliverables list + test checklist to the user.
+1. **Clarify Ambiguities First:** Confirm open questions with the user regarding `Boss-Dash-FX` slicing & `BossHead` bindings, `Boss Pixel Composite` sorting order vs terrain/player, airborne hover bounds, off-screen camera vs room bounds for Dash, splash effect behavior, and Phase 2 HP threshold.
+2. **Part 1 — Pixel-Art Import Settings:** Create `Assets/Editor/PixelArtImportSettings.cs` (menu item `Tools/Pixel Art/Apply Import Settings To All Textures` + `AssetPostprocessor`) and apply `FilterMode.Point`, `TextureImporterCompression.Uncompressed`, `mipmapEnabled = false`, `maxTextureSize = 4096` (preserving PPU, Sprite Mode, slicing, pivots, borders, Mesh Type, Wrap Mode) across all game PNGs via Unity Editor, excluding non-pixel-art/system folders.
+3. **Part 2 — Flying Boss + Dash Attack:**
+   - Convert the boss from pond-bound swimming to airborne hovering/chasing in `BossArena` (using pond only for Intro emergence, switching sorting order after intro splash, trigger-only hitboxes, gravity-driven limp fall on death).
+   - Slice/configure `Boss-Dash-FX` sprites (`Telegraph`, `Burst`, `TrailLoop` with `Repeat` + `FullRect`, `TrailFade`) and create FX objects/animations + `BossDashFX` (or equivalent FX controller) and Dash state machine (`Prepare` -> `Lock` -> `Dash` -> `Leave Map` -> `Reposition` -> `Return`) with straight-body chain interpolation, whole-body dash trigger collider, 1 damage max per pass, Phase 2 tuning, and Debug gizmos.
+   - Verify in Unity Editor / Play Mode and capture all changed files & checklist results.
 
 ## How to Do It
 
-- Use Unity MCP (`csharp-exec`, `rql-query`, `rql-mutate`) and `unity-mcp-cli` (`screenshot-game-view`) to drive Play Mode tests with `Application.runInBackground = true` during test execution.
-- Inspect captured screenshots of `BackpackUI` and `RespawnScreen` against `Assets/Animation/UI-Extra/Reference/ref_backpack.png` and `ref_respawn.png`.
-- Fix any visual or behavioral discrepancy immediately in place and re-verify before exiting Play Mode.
+- Inspect existing scripts (`Boss.cs`, `BossChain.cs`, `BossArena.cs`, `BossPixelCamera.cs`) and modify them cleanly in place without breaking existing Bite/Laser/Tail attacks or `GameSession` flags/loot.
+- Use Unity MCP (`csharp-exec`, `rql-query`, `rql-mutate`, `screenshot-game-view`) to run Editor texture re-imports, update `Boss.prefab` & `BossArena.unity`, and test Play Mode behavior.
+- Update `penjelasan/For-AI.md` after each major milestone (Part 1 import settings, Part 2 flying conversion, Part 2 dash attack).
 
 ## What Needs to Be Done Next
 
-- [x] Verify `BackpackUI` in Play Mode (open/close with fade, `timeScale = 0`, `InputLock`, HUD fade out, 4 tabs, 5x4 grid, selection cursor, detail column, empty slot hiding, `F9` debug items).
-- [x] Convert the 20 sliced/trimmed UI PNGs in `Assets/Animation/UI-Extra/` to `SpriteMode = Single` (`MeshType = FullRect`) and re-bind Sprite references across all prefabs, scenes, and `ItemData` assets.
-- [x] Re-verify `MainMenu`, `HealthHUD`, `BackpackUI`, and `RespawnScreen` visually and functionally (`Respawn` reload to checkpoint, defeated boss flag persistence, `Back to Menu` cleanup) in Play Mode.
-- [x] Delete temporary `Screenshots/` folder, confirm zero Console script/runtime errors, and complete handoff.
+- [x] (Previous session) UI, Inventory, HealthHUD, RespawnScreen, Checkpoint, and global PNG audit completed.
+- [ ] Confirm Part 0 / Part 2 clarifying questions with user before modifying Boss/FX assets.
+- [x] **Part 1:** Implemented `Assets/Editor/PixelArtImportSettings.cs` (`Tools/Pixel Art/Apply Import Settings To All Textures` + `AssetPostprocessor`), applied Point / Uncompressed / No Mipmaps / MaxSize 4096 across all 138 game PNGs (skipping `Assets/Welcome/2d-template.png`, `Packages`, `TextMesh Pro`, `Plugins`, `Editor Default Resources`, and font atlases).
+- [x] **Part 2A:** Update Boss to fly in air (`Boss.cs`, `BossChain.cs`, `BossArena.cs`, `BossPixelCamera.cs`, `Boss.prefab`, `BossArena.unity`): airborne hover bounds, sorting order after intro splash, trigger-only collisions, falling limp death.
+- [x] **Part 2B:** Slice & configure `Boss-Dash-FX` assets (`Telegraph`, `Burst`, `TrailLoop`, `TrailFade`), create FX objects/prefab wiring, implement Dash attack state + straight-body chain pose + whole-body hitbox + Phase 2 + gizmos.
+- [x] **Part 2C:** Play Mode verification of all checklist items and final update to `penjelasan/For-AI.md`.
 
 ### Optional Future Work (User-Controlled)
+- Wire water droplet splash FX to `Boss.WaterImpact` once the user finishes the droplet art.
+- Fix `Boss-Head-Anims-bite.png` (currently 9 slices vs 10 expected) and `Boss-Head-Anims-spit.png` (currently 11 slices vs 12 expected) if Bite/Spit clips are needed, then run `Tools/Fish The Abyss/Refresh Boss Animation Bindings`.
 - Wire real `Animator` controllers (triggers `Lose`, `Refill`, `Appear`, looping `Idle` state) to `HealthDropView` when art arrives.
 - Implement `MainMenuController.OnSettingsPressed` and `BackpackUIController.OnSlotSubmit` (`// TODO`).
 - Replace `CheckpointTestObject` placeholder art with final checkpoint visuals and place in other scenes as needed.

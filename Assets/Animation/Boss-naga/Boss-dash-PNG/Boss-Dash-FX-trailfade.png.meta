@@ -107,7 +107,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 0
@@ -152,11 +152,11 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 0
-        y: 193
-        width: 512
-        height: 86
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        y: 160
+        width: 256
+        height: 160
+      alignment: 9
+      pivot: {x: 1, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -173,12 +173,12 @@ TextureImporter:
       name: Boss-Dash-FX-trailfade_1
       rect:
         serializedVersion: 2
-        x: 6
-        y: 200
-        width: 6
-        height: 6
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 256
+        y: 160
+        width: 256
+        height: 160
+      alignment: 9
+      pivot: {x: 1, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -195,12 +195,12 @@ TextureImporter:
       name: Boss-Dash-FX-trailfade_2
       rect:
         serializedVersion: 2
-        x: 41
-        y: 194
-        width: 6
-        height: 6
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 0
+        y: 0
+        width: 256
+        height: 160
+      alignment: 9
+      pivot: {x: 1, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -213,209 +213,11 @@ TextureImporter:
       indices: 
       edges: []
       weights: []
-    - serializedVersion: 2
-      name: Boss-Dash-FX-trailfade_3
-      rect:
-        serializedVersion: 2
-        x: 134
-        y: 200
-        width: 6
-        height: 6
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 49d86a93226b600a0800000000000000
-      internalID: -6915639919668458092
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Boss-Dash-FX-trailfade_4
-      rect:
-        serializedVersion: 2
-        x: 169
-        y: 194
-        width: 6
-        height: 6
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 8b77fe177cc69ab90800000000000000
-      internalID: -7230128122900809800
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Boss-Dash-FX-trailfade_5
-      rect:
-        serializedVersion: 2
-        x: 0
-        y: 60
-        width: 257
-        height: 36
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: ff92c046fcaca88c0800000000000000
-      internalID: -3996158727252334081
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Boss-Dash-FX-trailfade_6
-      rect:
-        serializedVersion: 2
-        x: 86
-        y: 89
-        width: 7
-        height: 7
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 39b4ea45b0139f380800000000000000
-      internalID: -8937058060804928621
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Boss-Dash-FX-trailfade_7
-      rect:
-        serializedVersion: 2
-        x: 214
-        y: 89
-        width: 7
-        height: 7
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: c02fbd2a7adf2efc0800000000000000
-      internalID: -3466929866688171508
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Boss-Dash-FX-trailfade_8
-      rect:
-        serializedVersion: 2
-        x: 46
-        y: 65
-        width: 6
-        height: 7
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: db3f0c285a2a7ac40800000000000000
-      internalID: 5523562299740189629
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Boss-Dash-FX-trailfade_9
-      rect:
-        serializedVersion: 2
-        x: 105
-        y: 60
-        width: 6
-        height: 6
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 52271e695bf2cc850800000000000000
-      internalID: 6398541627553575461
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Boss-Dash-FX-trailfade_10
-      rect:
-        serializedVersion: 2
-        x: 174
-        y: 65
-        width: 6
-        height: 7
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: fb078b28b12324380800000000000000
-      internalID: -8988566812539457345
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Boss-Dash-FX-trailfade_11
-      rect:
-        serializedVersion: 2
-        x: 233
-        y: 60
-        width: 6
-        height: 6
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: bad8d968a5b186a90800000000000000
-      internalID: -7320571118671262293
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
     outline: []
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: e39077229af5f39408900714fea59970
     internalID: 0
     vertices: []
     indices: 
@@ -423,20 +225,13 @@ TextureImporter:
     weights: []
     secondaryTextures: []
     spriteCustomMetadata:
-      entries: []
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":2.0,"y":2.0},"gridSpriteSize":{"x":256.0,"y":160.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":2,"keepEmptyRects":false,"isAlternate":false}'
     nameFileIdTable:
       Boss-Dash-FX-trailfade_0: -3235120699574713886
       Boss-Dash-FX-trailfade_1: 2980304961670380708
-      Boss-Dash-FX-trailfade_10: -8988566812539457345
-      Boss-Dash-FX-trailfade_11: -7320571118671262293
       Boss-Dash-FX-trailfade_2: -272279037316037159
-      Boss-Dash-FX-trailfade_3: -6915639919668458092
-      Boss-Dash-FX-trailfade_4: -7230128122900809800
-      Boss-Dash-FX-trailfade_5: -3996158727252334081
-      Boss-Dash-FX-trailfade_6: -8937058060804928621
-      Boss-Dash-FX-trailfade_7: -3466929866688171508
-      Boss-Dash-FX-trailfade_8: 5523562299740189629
-      Boss-Dash-FX-trailfade_9: 6398541627553575461
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

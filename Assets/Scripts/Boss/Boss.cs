@@ -4,7 +4,8 @@ using UnityEngine;
 [RequireComponent(typeof(HitFlash), typeof(KnockbackReceiver), typeof(Rigidbody2D))]
 public class Boss : MonoBehaviour
 {
-    enum State { Hidden, Intro, Swim, Bite, Laser, Tail, Death }
+    enum State { Hidden, Intro, Swim, Bite, Laser, Tail, Dash, Death }
+    enum DashPhase { Prepare, Lock, Charge, Reposition, Return }
 
     [Header("Rig")]
     [SerializeField] Transform rig;
@@ -20,17 +21,22 @@ public class Boss : MonoBehaviour
     [SerializeField] BossAttackTrigger biteTrigger;
     [SerializeField] BossAttackTrigger[] tailTriggers;
     [SerializeField] BossLaser laser;
+    [SerializeField] BossDashFX dashFX;
+    [SerializeField] BossAttackTrigger dashTrigger;
+    [SerializeField, Min(0.1f)] float dashHitboxThickness = 0.95f;
 
-    [Header("Swim and intro")]
+    [Header("Flight and intro")]
     [SerializeField, Min(1)] int maxHealth = 24;
     [SerializeField, Min(0f)] float hookHitCooldown = 0.12f;
     [SerializeField, Min(0.1f)] float introDuration = 1.5f;
     [SerializeField, Min(0f)] float emergeDepth = 5f;
+    [SerializeField, Min(0f)] float introFlyOffset = 2f;
     [SerializeField, Range(0.1f, 1f)] float emergePortion = 0.72f;
+    [SerializeField, Min(0f)] float hoverAltitude = 2f;
     [SerializeField, Min(0f)] float hoverAmplitude = 0.26f;
     [SerializeField, Min(0f)] float hoverSpeed = 2.1f;
-    [SerializeField, Min(0f)] float submergedDip = 1.1f;
-    [SerializeField, Min(0f)] float followSpeed = 2.8f;
+    [SerializeField, Min(0f)] float submergedDip = 0f;
+    [SerializeField, Min(0f)] float followSpeed = 5.5f;
     [SerializeField, Min(0f)] float faceDeadZone = 1.15f;
 
     [Header("Selection")]
@@ -41,8 +47,15 @@ public class Boss : MonoBehaviour
     [SerializeField, Min(0f)] float biteWeight = 3f;
     [SerializeField, Min(0f)] float laserWeight = 2.5f;
     [SerializeField, Min(0f)] float tailWeight = 2f;
+    [SerializeField, Min(0f)] float dashWeight = 2.4f;
+    [SerializeField, Min(0f)] float dashCooldown = 4.5f;
     [SerializeField, Range(0f, 1f)] float nearLaserWeight = 0.16f;
     [SerializeField, Range(0f, 1f)] float forwardTailWeight = 0.33f;
+
+    [Header("Phase 2")]
+    [SerializeField, Range(0f, 1f)] float phase2HealthRatio = 0.5f;
+    [SerializeField, Min(0)] int phase2ExtraDashPasses = 1;
+    [SerializeField, Range(0.25f, 1f)] float phase2TelegraphScale = 0.65f;
 
     [Header("Bite")]
     [SerializeField, Min(1)] int biteDamage = 1;
@@ -75,20 +88,46 @@ public class Boss : MonoBehaviour
     [SerializeField] AnimationCurve tailRiseEase = AnimationCurve.EaseInOut(0, 0, 1, 1);
     [SerializeField] AnimationCurve tailDropEase = new AnimationCurve(new Keyframe(0, 0, 0, 0), new Keyframe(1, 1, 2, 2));
 
+    [Header("Dash")]
+    [SerializeField, Min(1)] int dashDamage = 1;
+    [SerializeField, Min(1)] int dashPasses = 3;
+    [SerializeField] float[] allowedDashAngles = { 0f, 18f, -18f, 30f, -30f };
+    [SerializeField, Min(0.05f)] float dashTelegraphFirst = 0.8f;
+    [SerializeField, Min(0.05f)] float dashTelegraphFollowup = 0.5f;
+    [SerializeField, Min(0f)] float dashTrackRate = 4f;
+    [SerializeField, Min(0f)] float dashRecoilDistance = 0.5f;
+    [SerializeField, Min(0.02f)] float dashRecoilDuration = 0.1f;
+    [SerializeField, Min(0.02f)] float dashEaseInDuration = 0.1f;
+    [SerializeField, Min(0.02f)] float dashBodyStraightenDuration = 0.15f;
+    [SerializeField, Min(1f)] float dashSpeed = 30f;
+    [SerializeField, Min(0f)] float dashPassPause = 0.25f;
+    [SerializeField, Min(0.1f)] float dashReturnDuration = 1.2f;
+    [SerializeField, Min(0.2f)] float dashEdgeInset = 1.8f;
+    [SerializeField, Min(0.2f)] float dashOffscreenMargin = 1.6f;
+    [SerializeField, Min(1f)] float dashPrepareMoveSpeed = 18f;
+    [SerializeField, Range(0f, 1f)] float dashBurstShakeScale = 0.45f;
+
     [Header("Death")]
     [SerializeField] bool fadeHead = true;
     [SerializeField, Min(0.1f)] float deathDuration = 1.5f;
     [SerializeField, Min(0f)] float deathHold = 0.65f;
-    [SerializeField, Min(0f)] float sinkDistance = 2.8f;
+    [SerializeField, Min(0f)] float deathGravity = 18f;
+    [SerializeField, Min(0.5f)] float deathMaxFallSpeed = 16f;
+    [SerializeField, Min(0f)] float deathWaterDrag = 10f;
+    [SerializeField] LayerMask deathTerrainMask = 1;
     [SerializeField] AnimationCurve fadeCurve = AnimationCurve.EaseInOut(0, 0, 1, 1);
 
     static readonly int FadeAmount = Shader.PropertyToID("_FadeAmount");
     public event Action Defeated;
     public event Action WaterImpact;
+    public event Action<float> DashBurst;
     public int CurrentHealth { get; private set; }
     public int MaxHealth => maxHealth;
     public bool IsEmerging => state == State.Intro;
+    public bool IsPhase2 => CurrentHealth <= Mathf.CeilToInt(maxHealth * phase2HealthRatio);
     public static bool IsAnyBossEmerging { get; private set; }
+
+    readonly RaycastHit2D[] deathHits = new RaycastHit2D[2];
 
     State state;
     State lastAttack;
@@ -97,10 +136,13 @@ public class Boss : MonoBehaviour
     MaterialPropertyBlock properties;
     CharacterHealth player;
     PlayerAttack hook;
+    Camera arenaCamera;
     Vector2 anchor;
     Vector2 bodyOrigin;
     Rect swimBounds;
     Rect headBounds;
+    Rect arenaBounds;
+    Rect pondWaterBounds;
     Vector2 leader;
     Vector2 attackStart;
     Vector2 strikeStart;
@@ -109,10 +151,31 @@ public class Boss : MonoBehaviour
     float facing = 1f;
     float startedAt;
     float nextDamageAt;
+    float nextDashAllowedAt;
     int lastHitFrame = -1;
     bool playerHit;
     bool released;
     bool impactPlayed;
+
+    DashPhase dashPhase;
+    float dashPhaseStartedAt;
+    int dashPassIndex;
+    int dashTotalPasses;
+    float dashSide;
+    float dashStraight;
+    float localDashAngle;
+    Vector2 dashDir;
+    Vector2 dashStartAnchor;
+    Vector2 dashPassStartPos;
+    Vector2 dashRecoilStart;
+    Vector2 dashReturnStart;
+    Vector2 dashReturnControl;
+    Vector2 dashReturnEnd;
+
+    float deathVelocityY;
+    float deathStraight;
+    bool deathLanded;
+    bool deathWaterSplashPlayed;
 
     void Awake()
     {
@@ -120,7 +183,7 @@ public class Boss : MonoBehaviour
         hitFlash = GetComponent<HitFlash>();
         knockback = GetComponent<KnockbackReceiver>();
         knockback.Bind(knockbackProbe, CanAdvance, () => state == State.Swim ? KnockbackState.Moving :
-            IsAttacking() ? KnockbackState.Attack : KnockbackState.None);
+            IsAttacking() && state != State.Dash ? KnockbackState.Attack : KnockbackState.None);
         properties = new MaterialPropertyBlock();
         SetVulnerable(false);
         StopAttacks();
@@ -129,15 +192,24 @@ public class Boss : MonoBehaviour
 
     public void Begin(CharacterHealth target, Vector2 home, Rect swimArea, Rect reach)
     {
+        Begin(target, home, swimArea, reach, null, swimArea, default);
+    }
+
+    public void Begin(CharacterHealth target, Vector2 home, Rect swimArea, Rect reach,
+        Camera cameraRef, Rect roomArea, Rect pondWater)
+    {
         if (state != State.Hidden || target == null)
             return;
 
         player = target;
         hook = target.GetComponent<PlayerAttack>();
+        arenaCamera = cameraRef;
         anchor = home;
         bodyOrigin = transform.position;
         swimBounds = swimArea;
         headBounds = reach;
+        arenaBounds = roomArea;
+        pondWaterBounds = pondWater;
         leader = home + Vector2.down * emergeDepth;
         rig.gameObject.SetActive(true);
         Enter(State.Intro);
@@ -156,6 +228,7 @@ public class Boss : MonoBehaviour
             case State.Bite: UpdateBite(elapsed); break;
             case State.Laser: UpdateLaser(elapsed); break;
             case State.Tail: UpdateTail(elapsed); break;
+            case State.Dash: UpdateDash(); break;
             case State.Death: UpdateDeath(elapsed); break;
         }
     }
@@ -163,7 +236,9 @@ public class Boss : MonoBehaviour
     void UpdateIntro(float elapsed)
     {
         float rise = Mathf.SmoothStep(0f, 1f, elapsed / (introDuration * emergePortion));
-        Pose(anchor + Vector2.down * (emergeDepth * (1f - rise)), rise, 0f, 0f);
+        Vector2 start = anchor + Vector2.down * emergeDepth;
+        Vector2 end = anchor + Vector2.up * introFlyOffset;
+        Pose(Vector2.Lerp(start, end, rise), rise, 0f, 0f);
         if (!impactPlayed && rise >= 0.68f)
         {
             impactPlayed = true;
@@ -192,9 +267,10 @@ public class Boss : MonoBehaviour
         // Keep the exposed tail on the approach side until the slam can be chosen.
         if (distanceToTail > tailRange || lastAttack == State.Tail || tailWeight <= 0f)
             TurnToward(target, leader);
-        float targetX = Mathf.Clamp(target.x - facing * 0.85f, swimBounds.xMin, swimBounds.xMax);
+        float targetX = Mathf.Clamp(target.x - facing * 1.35f, swimBounds.xMin, swimBounds.xMax);
         float hover = Mathf.Sin(Time.time * hoverSpeed);
-        float y = anchor.y + hover * hoverAmplitude - Mathf.Max(0f, -hover) * submergedDip;
+        float baseHoverY = Mathf.Clamp(target.y + hoverAltitude, swimBounds.yMin, swimBounds.yMax);
+        float y = baseHoverY + hover * hoverAmplitude - Mathf.Max(0f, -hover) * submergedDip;
         Vector2 wanted = ClampTo(new Vector2(targetX, y), swimBounds);
         Pose(Vector2.MoveTowards(leader, wanted, followSpeed * Time.deltaTime), 1f, 0f, 0f);
     }
@@ -210,18 +286,328 @@ public class Boss : MonoBehaviour
             ? laserWeight * (distance >= laserPreferredRange ? 1f : nearLaserWeight) : 0f;
         float tail = lastAttack != State.Tail && distanceToTail <= tailRange
             ? tailWeight * (forward ? forwardTailWeight : 1f) : 0f;
-        float total = bite + water + tail;
+        float dash = lastAttack != State.Dash && dashWeight > 0f && Time.time >= nextDashAllowedAt
+            ? dashWeight : 0f;
+
+        float total = bite + water + tail + dash;
         if (total <= 0f)
             return false;
 
         float choice = UnityEngine.Random.value * total;
-        State attack = bite > 0f && (choice < bite || water + tail == 0f) ? State.Bite :
-            water > 0f && (choice < bite + water || tail == 0f) ? State.Laser : State.Tail;
+        State attack;
+        if (choice < bite)
+            attack = State.Bite;
+        else if (choice < bite + water)
+            attack = State.Laser;
+        else if (choice < bite + water + tail)
+            attack = State.Tail;
+        else
+            attack = State.Dash;
+
         lastAttack = attack;
         attackStart = leader;
         playerHit = released = impactPlayed = false;
-        Enter(attack);
+        if (attack == State.Dash)
+            BeginDashAttack();
+        else
+            Enter(attack);
         return true;
+    }
+
+    void BeginDashAttack()
+    {
+        dashPassIndex = 0;
+        dashTotalPasses = dashPasses + (IsPhase2 ? phase2ExtraDashPasses : 0);
+        dashStraight = 0f;
+        localDashAngle = 0f;
+
+        Rect view = GetCameraViewport();
+        Vector2 target = TargetPosition();
+        dashSide = leader.x <= target.x ? -1f : 1f;
+        float anchorX = dashSide < 0f ? view.xMin + dashEdgeInset : view.xMax - dashEdgeInset;
+        float anchorY = Mathf.Clamp(leader.y,
+            Mathf.Max(view.yMin + 1.4f, arenaBounds.yMin + 1.5f),
+            Mathf.Min(view.yMax - 1.4f, arenaBounds.yMax - 1.5f));
+        dashStartAnchor = new Vector2(anchorX, anchorY);
+        dashPassStartPos = leader;
+        dashDir = ComputeAllowedDashDirection(dashStartAnchor, target, dashSide);
+        dashPhase = DashPhase.Prepare;
+        dashPhaseStartedAt = Time.time;
+        Enter(State.Dash);
+    }
+
+    void UpdateDash()
+    {
+        float phaseElapsed = Time.time - dashPhaseStartedAt;
+        Rect view = GetCameraViewport();
+
+        switch (dashPhase)
+        {
+            case DashPhase.Prepare:
+            {
+                float duration = (dashPassIndex == 0 ? dashTelegraphFirst : dashTelegraphFollowup) *
+                    (IsPhase2 ? phase2TelegraphScale : 1f);
+                duration = Mathf.Max(0.1f, duration);
+
+                Vector2 desiredDir = ComputeAllowedDashDirection(dashStartAnchor, TargetPosition(), dashSide);
+                float trackT = Mathf.Clamp01(dashTrackRate * Time.deltaTime);
+                dashDir = Vector2.Lerp(dashDir, desiredDir, trackT).normalized;
+
+                float requiredSpeed = Vector2.Distance(dashPassStartPos, dashStartAnchor) / Mathf.Max(0.05f, duration * 0.72f);
+                float moveSpeed = Mathf.Max(dashPrepareMoveSpeed, requiredSpeed);
+                leader = Vector2.MoveTowards(leader, dashStartAnchor, moveSpeed * Time.deltaTime);
+
+                UpdateDashOrientation(dashDir, applyTilt: false);
+                head.ShowStatic();
+                chain.Pose(leader, 1f, 0f, 0f, false, 0f, 0f);
+
+                if (dashFX != null)
+                {
+                    Vector2 telegraphPos = IsInsideView(leader, view, 0.7f)
+                        ? leader
+                        : ClampToViewEdge(leader, view, 0.85f);
+                    dashFX.ShowTelegraph(telegraphPos, dashDir, phaseElapsed);
+                }
+
+                if (dashTrigger != null)
+                    dashTrigger.Hitbox.enabled = false;
+
+                if (phaseElapsed >= duration)
+                {
+                    dashFX?.HideTelegraph();
+                    dashDir = ComputeAllowedDashDirection(leader, TargetPosition(), dashSide);
+                    dashRecoilStart = leader;
+                    dashPhase = DashPhase.Lock;
+                    dashPhaseStartedAt = Time.time;
+                }
+                break;
+            }
+
+            case DashPhase.Lock:
+            {
+                float t = Mathf.Clamp01(phaseElapsed / Mathf.Max(0.01f, dashRecoilDuration));
+                float easeIn = t * t;
+                leader = dashRecoilStart - dashDir * (dashRecoilDistance * easeIn);
+                UpdateDashOrientation(dashDir, applyTilt: true);
+                head.ShowStatic();
+                chain.Pose(leader, 0.35f, 0f, 0f, false, 0f, localDashAngle * easeIn);
+
+                if (phaseElapsed >= dashRecoilDuration)
+                {
+                    dashStartAnchor = leader;
+                    playerHit = false;
+                    dashFX?.PlayBurst(leader, dashDir);
+                    DashBurst?.Invoke(dashBurstShakeScale);
+                    if (dashTrigger != null)
+                        dashTrigger.Hitbox.enabled = true;
+                    dashFX?.StartTrail(leader, dashDir, chain.BodyLength);
+                    UpdateDashHitbox();
+                    dashPhase = DashPhase.Charge;
+                    dashPhaseStartedAt = Time.time;
+                }
+                break;
+            }
+
+            case DashPhase.Charge:
+            {
+                float accel = Mathf.Clamp01(phaseElapsed / Mathf.Max(0.01f, dashEaseInDuration));
+                float speed = dashSpeed * (accel * accel);
+                leader += dashDir * (speed * Time.deltaTime);
+
+                dashStraight = Mathf.Clamp01(phaseElapsed / Mathf.Max(0.01f, dashBodyStraightenDuration));
+                UpdateDashOrientation(dashDir, applyTilt: true);
+                head.ShowStatic();
+                chain.Pose(leader, 0f, 0f, 0f, false, dashStraight, localDashAngle);
+                dashFX?.UpdateTrail(leader, dashDir);
+                UpdateDashHitbox();
+
+                Vector2 tailTip = (Vector2)chain.Tail.position - dashDir * 0.75f;
+                bool headOut = IsPastExitEdge(leader, view, dashDir, dashOffscreenMargin);
+                bool tailOut = IsPastExitEdge(tailTip, view, dashDir, dashOffscreenMargin);
+                bool safetyOut = Vector2.Distance(leader, dashStartAnchor) > 80f;
+
+                if ((headOut && tailOut) || safetyOut)
+                {
+                    if (dashTrigger != null)
+                        dashTrigger.Hitbox.enabled = false;
+                    bool anyTrailVisible = dashFX != null && dashFX.IsTrailVisibleIn(view);
+                    dashFX?.StopTrail(anyTrailVisible);
+                    dashPhase = DashPhase.Reposition;
+                    dashPhaseStartedAt = Time.time;
+                }
+                break;
+            }
+
+            case DashPhase.Reposition:
+            {
+                chain.Pose(leader, 0f, 0f, 0f, false, 1f, localDashAngle);
+                if (phaseElapsed < dashPassPause)
+                    break;
+
+                if (dashPassIndex + 1 < dashTotalPasses)
+                {
+                    dashPassIndex++;
+                    PlanNextDashPass(view, out dashSide, out dashStartAnchor, out Vector2 offscreenStart, out dashDir);
+                    leader = offscreenStart;
+                    dashPassStartPos = offscreenStart;
+                    dashStraight = 0f;
+                    UpdateDashOrientation(dashDir, applyTilt: false);
+                    chain.SnapStraight(leader, 0f);
+                    dashPhase = DashPhase.Prepare;
+                    dashPhaseStartedAt = Time.time;
+                }
+                else
+                {
+                    dashReturnStart = leader;
+                    dashReturnEnd = ClampTo(TargetPosition() + Vector2.up * hoverAltitude, swimBounds);
+                    float arcTop = Mathf.Min(
+                        arenaBounds.height > 0f ? arenaBounds.yMax - 1.5f : swimBounds.yMax + 2f,
+                        Mathf.Max(dashReturnStart.y, dashReturnEnd.y) + 2.2f);
+                    dashReturnControl = new Vector2((dashReturnStart.x + dashReturnEnd.x) * 0.5f, arcTop);
+                    dashPhase = DashPhase.Return;
+                    dashPhaseStartedAt = Time.time;
+                }
+                break;
+            }
+
+            case DashPhase.Return:
+            {
+                float t = Mathf.Clamp01(phaseElapsed / Mathf.Max(0.05f, dashReturnDuration));
+                float s = Mathf.SmoothStep(0f, 1f, t);
+                float inv = 1f - s;
+                leader = (inv * inv) * dashReturnStart + (2f * inv * s) * dashReturnControl + (s * s) * dashReturnEnd;
+
+                TurnToward(TargetPosition(), leader);
+                bool inView = IsInsideView(leader, view, 0f);
+                float restoreT = inView ? Mathf.SmoothStep(0f, 1f, Mathf.Clamp01((s - 0.1f) / 0.55f)) : 0f;
+                float straightRemaining = 1f - restoreT;
+                chain.Pose(leader, 1f - straightRemaining, 0f, 0f, false,
+                    straightRemaining, localDashAngle * straightRemaining);
+
+                if (t >= 1f)
+                {
+                    nextDashAllowedAt = Time.time + dashCooldown;
+                    FinishAttack();
+                }
+                break;
+            }
+        }
+    }
+
+    void PlanNextDashPass(Rect view, out float side, out Vector2 startAnchor, out Vector2 offscreenStart, out Vector2 dir)
+    {
+        Vector2 target = TargetPosition();
+        side = -dashSide;
+        float anchorX = side < 0f ? view.xMin + dashEdgeInset : view.xMax - dashEdgeInset;
+
+        float minY = Mathf.Max(view.yMin + 1.3f, arenaBounds.height > 0f ? arenaBounds.yMin + 1.5f : view.yMin + 1.3f);
+        float maxY = Mathf.Min(view.yMax - 1.3f, arenaBounds.height > 0f ? arenaBounds.yMax - 1.5f : view.yMax - 1.3f);
+        if (maxY < minY)
+            maxY = minY;
+
+        float chosenAngle = 0f;
+        if (allowedDashAngles != null && allowedDashAngles.Length > 0)
+            chosenAngle = allowedDashAngles[UnityEngine.Random.Range(0, allowedDashAngles.Length)];
+
+        float dx = Mathf.Max(1f, Mathf.Abs(target.x - anchorX));
+        float desiredAnchorY = target.y - Mathf.Tan(chosenAngle * Mathf.Deg2Rad) * dx;
+        float anchorY = Mathf.Clamp(desiredAnchorY, minY, maxY);
+
+        startAnchor = new Vector2(anchorX, anchorY);
+        dir = ComputeAllowedDashDirection(startAnchor, target, side);
+
+        float spawnOffset = chain.BodyLength + dashOffscreenMargin + 1f;
+        offscreenStart = new Vector2(
+            side < 0f ? view.xMin - spawnOffset : view.xMax + spawnOffset,
+            anchorY);
+    }
+
+    Vector2 ComputeAllowedDashDirection(Vector2 from, Vector2 target, float originSide)
+    {
+        float xSign = originSide < 0f ? 1f : -1f;
+        Vector2 aim = target - from;
+        if (aim.x * xSign <= 0.1f)
+            aim.x = xSign * Mathf.Max(2f, Mathf.Abs(aim.x));
+
+        float rawAngle = Mathf.Atan2(aim.y, Mathf.Abs(aim.x)) * Mathf.Rad2Deg;
+        float snappedAngle = rawAngle;
+        if (allowedDashAngles != null && allowedDashAngles.Length > 0)
+        {
+            float bestDiff = float.MaxValue;
+            foreach (float candidate in allowedDashAngles)
+            {
+                float diff = Mathf.Abs(rawAngle - candidate);
+                if (diff < bestDiff)
+                {
+                    bestDiff = diff;
+                    snappedAngle = candidate;
+                }
+            }
+        }
+
+        float rad = snappedAngle * Mathf.Deg2Rad;
+        return new Vector2(Mathf.Cos(rad) * xSign, Mathf.Sin(rad)).normalized;
+    }
+
+    void UpdateDashOrientation(Vector2 direction, bool applyTilt)
+    {
+        facing = direction.x < 0f ? -1f : 1f;
+        rig.localScale = new Vector3(facing, 1f, 1f);
+        localDashAngle = applyTilt ? Mathf.Atan2(direction.y, Mathf.Abs(direction.x)) * Mathf.Rad2Deg : 0f;
+    }
+
+    void UpdateDashHitbox()
+    {
+        if (dashTrigger == null || !(dashTrigger.Hitbox is CapsuleCollider2D capsule))
+            return;
+
+        Vector2 headPos = chain.Head.position;
+        Vector2 tailPos = (Vector2)chain.Tail.position - dashDir * 0.65f;
+        Vector2 center = (headPos + tailPos) * 0.5f;
+        float length = Vector2.Distance(headPos, tailPos) + 0.9f;
+        float angle = Mathf.Atan2(dashDir.y, dashDir.x) * Mathf.Rad2Deg;
+
+        capsule.transform.SetPositionAndRotation(center, Quaternion.Euler(0f, 0f, angle));
+        capsule.direction = CapsuleDirection2D.Horizontal;
+        capsule.size = new Vector2(Mathf.Max(dashHitboxThickness, length), dashHitboxThickness);
+        capsule.offset = Vector2.zero;
+    }
+
+    Rect GetCameraViewport()
+    {
+        if (arenaCamera == null)
+            return swimBounds;
+
+        float halfH = arenaCamera.orthographicSize;
+        float halfW = halfH * arenaCamera.aspect;
+        Vector2 pos = arenaCamera.transform.position;
+        return new Rect(pos.x - halfW, pos.y - halfH, halfW * 2f, halfH * 2f);
+    }
+
+    static bool IsInsideView(Vector2 point, Rect view, float inset)
+    {
+        return point.x >= view.xMin + inset && point.x <= view.xMax - inset &&
+               point.y >= view.yMin + inset && point.y <= view.yMax - inset;
+    }
+
+    static Vector2 ClampToViewEdge(Vector2 point, Rect view, float inset)
+    {
+        return new Vector2(
+            Mathf.Clamp(point.x, view.xMin + inset, view.xMax - inset),
+            Mathf.Clamp(point.y, view.yMin + inset, view.yMax - inset));
+    }
+
+    static bool IsPastExitEdge(Vector2 point, Rect view, Vector2 dir, float margin)
+    {
+        if (dir.x > 0.1f && point.x > view.xMax + margin)
+            return true;
+        if (dir.x < -0.1f && point.x < view.xMin - margin)
+            return true;
+        if (dir.y > 0.1f && point.y > view.yMax + margin)
+            return true;
+        if (dir.y < -0.1f && point.y < view.yMin - margin)
+            return true;
+        return false;
     }
 
     void UpdateBite(float elapsed)
@@ -396,8 +782,55 @@ public class Boss : MonoBehaviour
         ApplyFade(bodySprites, fade);
         if (fadeHead)
             ApplyFade(headSprites, fade);
-        leader = attackStart + Vector2.down * (sinkDistance * Mathf.SmoothStep(0f, 1f, progress));
-        chain.Pose(leader, 0f, 0f, 0f, true);
+
+        if (!deathLanded)
+        {
+            bool inPond = pondWaterBounds.width > 0f && pondWaterBounds.height > 0f &&
+                leader.x >= pondWaterBounds.xMin && leader.x <= pondWaterBounds.xMax &&
+                leader.y <= pondWaterBounds.yMax && leader.y >= pondWaterBounds.yMin;
+
+            if (inPond)
+            {
+                if (!deathWaterSplashPlayed)
+                {
+                    deathWaterSplashPlayed = true;
+                    WaterImpact?.Invoke();
+                }
+                deathVelocityY = Mathf.MoveTowards(deathVelocityY, -1.6f, deathWaterDrag * Time.deltaTime);
+            }
+            else
+            {
+                deathVelocityY = Mathf.Max(-deathMaxFallSpeed, deathVelocityY - deathGravity * Time.deltaTime);
+            }
+
+            float fallDistance = Mathf.Max(0f, -deathVelocityY * Time.deltaTime);
+            if (fallDistance > 0f)
+            {
+                var filter = new ContactFilter2D { useTriggers = false };
+                filter.SetLayerMask(deathTerrainMask);
+                int hitCount = Physics2D.Raycast(leader, Vector2.down, filter, deathHits, fallDistance + 0.35f);
+                if (hitCount > 0 && deathHits[0].collider != null)
+                {
+                    float restY = deathHits[0].point.y + 0.25f;
+                    leader.y = Mathf.Min(leader.y, restY);
+                    deathVelocityY = 0f;
+                    deathLanded = true;
+                }
+                else
+                {
+                    leader.y += deathVelocityY * Time.deltaTime;
+                    if (arenaBounds.height > 0f && leader.y <= arenaBounds.yMin + 0.5f)
+                    {
+                        leader.y = arenaBounds.yMin + 0.5f;
+                        deathVelocityY = 0f;
+                        deathLanded = true;
+                    }
+                }
+            }
+        }
+
+        deathStraight = Mathf.MoveTowards(deathStraight, 0f, 3f * Time.deltaTime);
+        chain.Pose(leader, 0f, 0f, 0f, true, deathStraight, 0f);
 
         if (elapsed >= deathDuration + deathHold)
         {
@@ -419,10 +852,15 @@ public class Boss : MonoBehaviour
         hitFlash.Flash();
         if (CurrentHealth > 0)
         {
-            knockback.Apply(attack, attacker);
+            if (state != State.Dash)
+                knockback.Apply(attack, attacker);
             return;
         }
 
+        deathStraight = state == State.Dash ? dashStraight : 0f;
+        deathVelocityY = 0f;
+        deathLanded = false;
+        deathWaterSplashPlayed = false;
         StopAttacks();
         SetVulnerable(false);
         UnregisterHookTargets();
@@ -438,7 +876,10 @@ public class Boss : MonoBehaviour
             return;
 
         playerHit = true;
-        int damage = state == State.Bite ? biteDamage : state == State.Laser ? laserDamage : tailDamage;
+        int damage = state == State.Bite ? biteDamage
+            : state == State.Laser ? laserDamage
+            : state == State.Dash ? dashDamage
+            : tailDamage;
         target.TakeDamage(damage, source);
     }
 
@@ -471,6 +912,9 @@ public class Boss : MonoBehaviour
         biteTrigger.Hitbox.enabled = false;
         foreach (BossAttackTrigger tail in tailTriggers)
             tail.Hitbox.enabled = false;
+        if (dashTrigger != null)
+            dashTrigger.Hitbox.enabled = false;
+        dashFX?.StopAll();
         laser.Stop();
     }
 
@@ -496,13 +940,17 @@ public class Boss : MonoBehaviour
         if (push.sqrMagnitude > 0.0000001f)
         {
             transform.position = new Vector3(bodyOrigin.x, bodyOrigin.y, transform.position.z);
-            leader = ClampTo(leader + push, state == State.Swim ? swimBounds : headBounds);
+            leader = state == State.Dash
+                ? leader + push
+                : ClampTo(leader + push, state == State.Swim ? swimBounds : headBounds);
         }
         chain.Pose(leader, swim, coil, tail, false);
     }
 
     bool CanAdvance(float direction, float distance, float lift)
     {
+        if (state == State.Dash)
+            return false;
         Rect bounds = state == State.Swim ? swimBounds : headBounds;
         return bounds.Contains(leader + new Vector2(direction * distance, lift));
     }
@@ -524,7 +972,7 @@ public class Boss : MonoBehaviour
     }
 
     Vector2 TargetPosition() => player != null ? (Vector2)player.transform.position : leader + Vector2.right * facing;
-    bool IsAttacking() => state == State.Bite || state == State.Laser || state == State.Tail;
+    bool IsAttacking() => state == State.Bite || state == State.Laser || state == State.Tail || state == State.Dash;
 
     static int Frame(int first, int end, float progress)
     {
@@ -539,5 +987,32 @@ public class Boss : MonoBehaviour
             properties.SetFloat(FadeAmount, amount);
             sprite.SetPropertyBlock(properties);
         }
+    }
+
+    void OnDrawGizmosSelected()
+    {
+        DrawRectGizmo(swimBounds, new Color(0.2f, 0.9f, 1f, 0.7f));
+        DrawRectGizmo(headBounds, new Color(1f, 0.85f, 0.2f, 0.5f));
+
+        if (state == State.Dash)
+        {
+            Gizmos.color = Color.green;
+            Gizmos.DrawWireSphere(dashStartAnchor, 0.35f);
+            Gizmos.color = Color.magenta;
+            Gizmos.DrawWireSphere(dashPassStartPos, 0.35f);
+            Gizmos.color = Color.red;
+            Gizmos.DrawLine(dashStartAnchor, dashStartAnchor + dashDir * 16f);
+        }
+    }
+
+    static void DrawRectGizmo(Rect rect, Color color)
+    {
+        if (rect.width <= 0f || rect.height <= 0f)
+            return;
+
+        Gizmos.color = color;
+        Vector3 center = new Vector3(rect.center.x, rect.center.y, 0f);
+        Vector3 size = new Vector3(rect.width, rect.height, 0f);
+        Gizmos.DrawWireCube(center, size);
     }
 }
