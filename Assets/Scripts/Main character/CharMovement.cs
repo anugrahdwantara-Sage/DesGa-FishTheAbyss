@@ -36,7 +36,7 @@ public class CharMovement : MonoBehaviour
     [SerializeField] Transform enemySpawnPointRightSecond;
     [SerializeField] float fishingDuration = 3f;
     [SerializeField] float enemyJumpDuration = 0.8f;
-    [SerializeField] float attackDuration = 0.4f;
+    [SerializeField] float attackDuration = 0.37f;
     [SerializeField] Vector2 fishingLineAnchorOffset = new Vector2(0.25f, 0.1f);
     [SerializeField] float fishingLineLength = 3.4f;
     [SerializeField] float fishingLineDrop = 1.4f;
@@ -71,6 +71,7 @@ public class CharMovement : MonoBehaviour
     string currentAnimation;
     float fishingTimer;
     float attackTimer;
+    int attackStartedFrame = -1;
     Transform activeEnemySpawnPoint;
     Transform activeEnemySpawnPointSecond;
     Transform arenaFishingSpawnLeft;
@@ -168,13 +169,13 @@ public class CharMovement : MonoBehaviour
         bool swimming = IsSwimming();
         playerAttack.SetFacing(spriteRenderer != null && spriteRenderer.flipX);
 
-        if (characterHealth.IsDead || InputLock.IsLocked)
+        if (characterHealth.IsDead || InputLock.IsLocked || UIState.IsAnyModalOpen)
         {
+            InterruptAttack();
             jumpHeld = false;
             if (characterHealth.IsDead)
             {
                 isFishing = false;
-                isAttacking = false;
                 dashTimer = 0f;
                 SetFishingVisualsVisible(false);
                 if (body != null)
@@ -187,12 +188,13 @@ public class CharMovement : MonoBehaviour
 
         if (characterHealth.IsHurt)
         {
+            InterruptAttack();
             currentAnimation = null;
             return;
         }
 
         if (GameKeybinds.WasPressedThisFrame(GameAction.Fish) &&
-            !isFishing && !isAttacking && dashTimer <= 0f)
+            !isFishing && dashTimer <= 0f)
         {
             if (swimming)
             {
@@ -212,6 +214,7 @@ public class CharMovement : MonoBehaviour
                 }
                 else
                 {
+                    InterruptAttack();
                     isFishing = true;
                     fishingTimer = fishingDuration;
                     CreateFishingVisuals();
@@ -245,7 +248,7 @@ public class CharMovement : MonoBehaviour
         if (attackPressed && !swimming && !isAttacking && dashTimer <= 0f)
             StartAttack();
 
-        if (isAttacking)
+        if (isAttacking && Time.frameCount > attackStartedFrame)
         {
             attackTimer -= Time.deltaTime;
             if (attackTimer <= 0f)
@@ -369,6 +372,7 @@ public class CharMovement : MonoBehaviour
 
     void OnDisable()
     {
+        InterruptAttack();
         leftFishingAreas.Clear();
         rightFishingAreas.Clear();
         overlappingColliders.Clear();
@@ -380,8 +384,7 @@ public class CharMovement : MonoBehaviour
         if (swimming && !IsInsideFishingArea())
         {
             dashTimer = 0f;
-            isAttacking = false;
-            attackTimer = 0f;
+            InterruptAttack();
             isFishing = false;
             fishingTimer = 0f;
             SetFishingVisualsVisible(false);
@@ -505,10 +508,10 @@ public class CharMovement : MonoBehaviour
     public void ResetAfterRoomTransition()
     {
         SyncUnlockedAbilities();
+        InterruptAttack();
         body.linearVelocity = Vector2.zero;
         isFishing = false;
         SetFishingVisualsVisible(false);
-        isAttacking = false;
         coyoteTimer = 0f;
         jumpBufferTimer = 0f;
         dashTimer = 0f;
@@ -771,12 +774,38 @@ public class CharMovement : MonoBehaviour
     {
         isAttacking = true;
         attackTimer = attackDuration;
+        attackStartedFrame = Time.frameCount;
         PlayAnimation("attack");
     }
 
-    public void AttackHitFrame()
+    public void AttackHitStart()
     {
-        playerAttack.PerformAttack(spriteRenderer != null && spriteRenderer.flipX);
+        if (!isAttacking ||
+            characterHealth.IsDead ||
+            characterHealth.IsHurt ||
+            InputLock.IsLocked ||
+            UIState.IsAnyModalOpen ||
+            isFishing)
+        {
+            AttackHitEnd();
+            return;
+        }
+
+        playerAttack.BeginAttackWindow(spriteRenderer != null && spriteRenderer.flipX);
+    }
+
+    public void AttackHitEnd()
+    {
+        if (playerAttack != null)
+            playerAttack.EndAttackWindow();
+    }
+
+    public void InterruptAttack()
+    {
+        isAttacking = false;
+        attackTimer = 0f;
+        attackStartedFrame = -1;
+        AttackHitEnd();
     }
 
     IEnumerator AnimateEnemySpawn(
@@ -869,6 +898,9 @@ public class CharMovement : MonoBehaviour
 
     void PlayAnimation(string animationName)
     {
+        if (animationName != "attack")
+            AttackHitEnd();
+
         if (animator == null || currentAnimation == animationName)
             return;
 
