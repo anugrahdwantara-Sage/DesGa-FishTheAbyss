@@ -112,6 +112,8 @@ public class PlayerAttack : MonoBehaviour
                 continue;
             }
 
+            if (isPlayer)
+                HitSound.PlayAttack(hit.bounds.center);
             damageable.TakeDamage(damage, transform, attackKnockback);
             CharacterHealth health = target.GetComponent<CharacterHealth>();
             Enemy2Spitter spitter = target.GetComponent<Enemy2Spitter>();

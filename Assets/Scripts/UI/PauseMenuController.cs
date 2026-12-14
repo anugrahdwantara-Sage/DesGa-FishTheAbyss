@@ -69,10 +69,14 @@ public class PauseMenuController : MonoBehaviour
     GameObject settingsPanel;
     GameObject keybindsPanel;
     TMP_Text pauseAreaSubtitle;
+    TMP_Text pauseTitle;
+    TMP_Text settingsTitle;
+    TMP_Text keybindsTitle;
     TMP_Text volumeValueText;
     TMP_Text fullscreenValueText;
     TMP_Text vsyncValueText;
     TMP_Text minimapValueText;
+    TMP_Text languageValueText;
     TMP_Text keybindStatusText;
 
     ViewMode mode = ViewMode.None;
@@ -239,6 +243,7 @@ public class PauseMenuController : MonoBehaviour
         HealthHUDController.Instance?.UpdateModalVisibility();
         ShowRoot(true);
         ShowOnlyPanel(pausePanel);
+        RefreshLocalizedTexts();
         RefreshSelectionVisuals();
     }
 
@@ -275,6 +280,7 @@ public class PauseMenuController : MonoBehaviour
         listeningKeybindIndex = -1;
 
         RefreshSettingsTexts();
+        RefreshLocalizedTexts();
         ShowRoot(true);
         ShowOnlyPanel(settingsPanel);
         RefreshSelectionVisuals();
@@ -295,6 +301,7 @@ public class PauseMenuController : MonoBehaviour
         mode = ViewMode.SettingsFromPause;
         settingsSelectedIndex = 0;
         RefreshSettingsTexts();
+        RefreshLocalizedTexts();
         ShowOnlyPanel(settingsPanel);
         RefreshSelectionVisuals();
     }
@@ -580,13 +587,19 @@ public class PauseMenuController : MonoBehaviour
                 RefreshSettingsTexts();
                 break;
             case 4:
-                OpenKeybindsFromSettings();
+                GameSettings.SetLanguage((GameSettings.Language + delta + 3) % 3);
+                RefreshSettingsTexts();
+                RefreshLocalizedTexts();
                 break;
             case 5:
-                GameSettings.ResetDefaults();
-                RefreshSettingsTexts();
+                OpenKeybindsFromSettings();
                 break;
             case 6:
+                GameSettings.ResetDefaults();
+                RefreshSettingsTexts();
+                RefreshLocalizedTexts();
+                break;
+            case 7:
                 if (mode == ViewMode.SettingsFromPause)
                     ReturnToPauseFromSettings();
                 else if (mode == ViewMode.SettingsFromMainMenu)
@@ -717,6 +730,34 @@ public class PauseMenuController : MonoBehaviour
             vsyncValueText.text = GameSettings.VSync ? "ON" : "OFF";
         if (minimapValueText != null)
             minimapValueText.text = GameSettings.ShowMinimap ? "ON" : "OFF";
+        if (languageValueText != null)
+            languageValueText.text = $"<  {GameLocalization.Get(GameSettings.Language == 0 ? "language_english" : GameSettings.Language == 1 ? "language_indonesia" : "language_jawa")}  >";
+    }
+
+    void RefreshLocalizedTexts()
+    {
+        if (pauseTitle != null) pauseTitle.text = GameLocalization.Get("paused");
+        if (settingsTitle != null) settingsTitle.text = GameLocalization.Get("settings_title");
+        if (keybindsTitle != null) keybindsTitle.text = GameLocalization.Get("keybind_title");
+        SetLabel(pauseRowLabels, 0, "continue");
+        SetLabel(pauseRowLabels, 1, "settings");
+        SetLabel(pauseRowLabels, 2, "exit");
+        SetLabel(settingsRowLabels, 0, "master_volume");
+        SetLabel(settingsRowLabels, 1, "fullscreen");
+        SetLabel(settingsRowLabels, 2, "vsync");
+        SetLabel(settingsRowLabels, 3, "minimap");
+        SetLabel(settingsRowLabels, 4, "language");
+        SetLabel(settingsRowLabels, 5, "key_bindings");
+        SetLabel(settingsRowLabels, 6, "reset");
+        SetLabel(settingsRowLabels, 7, "back");
+        SetLabel(keybindRowLabels, KeybindResetIndex, "reset");
+        SetLabel(keybindRowLabels, KeybindBackIndex, "back");
+    }
+
+    static void SetLabel(List<TMP_Text> labels, int index, string key)
+    {
+        if (index >= 0 && index < labels.Count && labels[index] != null)
+            labels[index].text = GameLocalization.Get(key);
     }
 
     void RefreshKeybindTexts()
@@ -813,7 +854,7 @@ public class PauseMenuController : MonoBehaviour
 
         // 1) Pause Panel
         pausePanel = CreatePanelFrame("PausePanel", transform, 440f, 400f, panelSprite);
-        CreateText("PauseTitle", pausePanel.transform, new Vector2(0f, 146f), new Vector2(360f, 44f),
+        pauseTitle = CreateText("PauseTitle", pausePanel.transform, new Vector2(0f, 146f), new Vector2(360f, 44f),
             "PAUSED", 30f, headingFont, new Color(0.86f, 0.96f, 1f), TextAlignmentOptions.Center);
         pauseAreaSubtitle = CreateText("PauseSubtitle", pausePanel.transform, new Vector2(0f, 110f), new Vector2(360f, 26f),
             "", 16f, bodyFont, new Color(0.58f, 0.80f, 0.90f), TextAlignmentOptions.Center);
@@ -824,22 +865,23 @@ public class PauseMenuController : MonoBehaviour
         CreateMenuRow(pausePanel.transform, ViewMode.Pause, 2, "Exit to Main Menu", Vector2.up * -116f, 340f, 54f, headingFont, out _);
 
         // 2) Settings Panel
-        settingsPanel = CreatePanelFrame("SettingsPanel", transform, 560f, 520f, panelSprite);
-        CreateText("SettingsTitle", settingsPanel.transform, new Vector2(0f, 214f), new Vector2(460f, 44f),
+        settingsPanel = CreatePanelFrame("SettingsPanel", transform, 560f, 620f, panelSprite);
+        settingsTitle = CreateText("SettingsTitle", settingsPanel.transform, new Vector2(0f, 264f), new Vector2(460f, 44f),
             "SETTINGS", 30f, headingFont, new Color(0.86f, 0.96f, 1f), TextAlignmentOptions.Center);
-        CreateDivider(settingsPanel.transform, 178f, 420f, dividerSprite);
+        CreateDivider(settingsPanel.transform, 228f, 420f, dividerSprite);
 
         volumeValueText = CreateSettingRow(settingsPanel.transform, 0, "Master Volume", 126f, headingFont, bodyFont, true);
         fullscreenValueText = CreateSettingRow(settingsPanel.transform, 1, "Fullscreen", 70f, headingFont, bodyFont, false);
         vsyncValueText = CreateSettingRow(settingsPanel.transform, 2, "VSync", 14f, headingFont, bodyFont, false);
         minimapValueText = CreateSettingRow(settingsPanel.transform, 3, "Corner Minimap", -42f, headingFont, bodyFont, false);
-        CreateMenuRow(settingsPanel.transform, ViewMode.SettingsFromPause, 4, "Key Bindings", new Vector2(0f, -100f), 460f, 46f, headingFont, out _);
-        CreateMenuRow(settingsPanel.transform, ViewMode.SettingsFromPause, 5, "Reset to Defaults", new Vector2(0f, -156f), 460f, 42f, bodyFont, out _);
-        CreateMenuRow(settingsPanel.transform, ViewMode.SettingsFromPause, 6, "Back", new Vector2(0f, -212f), 260f, 46f, headingFont, out _);
+        languageValueText = CreateSettingRow(settingsPanel.transform, 4, "Language", -98f, headingFont, bodyFont, false);
+        CreateMenuRow(settingsPanel.transform, ViewMode.SettingsFromPause, 5, "Key Bindings", new Vector2(0f, -154f), 460f, 46f, headingFont, out _);
+        CreateMenuRow(settingsPanel.transform, ViewMode.SettingsFromPause, 6, "Reset to Defaults", new Vector2(0f, -210f), 460f, 42f, bodyFont, out _);
+        CreateMenuRow(settingsPanel.transform, ViewMode.SettingsFromPause, 7, "Back", new Vector2(0f, -266f), 260f, 46f, headingFont, out _);
 
         // 3) Key Bindings Panel
         keybindsPanel = CreatePanelFrame("KeybindsPanel", transform, 740f, 540f, panelSprite);
-        CreateText("KeybindsTitle", keybindsPanel.transform, new Vector2(0f, 224f), new Vector2(560f, 42f),
+        keybindsTitle = CreateText("KeybindsTitle", keybindsPanel.transform, new Vector2(0f, 224f), new Vector2(560f, 42f),
             "KEY BINDINGS", 28f, headingFont, new Color(0.86f, 0.96f, 1f), TextAlignmentOptions.Center);
         CreateDivider(keybindsPanel.transform, 192f, 560f, dividerSprite);
         keybindStatusText = CreateText("KeybindStatus", keybindsPanel.transform, new Vector2(0f, 166f), new Vector2(660f, 28f),

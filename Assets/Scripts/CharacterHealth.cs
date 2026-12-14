@@ -79,6 +79,8 @@ public class CharacterHealth : MonoBehaviour, IDamageable
             return;
 
         CurrentHealth = Mathf.Max(0, CurrentHealth - damage);
+        if (isPlayer)
+            HitSound.PlayHurt(transform.position);
         StopBlink();
         hitFlash?.Flash();
         OnHealthChanged?.Invoke(CurrentHealth, maxHealth);
