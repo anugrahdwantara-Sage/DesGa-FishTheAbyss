@@ -24,6 +24,7 @@ public class CharacterHealth : MonoBehaviour, IDamageable
 
     Rigidbody2D body;
     Animator animator;
+    CharMovement charMovement;
     Enemy1AI enemyAI;
     HitFlash hitFlash;
     KnockbackReceiver enemyKnockback;
@@ -46,6 +47,7 @@ public class CharacterHealth : MonoBehaviour, IDamageable
         CurrentHealth = maxHealth;
         body = GetComponent<Rigidbody2D>();
         animator = GetComponent<Animator>();
+        charMovement = GetComponent<CharMovement>();
         enemyAI = GetComponent<Enemy1AI>();
         hitFlash = GetComponent<HitFlash>();
         if (enemyAI != null)
@@ -77,6 +79,9 @@ public class CharacterHealth : MonoBehaviour, IDamageable
 
         if (CurrentHealth <= 0 || (enemyAI != null && !enemyAI.TryAcceptHit()))
             return;
+
+        if (isPlayer)
+            charMovement?.InterruptAttack();
 
         CurrentHealth = Mathf.Max(0, CurrentHealth - damage);
         if (isPlayer)
@@ -263,6 +268,9 @@ public class CharacterHealth : MonoBehaviour, IDamageable
 
     public void ResetStatusForRespawn()
     {
+        if (isPlayer)
+            charMovement?.InterruptAttack();
+
         deathTriggered = false;
         isHurt = false;
         if (hurtCoroutine != null)
