@@ -1,22 +1,34 @@
 fileFormatVersion: 2
-guid: 591b37c64bc19324780283e39e0be625
+guid: 659499e7ac57a4c4ea2a31218c7c0be8
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 4912831632461859760
-    second: MC-Dash-Sheet_0
+      213: 1098841053497196863
+    second: MC-Dash-Sheet 1_0
   - first:
-      213: 4430393589663638964
-    second: MC-Dash-Sheet_1
+      213: -3815544290341671525
+    second: MC-Dash-Sheet 1_1
   - first:
-      213: 3127706371566168181
-    second: MC-Dash-Sheet_2
+      213: 5795484795693931634
+    second: MC-Dash-Sheet 1_2
   - first:
-      213: -7419913549149062942
-    second: MC-Dash-Sheet_3
+      213: 6301959719895886511
+    second: MC-Dash-Sheet 1_3
   - first:
-      213: -5297550297480177196
-    second: MC-Dash-Sheet_4
+      213: 3446977980748449911
+    second: MC-Dash-Sheet 1_4
+  - first:
+      213: 5584359407334490744
+    second: MC-Dash_0
+  - first:
+      213: -8366439228447207162
+    second: MC-Dash_1
+  - first:
+      213: -7169318315378363456
+    second: MC-Dash_2
+  - first:
+      213: -661396592467358677
+    second: MC-Dash_3
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -60,7 +72,7 @@ TextureImporter:
   compressionQuality: 50
   spriteMode: 2
   spriteExtrude: 1
-  spriteMeshType: 1
+  spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
   spritePixelsToUnits: 100
@@ -127,89 +139,89 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: MC-Dash-Sheet_0
+      name: MC-Dash_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 160
+        width: 480
+        height: 160
+      alignment: 9
+      pivot: {x: 0.43125, y: 0.5125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 87288443b41af7d40800000000000000
+      internalID: 5584359407334490744
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MC-Dash_1
+      rect:
+        serializedVersion: 2
+        x: 480
+        y: 160
+        width: 480
+        height: 160
+      alignment: 9
+      pivot: {x: 0.43125, y: 0.5125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 601d28959df64eb80800000000000000
+      internalID: -8366439228447207162
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MC-Dash_2
       rect:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 299
-        height: 163
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+        width: 480
+        height: 160
+      alignment: 9
+      pivot: {x: 0.43125, y: 0.5125}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 0bb01362752ed2440800000000000000
-      internalID: 4912831632461859760
+      spriteID: 0c3bb221af6718c90800000000000000
+      internalID: -7169318315378363456
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: MC-Dash-Sheet_1
+      name: MC-Dash_3
       rect:
         serializedVersion: 2
-        x: 299
+        x: 480
         y: 0
-        width: 299
-        height: 163
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+        width: 480
+        height: 160
+      alignment: 9
+      pivot: {x: 0.43125, y: 0.5125}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 4b5a11f1f7beb7d30800000000000000
-      internalID: 4430393589663638964
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: MC-Dash-Sheet_2
-      rect:
-        serializedVersion: 2
-        x: 598
-        y: 0
-        width: 299
-        height: 163
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 5786de6af58d76b20800000000000000
-      internalID: 3127706371566168181
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: MC-Dash-Sheet_3
-      rect:
-        serializedVersion: 2
-        x: 897
-        y: 0
-        width: 299
-        height: 163
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 2e8bcde70fb270990800000000000000
-      internalID: -7419913549149062942
+      spriteID: b2c445aad4f32d6f0800000000000000
+      internalID: -661396592467358677
       vertices: []
       indices: 
       edges: []
@@ -218,7 +230,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 3f5b18118d1ddac48bc79fcd7edb72b1
+    spriteID: 36aa2d8a7ff8ccd4aa16aa2f2224ca62
     internalID: 0
     vertices: []
     indices: 
@@ -228,12 +240,16 @@ TextureImporter:
     spriteCustomMetadata:
       entries:
       - key: SpriteEditor.SliceSettings
-        value: '{"sliceOnImport":false,"gridCellCount":{"x":4.0,"y":1.0},"gridSpriteSize":{"x":299.0,"y":163.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":2,"keepEmptyRects":false,"isAlternate":false}'
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":2.0,"y":2.0},"gridSpriteSize":{"x":480.0,"y":160.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":2,"keepEmptyRects":false,"isAlternate":false}'
     nameFileIdTable:
-      MC-Dash-Sheet_0: 4912831632461859760
-      MC-Dash-Sheet_1: 4430393589663638964
-      MC-Dash-Sheet_2: 3127706371566168181
-      MC-Dash-Sheet_3: -7419913549149062942
+      MC-Dash-Sheet_0: -1345316555
+      MC-Dash-Sheet_1: -2021933700
+      MC-Dash-Sheet_2: 1871866007
+      MC-Dash-Sheet_3: -1096392301
+      MC-Dash_0: 5584359407334490744
+      MC-Dash_1: -8366439228447207162
+      MC-Dash_2: -7169318315378363456
+      MC-Dash_3: -661396592467358677
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

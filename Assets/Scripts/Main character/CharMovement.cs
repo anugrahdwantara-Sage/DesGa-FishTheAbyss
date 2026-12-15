@@ -358,14 +358,25 @@ public class CharMovement : MonoBehaviour
 
         body.linearVelocity = velocity;
 
-        if (dashTimer > 0f)
-            UpdateLocomotionAnimation(currentMoveInput);
-        else if (isAttacking)
-            PlayAnimation("attack");
-        else if (swimming)
-            PlayAnimation(currentMoveInput != 0f || velocity.y != 0f ? "run" : "idle");
-        else
-            UpdateLocomotionAnimation(currentMoveInput);
+        if (animator != null)
+        {
+            bool grounded = IsGrounded();
+            animator.SetBool("Dashing", dashTimer > 0f);
+            animator.SetBool("Grounded", grounded);
+            animator.SetBool("Moving", currentMoveInput != 0f);
+            animator.SetBool("Jumping", body.linearVelocity.y > 0.01f);
+            animator.SetBool("Falling", body.linearVelocity.y <= 0.01f && !grounded);
+        }
+
+        if (dashTimer <= 0f)
+        {
+            if (isAttacking)
+                PlayAnimation("attack");
+            else if (swimming)
+                PlayAnimation(currentMoveInput != 0f || velocity.y != 0f ? "run" : "idle");
+            else
+                UpdateLocomotionAnimation(currentMoveInput);
+        }
 
         if (currentMoveInput != 0f && spriteRenderer != null)
         {
@@ -896,6 +907,11 @@ public class CharMovement : MonoBehaviour
         dashCooldownTimer = dashCooldown;
         dashStartedFrame = Time.frameCount;
         body.linearVelocity = new Vector2(dashDirection * dashSpeed, 0f);
+        if (animator != null)
+        {
+            animator.SetBool("Dashing", true);
+            animator.SetTrigger("Dash");
+        }
     }
 
     void CancelAttackIntoDash()
@@ -906,7 +922,6 @@ public class CharMovement : MonoBehaviour
         attackStartedFrame = -1;
         ClearAttackDashBuffer();
         StartDash(currentMoveInput);
-        UpdateLocomotionAnimation(currentMoveInput);
     }
 
     void ClearAttackDashBuffer()
