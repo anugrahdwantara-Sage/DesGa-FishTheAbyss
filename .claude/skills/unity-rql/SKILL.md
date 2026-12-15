@@ -47,6 +47,7 @@ Language rules:
 - cond ? a : b (the same as if(cond, a, b)) picks a value and evaluates only the taken branch: set y = (y < 0 ? 0 : y). Inside select, wrap computed values in parentheses: select kind = (intensity > 2 ? "bright" : "dim").
 - Lists compare by value, in order: tags == ["a", "b"], x in [[1, 2], [3, 4]]; distinct and group-by merge equal lists.
 - group-by gives rows with key (or one column per key), count and the group's items: group-by kind | select key, count, avg = items.avg(weight); also items.sum(e), items.min(e), items.max(e), items.count(pred), items.first().name. Group by the item's type with $type (group-by $type); a bare type is a member that most items do not have.
+- "…+N" marks what a result left out, it is no value. As a set value or argument {"$ref": "Type#id"} is ref("Type#id").
 - Receipts list only real changes: a set row whose value stayed the same is left out and counted as unchanged, so no rows with N unchanged means the values already matched.
 - call Method(args) runs the method of each item (the items must be objects). call source.Method(args) runs the method of that one source object once per stream item, with $, $index, $path and $depth in the arguments being the item's; every call counts against the target limit, and every argument is checked before the first call (a dry run checks without calling).
 - Bulk create: range(start, end[, step]) streams numbers (end excluded), and a list literal streams its elements, so one call creates many objects: range(0, 150) | call editor.CreateGameObject("Cube_" + $, {primitive: "Cube", position: [($ % 15) * 2, 0, floor($ / 15) * 2]}) builds a 15-wide grid, [["Crate", [0, 0, 0]], ["Barrel", [2, 0, 0]]] | call editor.CreateGameObject($[0], {primitive: "Cube", position: $[1]}) one object per entry. The receipt has one row per call with the $ref of the created object.
@@ -127,7 +128,7 @@ Agent rules: Deleting (DeleteAsset, Destroy, script-delete, or AssetDatabase / F
 | `assetStore` | Asset Store packages you own (My Assets, signed in) or downloaded: assetStore \| get packages \| where name contains "tree" \| select productId name downloaded sizeMB, then call Import() (returns its prefabs / materials) or OpenInPackageManager() to download; signedIn false: call SignIn() (opens Unity's sign-in for the user); calls Refresh, OpenStoreSearch(text), ImportFile(path) (rql-schema "assetStore") |
 | `cinemachine` | Cinemachine: cameras, brains, noiseProfiles, bodyTypes / aimTypes / extensionTypes; CreateCamera(name, follow, lookAt, position, eulerAngles, priority), EnsureBrain(camera) |
 | `componentTypes` | component types that can be added (name fullName namespace) |
-| `console` | captured Editor log entries, oldest first (last 1000): logType message timestamp stackTrace sequence |
+| `console` | what the Unity Console window shows (also entries logged before the plugin started) plus the captured Editor log, oldest first (last 1000): logType message timestamp stackTrace sequence (0: a Console window row the plugin did not capture; filter those by timestamp) |
 | `editor` | Editor state (isPlaying, isPaused, selection …) and operations: CreateGameObject, OpenScene, NewScene, SaveScenes, InstantiatePrefab, OpenPrefab / SavePrefab / ClosePrefab, CopyAsset / MoveAsset / DeleteAsset / CreateFolder, CreateMaterial, SaveAssets, RefreshAssets, AddTag / AddLayer, ClearConsole, ExecuteMenuItem (rql-schema "editor" for signatures) |
 | `input` | Input System: assets (.inputactions), layouts, interactions, processors; CreateAsset(path, map?) |
 | `lighting` | the active scene's lighting: environment (ambient, fog, skybox, sun), Lighting Settings asset, bake (rql-schema "lighting" for members and calls) |
@@ -651,7 +652,7 @@ Clips have no $ref: address them through their timeline (`… | get tracks | get
 - `com.IvanMurzak.Unity.MCP.Runtime.Rql.UnityRuntimeModule`
 - `com.IvanMurzak.Unity.MCP.Editor.Rql.Modules.UnityCoreModule`
 - `com.IvanMurzak.Unity.MCP.Editor.Rql.ToolTypesModule`
-- `com.IvanMurzak.Unity.MCP.Editor.Rql.Mathematics.MathematicsModule`
+- `com.IvanMurzak.Unity.MCP.Runtime.Rql.Mathematics.MathematicsModule`
 - `com.IvanMurzak.Unity.MCP.Editor.Rql.Animation.AnimationModule`
 - `com.IvanMurzak.Unity.MCP.Editor.Rql.AssetStore.AssetStoreModule`
 - `com.IvanMurzak.Unity.MCP.Editor.Rql.Cinemachine.CinemachineModule`
