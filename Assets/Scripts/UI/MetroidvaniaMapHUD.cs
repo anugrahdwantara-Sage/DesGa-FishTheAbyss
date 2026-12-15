@@ -110,11 +110,16 @@ public class MetroidvaniaMapHUD : MonoBehaviour
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
     static void Bootstrap()
     {
+        if (SceneManager.GetActiveScene().name == GameSession.EndingSceneName)
+            return;
         EnsureInstance();
     }
 
     static MetroidvaniaMapHUD EnsureInstance()
     {
+        if (SceneManager.GetActiveScene().name == GameSession.EndingSceneName)
+            return null;
+
         if (instance != null)
             return instance;
 
@@ -153,6 +158,8 @@ public class MetroidvaniaMapHUD : MonoBehaviour
     public static void ShowToast(string message, float duration = 3.2f)
     {
         MetroidvaniaMapHUD hud = EnsureInstance();
+        if (hud == null)
+            return;
         hud.toastText = message;
         hud.toastUntil = Time.unscaledTime + Mathf.Max(0.5f, duration);
     }
@@ -180,7 +187,21 @@ public class MetroidvaniaMapHUD : MonoBehaviour
 
     void OnSceneLoaded(Scene scene, LoadSceneMode mode)
     {
+        if (scene.name == GameSession.EndingSceneName)
+        {
+            Destroy(gameObject);
+            return;
+        }
         HandleSceneChanged(scene.name);
+    }
+
+    public static void HideForEnding()
+    {
+        if (instance == null)
+            return;
+
+        instance.expandedMap = false;
+        instance.currentSceneName = GameSession.EndingSceneName;
     }
 
     void HandleSceneChanged(string sceneName)
@@ -188,7 +209,8 @@ public class MetroidvaniaMapHUD : MonoBehaviour
         currentSceneName = sceneName;
         expandedMap = false;
 
-        if (string.IsNullOrEmpty(sceneName) || sceneName == GameSession.MainMenuSceneName)
+        if (string.IsNullOrEmpty(sceneName) || sceneName == GameSession.MainMenuSceneName ||
+            sceneName == GameSession.EndingSceneName)
             return;
 
         GameSession.Instance?.visitedScenes.Add(sceneName);
@@ -198,7 +220,8 @@ public class MetroidvaniaMapHUD : MonoBehaviour
 
     void Update()
     {
-        if (string.IsNullOrEmpty(currentSceneName) || currentSceneName == GameSession.MainMenuSceneName)
+        if (string.IsNullOrEmpty(currentSceneName) || currentSceneName == GameSession.MainMenuSceneName ||
+            currentSceneName == GameSession.EndingSceneName)
             return;
 
         if (UIState.IsAnyModalOpen || InputLock.IsLocked)
@@ -216,7 +239,8 @@ public class MetroidvaniaMapHUD : MonoBehaviour
 
     void OnGUI()
     {
-        if (string.IsNullOrEmpty(currentSceneName) || currentSceneName == GameSession.MainMenuSceneName)
+        if (string.IsNullOrEmpty(currentSceneName) || currentSceneName == GameSession.MainMenuSceneName ||
+            currentSceneName == GameSession.EndingSceneName)
             return;
 
         if (UIState.IsAnyModalOpen)

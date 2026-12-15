@@ -95,7 +95,7 @@ public class HealthHUDController : MonoBehaviour
 
     void OnSceneLoaded(Scene scene, LoadSceneMode mode)
     {
-        if (scene.name == GameSession.MainMenuSceneName)
+        if (scene.name == GameSession.MainMenuSceneName || scene.name == GameSession.EndingSceneName)
         {
             Destroy(gameObject);
             return;
@@ -103,6 +103,18 @@ public class HealthHUDController : MonoBehaviour
 
         BindToPlayer();
         RefreshVisibilityImmediate();
+    }
+
+    public void HideForEnding()
+    {
+        if (fadeCoroutine != null)
+        {
+            StopCoroutine(fadeCoroutine);
+            fadeCoroutine = null;
+        }
+        isVisible = false;
+        if (canvasGroup != null)
+            canvasGroup.alpha = 0f;
     }
 
     public void BindToPlayer()

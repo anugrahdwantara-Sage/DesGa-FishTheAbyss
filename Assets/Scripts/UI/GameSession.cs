@@ -10,6 +10,7 @@ public class GameSession : MonoBehaviour
 {
     public const string MainMenuSceneName = "MainMenu";
     public const string StartingSceneName = "SampleScene";
+    public const string EndingSceneName = "Ending";
     public const string DashUnlockedFlag = "Ability_Dash";
     public const string DoubleJumpUnlockedFlag = "Ability_DoubleJump";
 

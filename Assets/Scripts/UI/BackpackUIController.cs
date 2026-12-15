@@ -151,7 +151,7 @@ public class BackpackUIController : MonoBehaviour
 
     void OnSceneLoaded(Scene scene, LoadSceneMode mode)
     {
-        if (scene.name == GameSession.MainMenuSceneName)
+        if (scene.name == GameSession.MainMenuSceneName || scene.name == GameSession.EndingSceneName)
         {
             Destroy(gameObject);
             return;

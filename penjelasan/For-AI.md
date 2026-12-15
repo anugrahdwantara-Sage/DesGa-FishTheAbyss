@@ -166,6 +166,14 @@ Update this file **before** you tell the owner you are done:
 - Starting fishing during an attack is allowed so the existing `InterruptAttack()` path can close the window.
 - **NOT verified:** visual meaning/order of all five sprites, body/pivot alignment at clip boundaries, and Scene View gizmo/box alignment. See the open task in Section 5.
 
+### 4.11 Ending sequence
+- `EndingTrigger` on `Assets/Scenes/BossArena.unity` waits for both the lethal Boss water-impact callback and `BossDefeated`, then starts a 3 s unscaled delay. If the death finishes outside pond bounds and emits no lethal `WaterImpact`, the existing defeat callback becomes the delay origin instead. It sets `EndingPlayed` once per run; `GameSession.NewRun()` clears it through `flags.Clear()`.
+- The trigger locks input, closes Backpack/Pause/map modals, hides HealthHUD/map, fades to black for 1.5 s, and loads `Ending` while the persistent `ScreenFader` remains opaque. `PauseMenuController`, `BackpackUIController`, `MetroidvaniaMapHUD`, and `RespawnScreenController` are not bootstrapped or kept active in `Ending`.
+- `Assets/Scenes/Ending.unity` has one Screen Space Overlay Canvas, a pure black background, a 1280x720 `CanvasScaler` with Match 0.5, and no EventSystem/player/HUD. `EndingSequenceController` parses `Assets/Data/Credits.txt` into TMP objects under a masked, ScrollRect-free content RectTransform; credits fade in over 1 s and scroll at 60/240 px per reference second. It uses Cinzel/Cardo, the existing cyan glow material, and unscaled timing. No project audio assets were present; active audio sources are still faded over 2 s if present.
+- Final sequence defaults: wait 2 s; first line fades in 2 s and holds 3 s; second line fades in 3 s; hold both 4 s; fade both out 2.5 s; remain black 1.5 s; `MainMenu` handles its existing fade-in. Menu teardown calls `UIState.ForceClearAll()`, `InputLock.ForceClear()`, `GameSession.NewRun()`, and destroys persistent run presentation objects.
+- Play Mode probe: spawned the Boss through `BossArena.TryCatchBoss`, applied a scripted lethal `TakeHookHit`, and verified `Ending` loaded with `EndingPlayed`, 18 TMP credit lines including `[NAME]`, no player/EventSystem/Pause/Backpack/map/Respawn, and input locked. The full sequence also completed to `MainMenu`; a subsequent Start loaded `SampleScene` with empty flags/inventory and no unlocked abilities. These were scripted probes, not a physical-keyboard combat play-through.
+- **Not visually verified:** rendered layout at both 1280x720 and 1920x1080, and live Space/K speed-up interaction. The existing general Unity Editor playtest remains open in Section 5.
+
 ---
 
 ## 5. Open tasks
@@ -173,6 +181,7 @@ Update this file **before** you tell the owner you are done:
 Legend: `[ ]` open, `[~]` IN PROGRESS (add agent + date), `[x]` done.
 
 - [ ] **Unity Editor playtest:** open the project, verify compilation, and walk through the 8-room loop, the `Escape` pause menu (Continue, Setting, Exit to Main Menu) and the `MainMenu` Settings modal.
+- [x] **Boss ending sequence** — Copilot, 2026-12-15: implementation, scripted Play Mode transition, full sequence return to `MainMenu`, and fresh-run reset verified; visual 1280x720/1920x1080 and physical input checks remain part of the general Editor playtest.
 - [ ] Fix the source/import slice counts for `Boss-Head-Anims-bite.png` (9 imported, 10 expected) and `Boss-Head-Anims-spit.png` (11 imported, 12 expected) when the owner permits art/import work. Runtime bindings currently use the available 9/11 contiguous frames, so `Boss.prefab` has nonzero Bite/Spit clips; no source art was edited for the hit-stop/breath task.
 - [ ] Wire water droplet splash FX to `Boss.WaterImpact` once the owner finishes the droplet art.
 - [ ] Wire real `Animator` controllers (triggers `Lose`, `Refill`, `Appear`, looping `Idle`) to `HealthDropView` when the art arrives.
@@ -192,6 +201,14 @@ Legend: `[ ]` open, `[~]` IN PROGRESS (add agent + date), `[x]` done.
 ---
 
 ## 7. Change log (newest first)
+
+### 2026-12-15 — Copilot — Boss ending sequence
+- Task: add a one-shot post-boss ending with credits, final text, input/UI blocking, and a fresh MainMenu run.
+- Changed: `Assets/Scripts/UI/EndingTrigger.cs`, `Assets/Scripts/UI/EndingSequenceController.cs`, `Assets/Scripts/Boss/BossArena.cs`, `Assets/Scripts/UI/GameSession.cs`, `Assets/Scripts/UI/PauseMenuController.cs`, `Assets/Scripts/UI/BackpackUIController.cs`, `Assets/Scripts/UI/MetroidvaniaMapHUD.cs`, `Assets/Scripts/UI/HealthHUDController.cs`, `Assets/Scripts/UI/RespawnScreenController.cs`, `Assets/Scenes/BossArena.unity`, `Assets/Scenes/Ending.unity`, `Assets/Data/Credits.txt`, `ProjectSettings/EditorBuildSettings.asset`, and this file. No original art was changed.
+- Behaviour: lethal pond impact starts a 3 s unscaled delay (with a defeat-time fallback if no pond impact occurs), then a 1.5 s fader transition loads `Ending`. Credits and final text use unscaled timing; the sequence tears down the run and returns to `MainMenu`.
+- Verified: scripted Unity Play Mode probe spawned the real Boss through `BossArena.TryCatchBoss`, applied a lethal hit through `Boss.TakeHookHit`, and confirmed `Ending` loaded with credits and gameplay/UI input blocked. The credits/final-text sequence completed to `MainMenu`; a subsequent Start loaded `SampleScene` with empty flags/inventory and no abilities. Compile types loaded after import; no ending-specific errors occurred in the successful runs.
+- Left open: visible resolution checks at 1280x720 and 1920x1080 and physical Space/K interaction; see the general Unity Editor playtest in Section 5.
+- Notes for the next AI: `GameSession.NewRun()` clears `EndingPlayed` through its existing `flags.Clear()`. The lethal-water-impact and defeat callbacks are both required when an impact occurs; a no-impact death starts the same delay from the defeat callback. No audio assets were found.
 
 ### 2026-12-15 — Copilot — Enemy/boss hit stop and airborne breath
 - Task: add hit stop only to Brute counter and Boss Bite, Tail Slam, Laser/Breath, and Dash hits; restore the airborne Boss Breath and FAR/NEAR attack selection.

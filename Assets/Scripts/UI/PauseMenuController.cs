@@ -100,11 +100,16 @@ public class PauseMenuController : MonoBehaviour
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
     static void Bootstrap()
     {
+        if (SceneManager.GetActiveScene().name == GameSession.EndingSceneName)
+            return;
         EnsureInstance();
     }
 
     public static PauseMenuController EnsureInstance()
     {
+        if (SceneManager.GetActiveScene().name == GameSession.EndingSceneName)
+            return null;
+
         if (instance != null)
             return instance;
 
@@ -157,6 +162,12 @@ public class PauseMenuController : MonoBehaviour
     void OnSceneLoaded(Scene scene, LoadSceneMode loadMode)
     {
         isTransitioning = false;
+        if (scene.name == GameSession.EndingSceneName)
+        {
+            Destroy(gameObject);
+            return;
+        }
+
         if (mode != ViewMode.None)
             ForceCloseImmediate();
     }
@@ -172,6 +183,8 @@ public class PauseMenuController : MonoBehaviour
             (gamepad != null && gamepad.startButton.wasPressedThisFrame);
 
         string activeScene = SceneManager.GetActiveScene().name;
+        if (activeScene == GameSession.EndingSceneName)
+            return;
         bool isMainMenu = string.IsNullOrEmpty(activeScene) || activeScene == GameSession.MainMenuSceneName;
 
         if (mode == ViewMode.None)
@@ -673,6 +686,16 @@ public class PauseMenuController : MonoBehaviour
         }
 
         isTransitioning = false;
+    }
+
+    public void CloseForEnding()
+    {
+        mode = ViewMode.None;
+        listeningKeybindIndex = -1;
+        mainMenuClosedCallback = null;
+        UIState.IsPauseMenuOpen = false;
+        ReleaseLocks();
+        HideImmediate();
     }
 
     void ForceCloseImmediate()

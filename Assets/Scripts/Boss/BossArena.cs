@@ -14,6 +14,7 @@ public class BossArena : MonoBehaviour
     [SerializeField] Collider2D pondWaterCollider;
     [SerializeField] GameObject barrier;
     [SerializeField] GameObject returnPortal;
+    [SerializeField] EndingTrigger endingTrigger;
     [SerializeField] Transform leftFishingSpawn;
     [SerializeField] Transform rightFishingSpawn;
     [SerializeField] GameObject fishingEnemyTemplate;
@@ -142,6 +143,8 @@ public class BossArena : MonoBehaviour
     {
         if (boss != null && boss.IsEmerging)
             pixelCamera?.SetSubmerged(false);
+        else if (boss != null && boss.CurrentHealth <= 0)
+            endingTrigger?.OnLethalBossWaterImpact();
         Shake(1f);
     }
 
@@ -159,6 +162,7 @@ public class BossArena : MonoBehaviour
             GameSession.Instance.flags.Add(BossDefeatedFlag);
             GameSession.Instance.GrantBossDefeatedLoot();
         }
+        endingTrigger?.OnBossDefeated();
         barrier.SetActive(false);
         returnPortal.SetActive(true);
     }

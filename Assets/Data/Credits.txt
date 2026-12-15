@@ -1,0 +1,23 @@
+# Fish The Abyss
+
+# Game Design
+- anugrah dwantara
+- hersa waluyo
+- justin owen
+
+# Art
+- anugrah dwantara
+
+# Programming
+- anugrah dwantara
+- hersa waluyo
+- justin owen
+
+# Tools
+- Unity
+- Aseprite
+
+# Fonts
+- Cinzel and Cardo, SIL Open Font License
+
+# Thank you for playing

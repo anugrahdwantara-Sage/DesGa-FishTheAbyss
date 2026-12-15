@@ -156,6 +156,7 @@ MonoBehaviour:
   pondWaterCollider: {fileID: 1337913292}
   barrier: {fileID: 1765721878}
   returnPortal: {fileID: 1185565036}
+  endingTrigger: {fileID: 652156749}
   leftFishingSpawn: {fileID: 1369558029}
   rightFishingSpawn: {fileID: 544669489}
   fishingEnemyTemplate: {fileID: 97876732456200464, guid: da10ff5613986bb4392027d9d7314b75, type: 3}
@@ -2897,6 +2898,52 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 0.52, y: 0.57}
   m_EdgeRadius: 0
+--- !u!1 &652156748
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 652156750}
+  - component: {fileID: 652156749}
+  m_Layer: 0
+  m_Name: Ending Trigger
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &652156749
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 652156748}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e27ba5201f2a3fd499aa08a93f3f4fc8, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::EndingTrigger
+  delayAfterImpact: 3
+  fadeToBlackDuration: 1.5
+--- !u!4 &652156750
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 652156748}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &655955708
 GameObject:
   m_ObjectHideFlags: 0
@@ -8969,3 +9016,4 @@ SceneRoots:
   - {fileID: 27947039}
   - {fileID: 1061113716}
   - {fileID: 1518464264}
+  - {fileID: 652156750}
