@@ -29,7 +29,8 @@ public class Boss : MonoBehaviour
     [SerializeField, Min(1)] int maxHealth = 24;
     [SerializeField, Min(0f)] float hookHitCooldown = 0.12f;
     [SerializeField, Min(0.1f)] float introDuration = 1.5f;
-    [SerializeField, Min(0f)] float emergeDepth = 5f;
+    [SerializeField] Vector2 spawnStartOffset = new Vector2(0f, -5f);
+    [SerializeField, Min(0f)] float launchJumpHeight = 1.5f;
     [SerializeField, Min(0f)] float introFlyOffset = 2f;
     [SerializeField, Range(0.1f, 1f)] float emergePortion = 0.72f;
     [SerializeField, Min(0f)] float hoverAltitude = 2f;
@@ -217,7 +218,7 @@ public class Boss : MonoBehaviour
         headBounds = reach;
         arenaBounds = roomArea;
         pondWaterBounds = pondWater;
-        leader = home + Vector2.down * emergeDepth;
+        leader = home + spawnStartOffset;
         rig.gameObject.SetActive(true);
         Enter(State.Intro);
     }
@@ -244,9 +245,10 @@ public class Boss : MonoBehaviour
     void UpdateIntro(float elapsed)
     {
         float rise = Mathf.SmoothStep(0f, 1f, elapsed / (introDuration * emergePortion));
-        Vector2 start = anchor + Vector2.down * emergeDepth;
+        Vector2 start = anchor + spawnStartOffset;
         Vector2 end = anchor + Vector2.up * introFlyOffset;
-        Pose(Vector2.Lerp(start, end, rise), rise, 0f, 0f);
+        float arcHeight = 4f * launchJumpHeight * rise * (1f - rise);
+        Pose(Vector2.Lerp(start, end, rise) + Vector2.up * arcHeight, rise, 0f, 0f);
         if (!impactPlayed && rise >= 0.68f)
         {
             impactPlayed = true;

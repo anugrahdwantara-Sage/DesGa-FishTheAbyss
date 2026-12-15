@@ -14,6 +14,8 @@ public class EnemyBrute : MonoBehaviour, IDamageable
     [SerializeField] BruteAttackHitbox punchHitbox;
     [SerializeField] BruteAttackHitbox counterHitbox;
     [SerializeField] BruteAttackHitbox spawnHitbox;
+    [SerializeField] Vector2 spawnStartOffset = new Vector2(0f, -2f);
+    [SerializeField, Min(0f)] float launchJumpHeight = 1.5f;
     [SerializeField, Min(1)] int maxHealth = 15;
     [SerializeField, Min(0f)] float moveSpeed = 1.8f;
     [SerializeField, Min(0f)] float detectionRange = 8f;
@@ -38,6 +40,8 @@ public class EnemyBrute : MonoBehaviour, IDamageable
     public event Action OnDeath;
     public int CurrentHealth { get; private set; }
     public bool SpawnAnimationFinished => AnimationFinished(BehaviorState.Spawn);
+    public Vector2 SpawnStartOffset => spawnStartOffset;
+    public float LaunchJumpHeight => launchJumpHeight;
 
     Rigidbody2D body;
     BoxCollider2D bodyCollider;
@@ -55,6 +59,8 @@ public class EnemyBrute : MonoBehaviour, IDamageable
     bool guardQueued;
     bool spawnHitArmed;
     bool spawnHitHadPhysicsStep;
+    Vector3 spawnStartPosition;
+    Vector3 spawnLandingPosition;
 
     void Awake()
     {
@@ -68,10 +74,12 @@ public class EnemyBrute : MonoBehaviour, IDamageable
         EnterState(BehaviorState.Idle);
     }
 
-    public void BeginSpawn(Transform player)
+    public void BeginSpawn(Transform player, Vector3 landingPosition)
     {
         target = player;
         targetCollider = player.GetComponent<Collider2D>();
+        spawnStartPosition = transform.position;
+        spawnLandingPosition = landingPosition;
         EnterState(BehaviorState.Spawn);
     }
 
@@ -80,6 +88,7 @@ public class EnemyBrute : MonoBehaviour, IDamageable
         if (state != BehaviorState.Spawn)
             return;
 
+        transform.position = spawnLandingPosition;
         EnterState(BehaviorState.Idle);
         spawnHitbox.Arm();
         spawnHitArmed = true;
@@ -90,6 +99,9 @@ public class EnemyBrute : MonoBehaviour, IDamageable
     {
         switch (state)
         {
+            case BehaviorState.Spawn:
+                UpdateSpawnTrajectory();
+                break;
             case BehaviorState.Punch:
                 if (AnimationFinished(state))
                     EnterState(BehaviorState.Idle);
@@ -311,6 +323,21 @@ public class EnemyBrute : MonoBehaviour, IDamageable
     {
         AnimatorStateInfo current = animator.GetCurrentAnimatorStateInfo(0);
         return current.shortNameHash == Animator.StringToHash(expected.ToString()) && current.normalizedTime >= 1f;
+    }
+
+    void UpdateSpawnTrajectory()
+    {
+        AnimatorStateInfo animation = animator.GetCurrentAnimatorStateInfo(0);
+        if (animation.shortNameHash != Animator.StringToHash(BehaviorState.Spawn.ToString()))
+            return;
+
+        float progress = Mathf.Clamp01(animation.normalizedTime);
+        float horizontalProgress = 1f - (1f - progress) * (1f - progress);
+        float arcHeight = 4f * launchJumpHeight * progress * (1f - progress);
+        transform.position = new Vector3(
+            Mathf.Lerp(spawnStartPosition.x, spawnLandingPosition.x, horizontalProgress),
+            Mathf.Lerp(spawnStartPosition.y, spawnLandingPosition.y, progress) + arcHeight,
+            Mathf.Lerp(spawnStartPosition.z, spawnLandingPosition.z, progress));
     }
 
     Vector2 TargetCenter()

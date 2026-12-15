@@ -8820,6 +8820,7 @@ GameObject:
   m_Component:
   - component: {fileID: 447575832}
   - component: {fileID: 447575833}
+  - component: {fileID: 447575834}
   m_Layer: 0
   m_Name: canFishLeft
   m_TagString: Untagged
@@ -8890,6 +8891,20 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 1, y: 1}
   m_EdgeRadius: 0
+--- !u!114 &447575834
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 447575831}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f6320c7b78d2f834b806cf98779766f7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FishingEnemySpawnProfile
+  enemyTemplate: {fileID: 1055635505}
+  enemy2Template: {fileID: 940778270}
 --- !u!1 &451915821
 GameObject:
   m_ObjectHideFlags: 0
@@ -9142,6 +9157,134 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1360379955}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1001 &940778269
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 5435936759587402310, guid: f132ae63f075685489756b27ddc52e36, type: 3}
+      propertyPath: m_Name
+      value: Fishing Template - Spitter
+      objectReference: {fileID: 0}
+    - target: {fileID: 5435936759587402310, guid: f132ae63f075685489756b27ddc52e36, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8061276577873479288, guid: f132ae63f075685489756b27ddc52e36, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8061276577873479288, guid: f132ae63f075685489756b27ddc52e36, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8061276577873479288, guid: f132ae63f075685489756b27ddc52e36, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8061276577873479288, guid: f132ae63f075685489756b27ddc52e36, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8061276577873479288, guid: f132ae63f075685489756b27ddc52e36, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8061276577873479288, guid: f132ae63f075685489756b27ddc52e36, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8061276577873479288, guid: f132ae63f075685489756b27ddc52e36, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8061276577873479288, guid: f132ae63f075685489756b27ddc52e36, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8061276577873479288, guid: f132ae63f075685489756b27ddc52e36, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8061276577873479288, guid: f132ae63f075685489756b27ddc52e36, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: f132ae63f075685489756b27ddc52e36, type: 3}
+--- !u!1 &940778270 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 5435936759587402310, guid: f132ae63f075685489756b27ddc52e36, type: 3}
+  m_PrefabInstance: {fileID: 940778269}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &1055635504
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 97876732456200464, guid: da10ff5613986bb4392027d9d7314b75, type: 3}
+      propertyPath: m_Name
+      value: Fishing Template - Lizard
+      objectReference: {fileID: 0}
+    - target: {fileID: 3230737501851613384, guid: da10ff5613986bb4392027d9d7314b75, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 1.6
+      objectReference: {fileID: 0}
+    - target: {fileID: 3230737501851613384, guid: da10ff5613986bb4392027d9d7314b75, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -1.4
+      objectReference: {fileID: 0}
+    - target: {fileID: 3230737501851613384, guid: da10ff5613986bb4392027d9d7314b75, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3230737501851613384, guid: da10ff5613986bb4392027d9d7314b75, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3230737501851613384, guid: da10ff5613986bb4392027d9d7314b75, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3230737501851613384, guid: da10ff5613986bb4392027d9d7314b75, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3230737501851613384, guid: da10ff5613986bb4392027d9d7314b75, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3230737501851613384, guid: da10ff5613986bb4392027d9d7314b75, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3230737501851613384, guid: da10ff5613986bb4392027d9d7314b75, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3230737501851613384, guid: da10ff5613986bb4392027d9d7314b75, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: da10ff5613986bb4392027d9d7314b75, type: 3}
+--- !u!1 &1055635505 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 97876732456200464, guid: da10ff5613986bb4392027d9d7314b75, type: 3}
+  m_PrefabInstance: {fileID: 1055635504}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1079745914
 GameObject:
   m_ObjectHideFlags: 0
@@ -9245,6 +9388,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1360379955}
   - component: {fileID: 1360379956}
+  - component: {fileID: 1360379957}
   m_Layer: 0
   m_Name: canFishLeft
   m_TagString: Untagged
@@ -9315,6 +9459,20 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 1, y: 1}
   m_EdgeRadius: 0
+--- !u!114 &1360379957
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1360379954}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f6320c7b78d2f834b806cf98779766f7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FishingEnemySpawnProfile
+  enemyTemplate: {fileID: 1055635505}
+  enemy2Template: {fileID: 940778270}
 --- !u!1 &1414504554
 GameObject:
   m_ObjectHideFlags: 0
@@ -9478,6 +9636,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1499292513}
   - component: {fileID: 1499292514}
+  - component: {fileID: 1499292515}
   m_Layer: 0
   m_Name: canFishRight
   m_TagString: Untagged
@@ -9548,6 +9707,20 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 1, y: 1}
   m_EdgeRadius: 0
+--- !u!114 &1499292515
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1499292512}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f6320c7b78d2f834b806cf98779766f7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FishingEnemySpawnProfile
+  enemyTemplate: {fileID: 1055635505}
+  enemy2Template: {fileID: 940778270}
 --- !u!1 &1572152745
 GameObject:
   m_ObjectHideFlags: 0
@@ -9875,6 +10048,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1948815429}
   - component: {fileID: 1948815430}
+  - component: {fileID: 1948815431}
   m_Layer: 0
   m_Name: canFishRight
   m_TagString: Untagged
@@ -9945,6 +10119,20 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 1, y: 1}
   m_EdgeRadius: 0
+--- !u!114 &1948815431
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1948815428}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f6320c7b78d2f834b806cf98779766f7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FishingEnemySpawnProfile
+  enemyTemplate: {fileID: 1055635505}
+  enemy2Template: {fileID: 940778270}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
@@ -10040,3 +10228,5 @@ SceneRoots:
   - {fileID: 100280}
   - {fileID: 100282}
   - {fileID: 100283}
+  - {fileID: 1055635504}
+  - {fileID: 940778269}

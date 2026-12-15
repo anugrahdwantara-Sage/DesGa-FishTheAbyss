@@ -688,9 +688,13 @@ public class CharMovement : MonoBehaviour
             if (fishingArena != null && fishingArena.TryCatchBoss(this, activeEnemySpawnPoint))
                 return;
 
+            FishingEnemySpawnProfile spawnProfile =
+                activeEnemySpawnPoint.GetComponentInParent<FishingEnemySpawnProfile>();
             GameObject primaryTemplate = enemyTemplate;
             if (activeEnemySpawnPoint == arenaFishingSpawnLeft || activeEnemySpawnPoint == arenaFishingSpawnRight)
                 primaryTemplate = arenaFishingTemplate;
+            if (spawnProfile != null && spawnProfile.EnemyTemplate != null)
+                primaryTemplate = spawnProfile.EnemyTemplate;
             BruteFishingSpawn bruteSpawn = activeEnemySpawnPoint.GetComponent<BruteFishingSpawn>();
             if (bruteSpawn != null)
                 primaryTemplate = bruteSpawn.Prefab != null ? bruteSpawn.Prefab.gameObject : null;
@@ -704,10 +708,15 @@ public class CharMovement : MonoBehaviour
         if (activeEnemySpawnPointSecond != null &&
             activeEnemySpawnPointSecond != activeEnemySpawnPoint)
         {
-            if (enemy2Template == null)
+            FishingEnemySpawnProfile spawnProfile =
+                activeEnemySpawnPointSecond.GetComponentInParent<FishingEnemySpawnProfile>();
+            GameObject secondaryTemplate = spawnProfile != null && spawnProfile.Enemy2Template != null
+                ? spawnProfile.Enemy2Template
+                : enemy2Template;
+            if (secondaryTemplate == null)
                 Debug.LogError("Assign the Enemy2 Spitter template before fishing.", this);
             else
-                SpawnEnemyAt(enemy2Template, activeEnemySpawnPointSecond);
+                SpawnEnemyAt(secondaryTemplate, activeEnemySpawnPointSecond);
         }
     }
 
@@ -716,8 +725,10 @@ public class CharMovement : MonoBehaviour
         BruteFishingSpawn bruteSpawn = spawnPoint.GetComponent<BruteFishingSpawn>();
         Enemy1AI enemyTemplateAI = template.GetComponent<Enemy1AI>();
         Enemy2Spitter enemyTemplateSpitter = template.GetComponent<Enemy2Spitter>();
+        EnemyBrute enemyTemplateBrute = template.GetComponent<EnemyBrute>();
         Animator enemyTemplateAnimator = template.GetComponent<Animator>();
-        if (enemyTemplateAI == null && enemyTemplateSpitter == null && enemyTemplateAnimator == null)
+        if (enemyTemplateAI == null && enemyTemplateSpitter == null &&
+            enemyTemplateBrute == null && enemyTemplateAnimator == null)
         {
             Debug.LogError("Enemy templates need Enemy1AI, Enemy2Spitter, or an Animator.", template);
             return;
@@ -727,17 +738,18 @@ public class CharMovement : MonoBehaviour
             ? enemyTemplateAI.LaunchJumpHeight
             : enemyTemplateSpitter != null
                 ? enemyTemplateSpitter.LaunchJumpHeight
-                : 1.5f;
+                : enemyTemplateBrute != null
+                    ? enemyTemplateBrute.LaunchJumpHeight
+                    : 1.5f;
         Vector2 spawnStartOffset = enemyTemplateAI != null
             ? enemyTemplateAI.SpawnStartOffset
             : enemyTemplateSpitter != null
                 ? enemyTemplateSpitter.SpawnStartOffset
-                : new Vector2(0f, -2f);
+                : enemyTemplateBrute != null
+                    ? enemyTemplateBrute.SpawnStartOffset
+                    : new Vector2(0f, -2f);
         Vector3 landingPosition = bruteSpawn != null ? bruteSpawn.LandingPosition : spawnPoint.position;
-        // Brute's sprite frames already include the leap.
-        Vector3 spawnPosition = bruteSpawn != null
-            ? landingPosition
-            : landingPosition + (Vector3)spawnStartOffset;
+        Vector3 spawnPosition = landingPosition + (Vector3)spawnStartOffset;
 
         GameObject enemy = Instantiate(template, spawnPosition, template.transform.rotation);
         enemy.name = template.name + " (Spawned)";
@@ -768,7 +780,7 @@ public class CharMovement : MonoBehaviour
             enemyBrute.OnDeath += () => playerAttack.UnregisterTarget(enemy);
             if (bruteSpawn != null)
                 bruteSpawn.TrackDefeat(enemyBrute);
-            enemyBrute.BeginSpawn(transform);
+            enemyBrute.BeginSpawn(transform, landingPosition);
         }
         else
             enemyAnimator.Play("breach", 0, 0f);

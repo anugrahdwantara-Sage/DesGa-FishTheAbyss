@@ -151,6 +151,8 @@ MonoBehaviour:
   punchHitbox: {fileID: 608473803999892528}
   counterHitbox: {fileID: 6638557031192384622}
   spawnHitbox: {fileID: 7297470792558911806}
+  spawnStartOffset: {x: 5, y: -5}
+  launchJumpHeight: 3
   maxHealth: 15
   moveSpeed: 1.8
   detectionRange: 8

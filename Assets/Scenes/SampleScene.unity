@@ -617,11 +617,6 @@ MonoBehaviour:
           rid: -2
         m_Provider2DCache:
           rid: -2
---- !u!1 &168782429 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 97876732456200464, guid: da10ff5613986bb4392027d9d7314b75, type: 3}
-  m_PrefabInstance: {fileID: 4615669695076070381}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &172229550
 GameObject:
   m_ObjectHideFlags: 0
@@ -944,6 +939,73 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6d0124d51b8d4a0f9f20cbda63faed18, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!1001 &222705197
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 278365895}
+    m_Modifications:
+    - target: {fileID: 97876732456200464, guid: da10ff5613986bb4392027d9d7314b75, type: 3}
+      propertyPath: m_Name
+      value: Fishing Template - Lizard
+      objectReference: {fileID: 0}
+    - target: {fileID: 3230737501851613384, guid: da10ff5613986bb4392027d9d7314b75, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 1.6
+      objectReference: {fileID: 0}
+    - target: {fileID: 3230737501851613384, guid: da10ff5613986bb4392027d9d7314b75, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -1.4
+      objectReference: {fileID: 0}
+    - target: {fileID: 3230737501851613384, guid: da10ff5613986bb4392027d9d7314b75, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3230737501851613384, guid: da10ff5613986bb4392027d9d7314b75, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3230737501851613384, guid: da10ff5613986bb4392027d9d7314b75, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3230737501851613384, guid: da10ff5613986bb4392027d9d7314b75, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3230737501851613384, guid: da10ff5613986bb4392027d9d7314b75, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3230737501851613384, guid: da10ff5613986bb4392027d9d7314b75, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3230737501851613384, guid: da10ff5613986bb4392027d9d7314b75, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3230737501851613384, guid: da10ff5613986bb4392027d9d7314b75, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: da10ff5613986bb4392027d9d7314b75, type: 3}
+--- !u!4 &222705198 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 3230737501851613384, guid: da10ff5613986bb4392027d9d7314b75, type: 3}
+  m_PrefabInstance: {fileID: 222705197}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &222705199 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 97876732456200464, guid: da10ff5613986bb4392027d9d7314b75, type: 3}
+  m_PrefabInstance: {fileID: 222705197}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &230925499
 GameObject:
   m_ObjectHideFlags: 0
@@ -1254,6 +1316,8 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1689001001}
+  - {fileID: 222705198}
+  - {fileID: 1395871150}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &278365896
@@ -1287,8 +1351,8 @@ MonoBehaviour:
   swimSpeed: 4
   swimGravityScale: 0
   followCamera: {fileID: 0}
-  enemyTemplate: {fileID: 168782429}
-  enemy2Template: {fileID: 1440909017}
+  enemyTemplate: {fileID: 222705199}
+  enemy2Template: {fileID: 1395871149}
   enemySpawnPointLeft: {fileID: 1816718274}
   enemySpawnPointLeftSecond: {fileID: 1042067139}
   enemySpawnPointRight: {fileID: 792832357}
@@ -3328,6 +3392,7 @@ GameObject:
   m_Component:
   - component: {fileID: 725400491}
   - component: {fileID: 725400492}
+  - component: {fileID: 725400493}
   m_Layer: 0
   m_Name: canFishRight
   m_TagString: Untagged
@@ -3398,6 +3463,20 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 1, y: 1}
   m_EdgeRadius: 0
+--- !u!114 &725400493
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 725400490}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f6320c7b78d2f834b806cf98779766f7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FishingEnemySpawnProfile
+  enemyTemplate: {fileID: 222705199}
+  enemy2Template: {fileID: 1395871149}
 --- !u!1 &741695103
 GameObject:
   m_ObjectHideFlags: 0
@@ -6516,6 +6595,77 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
+--- !u!1001 &1395871148
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 278365895}
+    m_Modifications:
+    - target: {fileID: 5435936759587402310, guid: f132ae63f075685489756b27ddc52e36, type: 3}
+      propertyPath: m_Name
+      value: Fishing Template - Spitter
+      objectReference: {fileID: 0}
+    - target: {fileID: 5435936759587402310, guid: f132ae63f075685489756b27ddc52e36, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8061276577873479288, guid: f132ae63f075685489756b27ddc52e36, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8061276577873479288, guid: f132ae63f075685489756b27ddc52e36, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8061276577873479288, guid: f132ae63f075685489756b27ddc52e36, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8061276577873479288, guid: f132ae63f075685489756b27ddc52e36, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8061276577873479288, guid: f132ae63f075685489756b27ddc52e36, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8061276577873479288, guid: f132ae63f075685489756b27ddc52e36, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8061276577873479288, guid: f132ae63f075685489756b27ddc52e36, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8061276577873479288, guid: f132ae63f075685489756b27ddc52e36, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8061276577873479288, guid: f132ae63f075685489756b27ddc52e36, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8061276577873479288, guid: f132ae63f075685489756b27ddc52e36, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: f132ae63f075685489756b27ddc52e36, type: 3}
+--- !u!1 &1395871149 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 5435936759587402310, guid: f132ae63f075685489756b27ddc52e36, type: 3}
+  m_PrefabInstance: {fileID: 1395871148}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &1395871150 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 8061276577873479288, guid: f132ae63f075685489756b27ddc52e36, type: 3}
+  m_PrefabInstance: {fileID: 1395871148}
+  m_PrefabAsset: {fileID: 0}
 --- !u!114 &1405113013
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6702,11 +6852,6 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: f132ae63f075685489756b27ddc52e36, type: 3}
---- !u!1 &1440909017 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 5435936759587402310, guid: f132ae63f075685489756b27ddc52e36, type: 3}
-  m_PrefabInstance: {fileID: 1440909016}
-  m_PrefabAsset: {fileID: 0}
 --- !u!114 &1470862936
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6731,6 +6876,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1494149065}
   - component: {fileID: 1494149066}
+  - component: {fileID: 1494149067}
   m_Layer: 0
   m_Name: canFishLeft
   m_TagString: Untagged
@@ -6801,6 +6947,20 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 1, y: 1}
   m_EdgeRadius: 0
+--- !u!114 &1494149067
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1494149064}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f6320c7b78d2f834b806cf98779766f7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FishingEnemySpawnProfile
+  enemyTemplate: {fileID: 222705199}
+  enemy2Template: {fileID: 1395871149}
 --- !u!1 &1532978581
 GameObject:
   m_ObjectHideFlags: 0
@@ -8752,6 +8912,11 @@ MonoBehaviour:
   destinationScene: SunkenCrossroads
   destinationSpawnId: FromSampleScene
   displayName: Sunken Crossroads
+  requiresOldKey: 0
+  requiredFlag: 
+  unlockFlag: 
+  lockedHint: 
+  lockedVisual: {fileID: 0}
 --- !u!61 &1783480764
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -11303,6 +11468,51 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
+--- !u!1 &3100000001
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3100000002}
+  - component: {fileID: 3100000003}
+  m_Layer: 0
+  m_Name: Spawn_FromCrossroads
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &3100000002
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3100000001}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 14.5, y: -1.4, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &3100000003
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3100000001}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 91f3a8b24c6d4e90a1b2c3d4e5f60711, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RoomSpawnPoint
+  spawnId: FromCrossroads
 --- !u!1001 &4615669695076070381
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -11364,51 +11574,6 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: da10ff5613986bb4392027d9d7314b75, type: 3}
---- !u!1 &3100000001
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 3100000002}
-  - component: {fileID: 3100000003}
-  m_Layer: 0
-  m_Name: Spawn_FromCrossroads
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &3100000002
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3100000001}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 14.5, y: -1.4, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &3100000003
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3100000001}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 91f3a8b24c6d4e90a1b2c3d4e5f60711, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::RoomSpawnPoint
-  spawnId: FromCrossroads
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

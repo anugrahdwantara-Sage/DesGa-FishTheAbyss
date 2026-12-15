@@ -1873,6 +1873,82 @@ Transform:
   - {fileID: 2029135032}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1001 &940778269
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 491443893271693641, guid: 07f0aa324ac57ed49bdf759b2f6cddec, type: 3}
+      propertyPath: m_Name
+      value: Fishing Template - Brute
+      objectReference: {fileID: 0}
+    - target: {fileID: 491443893271693641, guid: 07f0aa324ac57ed49bdf759b2f6cddec, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5720588837461590794, guid: 07f0aa324ac57ed49bdf759b2f6cddec, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -3.27
+      objectReference: {fileID: 0}
+    - target: {fileID: 5720588837461590794, guid: 07f0aa324ac57ed49bdf759b2f6cddec, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -1.59
+      objectReference: {fileID: 0}
+    - target: {fileID: 5720588837461590794, guid: 07f0aa324ac57ed49bdf759b2f6cddec, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5720588837461590794, guid: 07f0aa324ac57ed49bdf759b2f6cddec, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5720588837461590794, guid: 07f0aa324ac57ed49bdf759b2f6cddec, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5720588837461590794, guid: 07f0aa324ac57ed49bdf759b2f6cddec, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5720588837461590794, guid: 07f0aa324ac57ed49bdf759b2f6cddec, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5720588837461590794, guid: 07f0aa324ac57ed49bdf759b2f6cddec, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5720588837461590794, guid: 07f0aa324ac57ed49bdf759b2f6cddec, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5720588837461590794, guid: 07f0aa324ac57ed49bdf759b2f6cddec, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9188229865747914424, guid: 07f0aa324ac57ed49bdf759b2f6cddec, type: 3}
+      propertyPath: spawnStartOffset.y
+      value: -2
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 07f0aa324ac57ed49bdf759b2f6cddec, type: 3}
+--- !u!114 &940778270 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 9188229865747914424, guid: 07f0aa324ac57ed49bdf759b2f6cddec, type: 3}
+  m_PrefabInstance: {fileID: 940778269}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4c32cbe651b85064eaad8ce5184b4b7f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyBrute
 --- !u!1 &1017458486
 GameObject:
   m_ObjectHideFlags: 0
@@ -3694,6 +3770,11 @@ MonoBehaviour:
   destinationScene: SunkenCrossroads
   destinationSpawnId: FromNextArea
   displayName: Sunken Crossroads
+  requiresOldKey: 0
+  requiredFlag: 
+  unlockFlag: 
+  lockedHint: 
+  lockedVisual: {fileID: 0}
 --- !u!61 &1659129821
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -4338,7 +4419,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a2fb96a868cb55a469b4f2c338f3fda7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BruteFishingSpawn
-  brutePrefab: {fileID: 9188229865747914424, guid: 07f0aa324ac57ed49bdf759b2f6cddec, type: 3}
+  brutePrefab: {fileID: 940778270}
   landingOffset: {x: 1.5, y: -0.45}
 --- !u!1 &2029135029
 GameObject:
@@ -4371,6 +4452,13 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SceneLoadingPortal
   destinationScene: BossArena
+  destinationSpawnId: PlayerSpawn
+  displayName: 
+  requiresOldKey: 0
+  requiredFlag: 
+  unlockFlag: 
+  lockedHint: 
+  lockedVisual: {fileID: 0}
 --- !u!61 &2029135031
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -4511,3 +4599,4 @@ SceneRoots:
   - {fileID: 412198455}
   - {fileID: 903272155}
   - {fileID: 3200000002}
+  - {fileID: 940778269}

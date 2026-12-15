@@ -87,6 +87,7 @@ public class BossArena : MonoBehaviour
 
         Vector3 spawnPosition = bossSpawnPoint.position;
         boss = Instantiate(bossPrefab, spawnPosition, Quaternion.identity);
+        boss.gameObject.SetActive(true);
         boss.Defeated += Finish;
         boss.WaterImpact += OnBossWaterImpact;
         boss.DashBurst += Shake;

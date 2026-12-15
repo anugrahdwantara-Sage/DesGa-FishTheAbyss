@@ -2826,7 +2826,8 @@ MonoBehaviour:
   maxHealth: 24
   hookHitCooldown: 0.12
   introDuration: 1.5
-  emergeDepth: 5
+  spawnStartOffset: {x: 10, y: -5}
+  launchJumpHeight: 5
   introFlyOffset: 2
   emergePortion: 0.72
   hoverAltitude: 2
