@@ -138,14 +138,14 @@ public static class BossArenaAuthoring
             if (i < 6)
             {
                 Vector2 center = CenterFromPivot(data, name);
-                tail.Add(DamageTrigger(segment, "Slam", size * 1.3f, center, boss));
+                tail.Add(DamageTrigger(segment, "Slam", size * 1.3f, center, boss, 0.10f));
             }
         }
 
         Transform tailFan = MakePart(data, "Tail Fan", byName["Seg_00"], Pivot(data, "Seg_00"),
             0, bossMaterial, byName, bodyRenderers);
         tail.Add(DamageTrigger(tailFan, "Slam", new Vector2(0.74f, 0.9f),
-            CenterFromPivot(data, "Tail Fan"), boss));
+            CenterFromPivot(data, "Tail Fan"), boss, 0.10f));
         foreach (string name in new[] { "Sail Left", "Sail Right", "Pectoral Fin" })
         {
             string parent = NearestSegment(data, name);
@@ -162,7 +162,7 @@ public static class BossArenaAuthoring
         Transform mouth = Child(headPivot, "Mouth");
         mouth.localPosition = new Vector2(1.02f, -0.23f);
         BossAttackTrigger bite = DamageTrigger(headPivot, "Chomp", new Vector2(1.47f, 0.72f),
-            new Vector2(1.1f, -0.14f), boss);
+            new Vector2(1.1f, -0.14f), boss, 0.08f);
 
         Transform animatorRoot = Child(headPivot, "Head Animations");
         Animator animator = animatorRoot.gameObject.AddComponent<Animator>();
@@ -224,7 +224,8 @@ public static class BossArenaAuthoring
                 renderer.transform.localPosition = Vector2.right * 0.64f;
             Set(laser, part, renderer);
         }
-        Set(laser, "beamTrigger", DamageTrigger(root, "Beam Damage", Vector2.one, Vector2.zero, boss));
+        Set(laser, "beamTrigger", DamageTrigger(root, "Beam Damage", Vector2.one, Vector2.zero, boss, 0.10f));
+        Set(laser, "maxLength", 64f);
         return laser;
     }
 
@@ -259,7 +260,8 @@ public static class BossArenaAuthoring
         foreach ((string state, int count, float rate) in new[] { ("Bite", 10, 10f), ("Spit", 12, 10f), ("Death", 12, 8f) })
         {
             string tag = state.ToLowerInvariant();
-            Sprite[] frames = Frames(HeadArt + "Boss-Head-Anims-" + tag + ".png", count, 320, 300);
+            Sprite[] frames = Frames(HeadArt + "Boss-Head-Anims-" + tag + ".png", count, 320, 300,
+                state == "Bite" || state == "Spit");
             AnimatorState target = EnsureState(stateMachine, state);
             target.motion = frames.Length > 0 ? WriteClip(state, frames, rate) : null;
             EditorUtility.SetDirty(target);
@@ -276,17 +278,19 @@ public static class BossArenaAuthoring
         }
     }
 
-    static Sprite[] Frames(string path, int count, int width, int height)
+    static Sprite[] Frames(string path, int count, int width, int height, bool allowOneMissingFrame = false)
     {
         Sprite[] sprites = AssetDatabase.LoadAllAssetsAtPath(path).OfType<Sprite>()
             .OrderBy(sprite => int.TryParse(sprite.name.Split('_').Last(), out int index) ? index : int.MaxValue)
             .ToArray();
-        bool matches = sprites.Length == count && sprites.Select((sprite, i) =>
+        bool validCount = sprites.Length == count || allowOneMissingFrame && sprites.Length == count - 1;
+        bool matches = validCount && sprites.Select((sprite, i) =>
             sprite.rect.width == width && sprite.rect.height == height && sprite.name.EndsWith("_" + i)).All(value => value);
         if (matches)
             return sprites;
 
-        Debug.LogWarning($"{Path.GetFileName(path)} has {sprites.Length} imported slices. Expected {count} numbered {width}×{height} slices. Binding left empty.");
+        string expected = allowOneMissingFrame ? $"{count} or {count - 1}" : count.ToString();
+        Debug.LogWarning($"{Path.GetFileName(path)} has {sprites.Length} imported slices. Expected {expected} numbered {width}×{height} slices. Binding left empty.");
         return Array.Empty<Sprite>();
     }
 
@@ -376,7 +380,8 @@ public static class BossArenaAuthoring
         return box;
     }
 
-    static BossAttackTrigger DamageTrigger(Transform parent, string name, Vector2 size, Vector2 offset, Boss boss)
+    static BossAttackTrigger DamageTrigger(
+        Transform parent, string name, Vector2 size, Vector2 offset, Boss boss, float hitStopSeconds = 0f)
     {
         Transform trigger = Child(parent, name);
         trigger.gameObject.layer = LayerMask.NameToLayer("BruteAttack");
@@ -385,6 +390,7 @@ public static class BossArenaAuthoring
         box.enabled = false;
         BossAttackTrigger damage = trigger.gameObject.AddComponent<BossAttackTrigger>();
         Set(damage, "boss", boss);
+        Set(damage, "hitStopSeconds", hitStopSeconds);
         return damage;
     }
 

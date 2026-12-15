@@ -15,7 +15,7 @@ public class CharacterHealth : MonoBehaviour, IDamageable
 
     public int CurrentHealth { get; private set; }
     public int MaxHealth => maxHealth;
-    public bool IsHurt => useHurtAnimation && isHurt;
+    public bool IsHurt => !isPlayer && useHurtAnimation && isHurt;
     public bool IsDead => CurrentHealth <= 0;
 
     public event Action<int, int> OnHealthChanged;
@@ -80,9 +80,6 @@ public class CharacterHealth : MonoBehaviour, IDamageable
         if (CurrentHealth <= 0 || (enemyAI != null && !enemyAI.TryAcceptHit()))
             return;
 
-        if (isPlayer)
-            charMovement?.InterruptAttack();
-
         CurrentHealth = Mathf.Max(0, CurrentHealth - damage);
         if (isPlayer)
             HitSound.PlayHurt(transform.position);
@@ -97,6 +94,7 @@ public class CharacterHealth : MonoBehaviour, IDamageable
                 if (!deathTriggered)
                 {
                     deathTriggered = true;
+                    charMovement?.InterruptAttack();
                     isHurt = false;
                     if (hurtCoroutine != null)
                     {
@@ -124,8 +122,8 @@ public class CharacterHealth : MonoBehaviour, IDamageable
             return;
         }
 
-        ApplyKnockback(attacker);
-        if (useHurtAnimation)
+        ApplyKnockback(attacker, isPlayer ? 0.25f : 1f);
+        if (!isPlayer && useHurtAnimation)
         {
             PlayHurtAnimation();
 
@@ -138,7 +136,7 @@ public class CharacterHealth : MonoBehaviour, IDamageable
             blinkCoroutine = StartCoroutine(BlinkAfterHit());
     }
 
-    void ApplyKnockback(Transform attacker)
+    void ApplyKnockback(Transform attacker, float strength)
     {
         if (body == null || attacker == null)
             return;
@@ -156,8 +154,8 @@ public class CharacterHealth : MonoBehaviour, IDamageable
         }
 
         body.linearVelocity = new Vector2(
-            pushDirection * knockbackSpeed,
-            Mathf.Max(0f, body.linearVelocity.y) + knockbackLift);
+            pushDirection * knockbackSpeed * strength,
+            Mathf.Max(0f, body.linearVelocity.y) + knockbackLift * strength);
     }
 
     void PlayHurtAnimation()

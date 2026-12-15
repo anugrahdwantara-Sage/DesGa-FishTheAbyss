@@ -14,7 +14,7 @@ public class BossLaser : MonoBehaviour
     [SerializeField] Sprite[] impactFrames;
     [SerializeField] LayerMask terrainMask = 1;
     [SerializeField] LayerMask playerMask = 1 << 6;
-    [SerializeField, Min(0.1f)] float maxLength = 32f;
+    [SerializeField, Min(0.1f)] float maxLength = 64f;
     [SerializeField, Min(0.01f)] float beamThickness = 0.34f;
     [SerializeField, Min(1f)] float effectFramesPerSecond = 20f;
 

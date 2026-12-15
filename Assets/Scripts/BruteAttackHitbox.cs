@@ -10,6 +10,7 @@ public class BruteAttackHitbox : MonoBehaviour
     BoxCollider2D hitbox;
     Transform attacker;
     bool hitPlayer;
+    float hitStopSeconds;
 
     void Awake()
     {
@@ -20,12 +21,13 @@ public class BruteAttackHitbox : MonoBehaviour
         Disarm();
     }
 
-    public void Arm()
+    public void Arm(float stopSeconds = 0f)
     {
         if (hitbox.enabled || damage <= 0)
             return;
 
         hitPlayer = false;
+        hitStopSeconds = Mathf.Max(0f, stopSeconds);
         hitbox.enabled = true;
     }
 
@@ -55,7 +57,10 @@ public class BruteAttackHitbox : MonoBehaviour
             return;
 
         hitPlayer = true;
+        int healthBefore = player.CurrentHealth;
         player.TakeDamage(damage, attacker);
+        if (player.CurrentHealth < healthBefore && !player.IsDead)
+            HitStop.Request(hitStopSeconds);
     }
 
     void OnValidate()

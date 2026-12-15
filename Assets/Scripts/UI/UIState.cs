@@ -72,7 +72,7 @@ public static class UIState
     {
         if (pauseModalCount == 0)
         {
-            timeScaleBeforePause = Time.timeScale;
+            timeScaleBeforePause = HitStop.TimeScaleBeforeStop;
             Time.timeScale = 0f;
         }
         pauseModalCount++;
@@ -84,14 +84,14 @@ public static class UIState
             return;
 
         pauseModalCount--;
-        if (pauseModalCount == 0)
+        if (pauseModalCount == 0 && !HitStop.IsRunning)
             Time.timeScale = timeScaleBeforePause;
     }
 
     public static void ForceClearAll()
     {
         if (pauseModalCount > 0)
-            Time.timeScale = timeScaleBeforePause;
+            Time.timeScale = HitStop.IsRunning ? 0f : timeScaleBeforePause;
 
         pauseModalCount = 0;
         timeScaleBeforePause = 1f;

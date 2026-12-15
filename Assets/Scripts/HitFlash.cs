@@ -15,6 +15,11 @@ public class HitFlash : MonoBehaviour
 
     void Awake()
     {
+        Initialize();
+    }
+
+    void Initialize()
+    {
         properties = new MaterialPropertyBlock();
         renderers = GetComponentsInChildren<SpriteRenderer>(true);
     }
@@ -24,6 +29,8 @@ public class HitFlash : MonoBehaviour
         if (!isActiveAndEnabled || duration <= 0f)
             return;
 
+        if (properties == null || renderers == null)
+            Initialize();
         remaining = duration;
         SetAmount(1f);
     }

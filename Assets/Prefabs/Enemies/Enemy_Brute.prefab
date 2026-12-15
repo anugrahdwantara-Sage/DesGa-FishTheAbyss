@@ -161,6 +161,7 @@ MonoBehaviour:
   guardHoldDuration: 2
   guardBlockDuration: 0.08
   counterRecovery: 0.35
+  counterHitStopSeconds: 0.09
   hitInvulnerability: 0.3
   blockSpark: {fileID: 0}
   terrainMask:

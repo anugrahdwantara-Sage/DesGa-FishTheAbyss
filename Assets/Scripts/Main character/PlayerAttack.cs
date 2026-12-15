@@ -86,7 +86,6 @@ public class PlayerAttack : MonoBehaviour
             characterHealth == null ||
             characterMovement == null ||
             characterHealth.IsDead ||
-            characterHealth.IsHurt ||
             InputLock.IsLocked ||
             UIState.IsAnyModalOpen ||
             characterMovement.IsFishing ||

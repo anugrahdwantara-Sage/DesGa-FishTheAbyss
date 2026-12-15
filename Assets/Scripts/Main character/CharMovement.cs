@@ -9,6 +9,9 @@ using UnityEngine.InputSystem;
 [RequireComponent(typeof(CharacterHealth))]
 public class CharMovement : MonoBehaviour
 {
+    const float AttackHitStartTime = 0.08f;
+    const float AttackDashBufferDuration = 0.1f;
+
     [SerializeField] float moveSpeed = 6f;
     [SerializeField] float jumpForce = 12.5f;
     [SerializeField] float gravityScale = 2.5f;
@@ -58,6 +61,7 @@ public class CharMovement : MonoBehaviour
     bool isFishing;
     bool isAttacking;
     bool isSwimming;
+    bool attackDashBuffered;
     readonly HashSet<Collider2D> leftFishingAreas = new HashSet<Collider2D>();
     readonly HashSet<Collider2D> rightFishingAreas = new HashSet<Collider2D>();
     readonly List<Collider2D> overlappingColliders = new List<Collider2D>();
@@ -71,6 +75,10 @@ public class CharMovement : MonoBehaviour
     string currentAnimation;
     float fishingTimer;
     float attackTimer;
+    float attackStartedAt;
+    float attackDashBufferExpiresAt;
+    float currentMoveInput;
+    int dashStartedFrame = -1;
     int attackStartedFrame = -1;
     Transform activeEnemySpawnPoint;
     Transform activeEnemySpawnPointSecond;
@@ -186,13 +194,6 @@ public class CharMovement : MonoBehaviour
 
         jumpHeld = GameKeybinds.IsPressed(GameAction.Jump);
 
-        if (characterHealth.IsHurt)
-        {
-            InterruptAttack();
-            currentAnimation = null;
-            return;
-        }
-
         if (GameKeybinds.WasPressedThisFrame(GameAction.Fish) &&
             !isFishing && dashTimer <= 0f)
         {
@@ -252,17 +253,22 @@ public class CharMovement : MonoBehaviour
         {
             attackTimer -= Time.deltaTime;
             if (attackTimer <= 0f)
+            {
                 isAttacking = false;
+                ClearAttackDashBuffer();
+            }
         }
 
-        float input = 0f;
-        if (GameKeybinds.IsPressed(GameAction.MoveLeft))
-            input -= 1f;
-        if (GameKeybinds.IsPressed(GameAction.MoveRight))
-            input += 1f;
+        currentMoveInput = GetHorizontalInput();
+        bool dashPressed = GameKeybinds.WasPressedThisFrame(GameAction.Dash);
+        if (!swimming)
+            dashCooldownTimer = Mathf.Max(0f, dashCooldownTimer - Time.deltaTime);
+
+        if (isAttacking)
+            ProcessAttackDashInput(dashPressed, swimming);
 
         Vector2 velocity = body.linearVelocity;
-        velocity.x = input * (swimming ? swimSpeed : moveSpeed);
+        velocity.x = currentMoveInput * (swimming ? swimSpeed : moveSpeed);
 
         bool jumpPressed = GameKeybinds.WasPressedThisFrame(GameAction.Jump);
         if (jumpPressed)
@@ -273,7 +279,6 @@ public class CharMovement : MonoBehaviour
         coyoteTimer = IsGrounded()
             ? coyoteTime
             : Mathf.Max(0f, coyoteTimer - Time.deltaTime);
-        dashCooldownTimer = Mathf.Max(0f, dashCooldownTimer - Time.deltaTime);
 
         if (swimming && jumpPressed)
         {
@@ -290,7 +295,7 @@ public class CharMovement : MonoBehaviour
             if (GameKeybinds.IsPressed(GameAction.SwimDown))
                 verticalInput -= 1f;
 
-            Vector2 swimInput = new Vector2(input, verticalInput);
+            Vector2 swimInput = new Vector2(currentMoveInput, verticalInput);
             if (swimInput.sqrMagnitude > 1f)
                 swimInput.Normalize();
 
@@ -300,15 +305,14 @@ public class CharMovement : MonoBehaviour
         else
         {
             int wallDirection = GetWallDirection();
-            bool dashPressed = GameKeybinds.WasPressedThisFrame(GameAction.Dash);
 
-            if (dashUnlocked && dashPressed && dashCooldownTimer <= 0f && !isAttacking && !isFishing)
+            if (dashStartedFrame == Time.frameCount)
             {
-                dashDirection = input != 0f
-                    ? Mathf.Sign(input)
-                    : spriteRenderer != null && spriteRenderer.flipX ? -1f : 1f;
-                dashTimer = dashDuration;
-                dashCooldownTimer = dashCooldown;
+                velocity = new Vector2(dashDirection * dashSpeed, 0f);
+            }
+            else if (dashPressed && !isAttacking && CanStartDash(swimming))
+            {
+                StartDash(currentMoveInput);
                 velocity = new Vector2(dashDirection * dashSpeed, 0f);
             }
             else if (dashTimer > 0f)
@@ -355,17 +359,17 @@ public class CharMovement : MonoBehaviour
         body.linearVelocity = velocity;
 
         if (dashTimer > 0f)
-            UpdateLocomotionAnimation(input);
+            UpdateLocomotionAnimation(currentMoveInput);
         else if (isAttacking)
             PlayAnimation("attack");
         else if (swimming)
-            PlayAnimation(input != 0f || velocity.y != 0f ? "run" : "idle");
+            PlayAnimation(currentMoveInput != 0f || velocity.y != 0f ? "run" : "idle");
         else
-            UpdateLocomotionAnimation(input);
+            UpdateLocomotionAnimation(currentMoveInput);
 
-        if (input != 0f && spriteRenderer != null)
+        if (currentMoveInput != 0f && spriteRenderer != null)
         {
-            spriteRenderer.flipX = input < 0f;
+            spriteRenderer.flipX = currentMoveInput < 0f;
             playerAttack.SetFacing(spriteRenderer.flipX);
         }
     }
@@ -774,15 +778,24 @@ public class CharMovement : MonoBehaviour
     {
         isAttacking = true;
         attackTimer = attackDuration;
+        attackStartedAt = Time.time;
         attackStartedFrame = Time.frameCount;
+        ClearAttackDashBuffer();
         PlayAnimation("attack");
     }
 
     public void AttackHitStart()
     {
+        if (attackDashBuffered &&
+            Time.time <= attackDashBufferExpiresAt &&
+            CanStartDash(IsSwimming()))
+        {
+            CancelAttackIntoDash();
+            return;
+        }
+
         if (!isAttacking ||
             characterHealth.IsDead ||
-            characterHealth.IsHurt ||
             InputLock.IsLocked ||
             UIState.IsAnyModalOpen ||
             isFishing)
@@ -805,7 +818,101 @@ public class CharMovement : MonoBehaviour
         isAttacking = false;
         attackTimer = 0f;
         attackStartedFrame = -1;
+        ClearAttackDashBuffer();
         AttackHitEnd();
+    }
+
+    void ProcessAttackDashInput(bool dashPressed, bool swimming)
+    {
+        float attackElapsed = GetAttackElapsed();
+        if (dashPressed)
+        {
+            if (attackElapsed < AttackHitStartTime)
+            {
+                attackDashBuffered = true;
+                attackDashBufferExpiresAt =
+                    attackStartedAt + AttackHitStartTime + AttackDashBufferDuration;
+            }
+            else if (CanStartDash(swimming))
+            {
+                CancelAttackIntoDash();
+                return;
+            }
+        }
+
+        if (!attackDashBuffered)
+            return;
+
+        if (Time.time > attackDashBufferExpiresAt)
+        {
+            ClearAttackDashBuffer();
+            return;
+        }
+
+        if (attackElapsed >= AttackHitStartTime && CanStartDash(swimming))
+            CancelAttackIntoDash();
+    }
+
+    float GetAttackElapsed()
+    {
+        if (animator != null)
+        {
+            AnimatorStateInfo state = animator.GetCurrentAnimatorStateInfo(0);
+            if (state.IsName("attack"))
+                return Mathf.Clamp01(state.normalizedTime) * attackDuration;
+        }
+
+        return Mathf.Clamp(attackDuration - attackTimer, 0f, attackDuration);
+    }
+
+    float GetHorizontalInput()
+    {
+        float input = 0f;
+        if (GameKeybinds.IsPressed(GameAction.MoveLeft))
+            input -= 1f;
+        if (GameKeybinds.IsPressed(GameAction.MoveRight))
+            input += 1f;
+        return input;
+    }
+
+    bool CanStartDash(bool swimming)
+    {
+        return dashUnlocked &&
+            dashTimer <= 0f &&
+            dashCooldownTimer <= 0f &&
+            !swimming &&
+            !isFishing &&
+            !characterHealth.IsDead &&
+            !InputLock.IsLocked &&
+            !UIState.IsAnyModalOpen;
+    }
+
+    void StartDash(float input)
+    {
+        dashDirection = input != 0f
+            ? Mathf.Sign(input)
+            : spriteRenderer != null && spriteRenderer.flipX ? -1f : 1f;
+        dashTimer = dashDuration;
+        dashCooldownTimer = dashCooldown;
+        dashStartedFrame = Time.frameCount;
+        body.linearVelocity = new Vector2(dashDirection * dashSpeed, 0f);
+    }
+
+    void CancelAttackIntoDash()
+    {
+        AttackHitEnd();
+        isAttacking = false;
+        attackTimer = 0f;
+        attackStartedFrame = -1;
+        ClearAttackDashBuffer();
+        StartDash(currentMoveInput);
+        UpdateLocomotionAnimation(currentMoveInput);
+    }
+
+    void ClearAttackDashBuffer()
+    {
+        attackDashBuffered = false;
+        attackDashBufferExpiresAt = 0f;
     }
 
     IEnumerator AnimateEnemySpawn(

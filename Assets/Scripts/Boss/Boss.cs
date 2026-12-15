@@ -51,6 +51,7 @@ public class Boss : MonoBehaviour
     [SerializeField, Min(0f)] float dashCooldown = 4.5f;
     [SerializeField, Range(0f, 1f)] float nearLaserWeight = 0.16f;
     [SerializeField, Range(0f, 1f)] float forwardTailWeight = 0.33f;
+    [SerializeField] bool debugAttackLog;
 
     [Header("Phase 2")]
     [SerializeField, Range(0f, 1f)] float phase2HealthRatio = 0.5f;
@@ -152,10 +153,16 @@ public class Boss : MonoBehaviour
     float startedAt;
     float nextDamageAt;
     float nextDashAllowedAt;
+    float breathCooldownEndsAt;
+    float farSince;
+    float forcedDashReadyAt;
     int lastHitFrame = -1;
     bool playerHit;
     bool released;
     bool impactPlayed;
+    bool isFar;
+    bool hasSelectedAttack;
+    bool forceDashAfterBreath;
 
     DashPhase dashPhase;
     float dashPhaseStartedAt;
@@ -220,6 +227,7 @@ public class Boss : MonoBehaviour
         if (state == State.Hidden)
             return;
 
+        UpdateDistanceState();
         float elapsed = Time.time - startedAt;
         switch (state)
         {
@@ -261,7 +269,8 @@ public class Boss : MonoBehaviour
 
         Vector2 target = player.transform.position;
         float distanceToTail = Vector2.Distance(target, chain.Tail.position);
-        if (elapsed >= attackCooldown && SelectAttack(target, distanceToTail))
+        float distanceToHead = Vector2.Distance(target, chain.Head.position);
+        if (elapsed >= attackCooldown && SelectAttack(target, distanceToTail, distanceToHead))
             return;
 
         // Keep the exposed tail on the approach side until the slam can be chosen.
@@ -275,14 +284,68 @@ public class Boss : MonoBehaviour
         Pose(Vector2.MoveTowards(leader, wanted, followSpeed * Time.deltaTime), 1f, 0f, 0f);
     }
 
-    bool SelectAttack(Vector2 target, float distanceToTail)
+    bool SelectAttack(Vector2 target, float distanceToTail, float distanceToHead)
     {
         Vector2 toPlayer = target - leader;
         bool forward = toPlayer.x * facing >= -faceDeadZone;
         float distance = toPlayer.magnitude;
-        float bite = lastAttack != State.Bite && head.BiteFrames == 10 && forward &&
+        State attack;
+        bool selected;
+
+        if (!hasSelectedAttack)
+        {
+            selected = TryChooseWeightedAttack(distanceToTail, distance, forward, true, out attack);
+        }
+        else if (isFar)
+        {
+            if (forceDashAfterBreath)
+            {
+                selected = Time.time >= forcedDashReadyAt;
+                attack = State.Dash;
+                if (selected)
+                    forceDashAfterBreath = false;
+            }
+            else if (Time.time - farSince >= 0.6f &&
+                     Time.time >= breathCooldownEndsAt &&
+                     lastAttack != State.Laser &&
+                     head.SpitFrames > 0 && laser.IsReady)
+            {
+                attack = State.Laser;
+                selected = true;
+            }
+            else
+            {
+                selected = Time.time >= nextDashAllowedAt && dashWeight > 0f;
+                attack = State.Dash;
+            }
+        }
+        else
+        {
+            forceDashAfterBreath = false;
+            selected = TryChooseWeightedAttack(distanceToTail, distance, forward, false, out attack);
+        }
+
+        if (!selected)
+            return false;
+
+        lastAttack = attack;
+        hasSelectedAttack = true;
+        attackStart = leader;
+        playerHit = released = impactPlayed = false;
+        LogAttackDecision(attack, distanceToHead);
+        if (attack == State.Dash)
+            BeginDashAttack();
+        else
+            Enter(attack);
+        return true;
+    }
+
+    bool TryChooseWeightedAttack(
+        float distanceToTail, float distance, bool forward, bool allowLaser, out State attack)
+    {
+        float bite = lastAttack != State.Bite && head.BiteFrames > 0 && forward &&
             distance <= biteRange ? biteWeight : 0f;
-        float water = lastAttack != State.Laser && head.SpitFrames == 12 && laser.IsReady
+        float water = allowLaser && lastAttack != State.Laser && head.SpitFrames > 0 && laser.IsReady
             ? laserWeight * (distance >= laserPreferredRange ? 1f : nearLaserWeight) : 0f;
         float tail = lastAttack != State.Tail && distanceToTail <= tailRange
             ? tailWeight * (forward ? forwardTailWeight : 1f) : 0f;
@@ -291,10 +354,12 @@ public class Boss : MonoBehaviour
 
         float total = bite + water + tail + dash;
         if (total <= 0f)
+        {
+            attack = State.Swim;
             return false;
+        }
 
         float choice = UnityEngine.Random.value * total;
-        State attack;
         if (choice < bite)
             attack = State.Bite;
         else if (choice < bite + water)
@@ -303,15 +368,37 @@ public class Boss : MonoBehaviour
             attack = State.Tail;
         else
             attack = State.Dash;
-
-        lastAttack = attack;
-        attackStart = leader;
-        playerHit = released = impactPlayed = false;
-        if (attack == State.Dash)
-            BeginDashAttack();
-        else
-            Enter(attack);
         return true;
+    }
+
+    void UpdateDistanceState()
+    {
+        if (player == null || state == State.Death)
+            return;
+
+        float distance = Vector2.Distance(chain.Head.position, player.transform.position);
+        float meleeRange = Mathf.Max(biteRange, tailRange);
+        if (!isFar && distance > meleeRange + 2f)
+        {
+            isFar = true;
+            farSince = Time.time;
+        }
+        else if (isFar && distance < meleeRange + 1f)
+        {
+            isFar = false;
+        }
+    }
+
+    void LogAttackDecision(State attack, float distance)
+    {
+        if (!debugAttackLog)
+            return;
+
+        float cooldownLeft = Mathf.Max(0f, breathCooldownEndsAt - Time.time);
+        string attackName = attack == State.Laser ? "Breath (Laser)" : attack.ToString();
+        Debug.Log(
+            $"Boss attack decision: {attackName}; MC distance {distance:F2}; {(isFar ? "FAR" : "NEAR")}; breath cooldown {cooldownLeft:F2}s.",
+            this);
     }
 
     void BeginDashAttack()
@@ -880,7 +967,11 @@ public class Boss : MonoBehaviour
             : state == State.Laser ? laserDamage
             : state == State.Dash ? dashDamage
             : tailDamage;
+        int healthBefore = target.CurrentHealth;
         target.TakeDamage(damage, source);
+        if (target.CurrentHealth < healthBefore && !target.IsDead &&
+            source != null && source.TryGetComponent(out BossAttackTrigger attackTrigger))
+            HitStop.Request(attackTrigger.HitStopSeconds);
     }
 
     void OnDestroy()
@@ -920,6 +1011,13 @@ public class Boss : MonoBehaviour
 
     void FinishAttack()
     {
+        if (state == State.Laser)
+        {
+            breathCooldownEndsAt = Time.time + (IsPhase2 ? 7f : 9f);
+            forceDashAfterBreath = true;
+            forcedDashReadyAt = Time.time + 0.5f;
+        }
+
         StopAttacks();
         head.ShowStatic();
         Enter(State.Swim);

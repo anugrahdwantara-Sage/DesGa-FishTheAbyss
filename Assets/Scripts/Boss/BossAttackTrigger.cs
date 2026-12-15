@@ -4,8 +4,10 @@ using UnityEngine;
 public class BossAttackTrigger : MonoBehaviour
 {
     [SerializeField] Boss boss;
+    [SerializeField, Min(0f)] float hitStopSeconds = 0f;
 
     Collider2D hitbox;
+    public float HitStopSeconds => hitStopSeconds;
 
     public Collider2D Hitbox
     {

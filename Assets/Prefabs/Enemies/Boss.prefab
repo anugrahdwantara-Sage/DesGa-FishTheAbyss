@@ -92,6 +92,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BossAttackTrigger
   boss: {fileID: 8014970501682555281}
+  hitStopSeconds: 0.1
 --- !u!1 &69060027673042076
 GameObject:
   m_ObjectHideFlags: 0
@@ -994,6 +995,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BossAttackTrigger
   boss: {fileID: 8014970501682555281}
+  hitStopSeconds: 0.06
 --- !u!1 &1738842721667469139
 GameObject:
   m_ObjectHideFlags: 0
@@ -1165,6 +1167,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BossAttackTrigger
   boss: {fileID: 8014970501682555281}
+  hitStopSeconds: 0.1
 --- !u!1 &1986819644434296195
 GameObject:
   m_ObjectHideFlags: 0
@@ -1679,6 +1682,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BossAttackTrigger
   boss: {fileID: 8014970501682555281}
+  hitStopSeconds: 0.08
 --- !u!1 &2380352536860494047
 GameObject:
   m_ObjectHideFlags: 0
@@ -1771,6 +1775,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BossAttackTrigger
   boss: {fileID: 8014970501682555281}
+  hitStopSeconds: 0.1
 --- !u!1 &2400971503277726590
 GameObject:
   m_ObjectHideFlags: 0
@@ -2841,6 +2846,7 @@ MonoBehaviour:
   dashCooldown: 4.5
   nearLaserWeight: 0.16
   forwardTailWeight: 0.33
+  debugAttackLog: 0
   phase2HealthRatio: 0.5
   phase2ExtraDashPasses: 1
   phase2TelegraphScale: 0.65
@@ -3177,6 +3183,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BossAttackTrigger
   boss: {fileID: 8014970501682555281}
+  hitStopSeconds: 0.1
 --- !u!1 &3361345661069460265
 GameObject:
   m_ObjectHideFlags: 0
@@ -3269,6 +3276,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BossAttackTrigger
   boss: {fileID: 8014970501682555281}
+  hitStopSeconds: 0.1
 --- !u!1 &3387774622423319756
 GameObject:
   m_ObjectHideFlags: 0
@@ -3420,8 +3428,8 @@ MonoBehaviour:
   head: {fileID: 5144680859029264}
   jaw: {fileID: 5064666675200990456}
   clipRenderer: {fileID: 7118046537865878897}
-  biteFrames: 0
-  spitFrames: 0
+  biteFrames: 9
+  spitFrames: 11
   deathFrames: 12
 --- !u!1 &3637921047806153794
 GameObject:
@@ -4647,6 +4655,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BossAttackTrigger
   boss: {fileID: 8014970501682555281}
+  hitStopSeconds: 0.1
 --- !u!1 &5739933172034612353
 GameObject:
   m_ObjectHideFlags: 0
@@ -5287,6 +5296,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BossAttackTrigger
   boss: {fileID: 8014970501682555281}
+  hitStopSeconds: 0.1
 --- !u!1 &6672229064492350020
 GameObject:
   m_ObjectHideFlags: 0
@@ -5555,7 +5565,7 @@ MonoBehaviour:
   playerMask:
     serializedVersion: 2
     m_Bits: 64
-  maxLength: 32
+  maxLength: 64
   beamThickness: 0.34
   effectFramesPerSecond: 20
 --- !u!1 &7157305719152999653
@@ -7149,6 +7159,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BossAttackTrigger
   boss: {fileID: 8014970501682555281}
+  hitStopSeconds: 0.1
 --- !u!1 &8653949041667724763
 GameObject:
   m_ObjectHideFlags: 0

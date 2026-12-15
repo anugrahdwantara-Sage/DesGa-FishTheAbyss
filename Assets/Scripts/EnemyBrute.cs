@@ -24,6 +24,7 @@ public class EnemyBrute : MonoBehaviour, IDamageable
     [SerializeField, Min(0f)] float guardHoldDuration = 2f;
     [SerializeField, Min(0f)] float guardBlockDuration = 0.08f;
     [SerializeField, Min(0f)] float counterRecovery = 0.35f;
+    [SerializeField, Min(0f)] float counterHitStopSeconds = 0.09f;
     [SerializeField, Min(0f)] float hitInvulnerability = 0.3f;
     [SerializeField] ParticleSystem blockSpark;
     [SerializeField] LayerMask terrainMask = 1;
@@ -263,7 +264,7 @@ public class EnemyBrute : MonoBehaviour, IDamageable
     public void EnableCounterHitbox()
     {
         if (state == BehaviorState.Counter)
-            counterHitbox.Arm();
+            counterHitbox.Arm(counterHitStopSeconds);
     }
 
     public void DisableAttackHitboxes()
